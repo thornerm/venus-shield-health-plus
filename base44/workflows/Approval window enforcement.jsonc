@@ -1,0 +1,44 @@
+{
+  "trigger": {
+    "condition": null,
+    "config": {
+      "trigger_type": "scheduled",
+      "events": [],
+      "schedule_mode": "recurring",
+      "cron_expression": "0 * * * *",
+      "one_time_date": null,
+      "timezone": "America/Los_Angeles",
+      "interval_value": null,
+      "interval_unit": null,
+      "interval_anchor": null,
+      "ends_type": "never",
+      "ends_on_date": null,
+      "ends_after_count": null
+    }
+  },
+  "description": "Every hour, closes held agent actions whose 72-hour approval window has passed with no decision. They are recorded as denied by the governance engine so they can never be approved late.",
+  "name": "Approval window enforcement",
+  "definition": {
+    "document": {
+      "dsl": "1.0.0",
+      "name": "approval_window_enforcement",
+      "version": "1.0",
+      "namespace": "base44"
+    },
+    "do": [
+      {
+        "close_expired_approvals": {
+          "call": "invoke_backend_function",
+          "with": {
+            "function_name": "expireApprovals"
+          },
+          "then": "end",
+          "x-base44": {
+            "title": "Close expired approval windows",
+            "description": "Deny held actions past their window"
+          }
+        }
+      }
+    ]
+  }
+}

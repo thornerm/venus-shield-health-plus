@@ -34,7 +34,7 @@ export default async function (req) {
     const actor = `${user.full_name || user.email} <${user.email}>`;
     const note = String(reason || "").slice(0, 500);
     const verb = decision === "approved" ? "Approved" : "Denied";
-    const trace = `${(rec.reasons || []).length + 1}. [${at}] REVIEW: ${verb} by ${actor}.${note ? ` ${note}` : ""}${decision === "approved" ? " Released for a single execution." : ""}`;
+    const trace = `${(rec.reasons || []).length + 1}. [${at}] REVIEW: ${verb} by ${actor}.${decision === "approved" ? " Released for a single execution." : ""}${note ? ` Note: ${note}` : ""}`;
 
     const record = await base44.entities.ActionRecord.update(rec.id, {
       status: decision,
