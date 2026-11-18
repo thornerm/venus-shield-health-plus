@@ -6,6 +6,9 @@ const STYLES = {
   pending_approval: 'bg-amber-50 text-amber-800 ring-amber-200',
   blocked: 'bg-red-50 text-red-800 ring-red-200',
   denied: 'bg-red-50 text-red-800 ring-red-200',
+  active: 'bg-emerald-50 text-emerald-800 ring-emerald-200',
+  revoked: 'bg-red-50 text-red-800 ring-red-200',
+  expired: 'bg-amber-50 text-amber-800 ring-amber-200',
 };
 
 export default function VerdictBadge({ value }) {
