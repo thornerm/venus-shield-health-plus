@@ -37,6 +37,7 @@ import {
   Library, Building2, RefreshCw, Scale, Gauge, Users, Menu, X, ShieldAlert, FileSignature, BellRing, MessageSquareText, History, Sheet, BarChart3,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import VenusLogo from '@/components/brand/VenusLogo';
 
 const NAV = [
   {
@@ -102,17 +103,7 @@ const TITLES = {
 };
 
 function Wordmark() {
-  return (
-    <div className="flex items-center gap-3">
-      <div className="flex h-9 w-9 items-center justify-center rounded-[3px] bg-white/10 ring-1 ring-white/15">
-        <ShieldAlert className="h-4 w-4 text-sidebar-primary" strokeWidth={1.75} />
-      </div>
-      <div className="leading-none">
-        <p className="font-display text-[19px] tracking-[-0.01em] text-white">Venus Shield</p>
-        <p className="mt-1 text-[10px] uppercase tracking-[0.16em] text-white/40">Healthcare module</p>
-      </div>
-    </div>
-  );
+  return <VenusLogo onDark />;
 }
 
 function NavBody({ onNavigate }) {
