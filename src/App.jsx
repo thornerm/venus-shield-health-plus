@@ -28,6 +28,7 @@ import Kpis from '@/pages/Kpis';
 import Partners from '@/pages/Partners';
 import VendorPortal from '@/pages/VendorPortal';
 import AuditTrail from '@/pages/AuditTrail';
+import RuntimeGovernance from '@/pages/RuntimeGovernance';
 import SheetsSync from '@/pages/SheetsSync';
 import Reports from '@/pages/Reports';
 import Unsubscribe from '@/pages/Unsubscribe';
@@ -80,6 +81,7 @@ const AuthenticatedApp = () => {
         <Route path="/policies" element={<PolicyLibrary />} />
         <Route path="/evidence" element={<EvidencePacks />} />
         <Route path="/audit-trail" element={<AuditTrail />} />
+        <Route path="/runtime-governance" element={<RuntimeGovernance />} />
         <Route path="/sheets-sync" element={<SheetsSync />} />
         <Route path="/reports" element={<Reports />} />
         <Route path="/evidence-guide" element={<EvidenceGuide />} />
