@@ -2,7 +2,10 @@
 // The plaintext key is returned once, at creation. Only its SHA-256 hash is stored.
 import { createClientFromRequest } from "npm:@base44/sdk@0.8.54";
 import { rows, now } from "../../shared/governanceEngine.ts";
-import { hashApiKey } from "../../shared/agentKeyAuth.ts";
+import { hashApiKey, evaluateKeyAuthorization } from "../../shared/agentKeyAuth.ts";
+
+// Uses the same check as the enforce endpoint, so the console flag and the runtime refusal cannot disagree.
+const keyState = (k) => (k.status !== "active" ? "revoked" : evaluateKeyAuthorization(k).authorized ? "active" : "expired");
 
 const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
 
@@ -19,7 +22,7 @@ function generateKey() {
 
 // Never returns key_hash.
 const publicKey = (k) => ({
-  id: k.id, agent_id: k.agent_id, label: k.label || "", key_prefix: k.key_prefix, status: k.status,
+  id: k.id, agent_id: k.agent_id, label: k.label || "", key_prefix: k.key_prefix, status: k.status, state: keyState(k),
   issued_by: k.issued_by || "", created_date: k.created_date, last_used_at: k.last_used_at || null,
   expires_at: k.expires_at || null, revoked_at: k.revoked_at || null, revoked_by: k.revoked_by || null,
 });

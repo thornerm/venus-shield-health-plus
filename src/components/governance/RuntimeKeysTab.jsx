@@ -7,7 +7,6 @@ import VerdictBadge from './VerdictBadge';
 import IssueKeyDialog from './IssueKeyDialog';
 
 const date = (v) => (v ? new Date(v).toLocaleDateString() : '');
-const state = (k) => (k.status === 'active' && k.expires_at && new Date(k.expires_at) <= new Date() ? 'expired' : k.status);
 
 export default function RuntimeKeysTab({ agents }) {
   const { toast } = useToast();
@@ -33,6 +32,7 @@ export default function RuntimeKeysTab({ agents }) {
   };
 
   const name = (id) => agents.find((a) => a.agent_id === id)?.name || id;
+  const expiredCount = (keys || []).filter((k) => k.state === 'expired').length;
 
   return (
     <div className="space-y-4">
@@ -42,6 +42,11 @@ export default function RuntimeKeysTab({ agents }) {
         </p>
         <Button onClick={() => setOpen(true)}><KeyRound className="mr-2 h-4 w-4" />Issue key</Button>
       </div>
+      {expiredCount > 0 && (
+        <p className="rounded-md border border-destructive/30 bg-destructive/5 px-3 py-2 text-[13px] text-destructive">
+          {expiredCount} {expiredCount === 1 ? 'key has' : 'keys have'} expired and {expiredCount === 1 ? 'is' : 'are'} refused by the enforce endpoint. Issue a new key for the agent to restore access.
+        </p>
+      )}
       {!keys ? (
         <div className="h-8 w-8 animate-spin rounded-full border-4 border-border border-t-primary" />
       ) : !keys.length ? (
@@ -58,7 +63,7 @@ export default function RuntimeKeysTab({ agents }) {
                   <td className="px-3 py-2 font-medium">{name(k.agent_id)}</td>
                   <td className="px-3 py-2">{k.label || <span className="text-muted-foreground">No label</span>}</td>
                   <td className="px-3 py-2 font-mono text-[12px]">{k.key_prefix}…</td>
-                  <td className="px-3 py-2"><VerdictBadge value={state(k)} /></td>
+                  <td className="px-3 py-2"><VerdictBadge value={k.state} /></td>
                   <td className="px-3 py-2 whitespace-nowrap text-muted-foreground">{date(k.created_date)}</td>
                   <td className="px-3 py-2 whitespace-nowrap text-muted-foreground">{date(k.expires_at) || 'Never'}</td>
                   <td className="px-3 py-2 whitespace-nowrap text-muted-foreground">{k.last_used_at ? new Date(k.last_used_at).toLocaleString() : 'Never used'}</td>
