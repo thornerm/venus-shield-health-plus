@@ -8,6 +8,8 @@ import PassportsPolicies from '@/components/governance/PassportsPolicies';
 import RiskScorecardTab from '@/components/governance/RiskScorecardTab';
 import AlertsTrendsTab from '@/components/governance/AlertsTrendsTab';
 import AgentPerformanceTab from '@/components/governance/AgentPerformanceTab';
+import RuntimeKeysTab from '@/components/governance/RuntimeKeysTab';
+import { useAuth } from '@/lib/AuthContext';
 
 const page = (r) => (Array.isArray(r) ? r : r.items || []);
 
@@ -15,6 +17,7 @@ export default function RuntimeGovernance() {
   const [agents, setAgents] = useState(null);
   const [policies, setPolicies] = useState([]);
   const [records, setRecords] = useState([]);
+  const isAdmin = useAuth().user?.role === 'admin';
 
   const load = useCallback(async () => {
     const [a, p, r] = await Promise.all([
@@ -48,7 +51,13 @@ export default function RuntimeGovernance() {
           <TabsTrigger value="scorecard">Risk scorecard</TabsTrigger>
           <TabsTrigger value="alerts">Alerts & trends</TabsTrigger>
           <TabsTrigger value="performance">Agent performance</TabsTrigger>
+          {isAdmin && <TabsTrigger value="keys">Runtime keys</TabsTrigger>}
         </TabsList>
+        {isAdmin && (
+          <TabsContent value="keys" className="mt-5">
+            <RuntimeKeysTab agents={agents} />
+          </TabsContent>
+        )}
         <TabsContent value="scorecard" className="mt-5">
           <RiskScorecardTab agents={agents} policies={policies} records={records} />
         </TabsContent>

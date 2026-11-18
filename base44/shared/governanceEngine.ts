@@ -7,6 +7,11 @@ const FINANCIAL_LIMIT_MODE_LABELS = { approval_threshold: "Approval Threshold", 
 
 export const now = () => new Date().toISOString();
 
+// A held action must be approved inside this window; after it, approval is refused.
+export const APPROVAL_WINDOW_HOURS = 72;
+export const approvalExpired = (record, nowMs = Date.now()) =>
+  !!record.approval_expires_at && new Date(record.approval_expires_at).getTime() <= nowMs;
+
 export function generateRequestUid(prefix = "ACT") {
   const yr = new Date().getFullYear();
   const rand = Math.random().toString(36).slice(2, 6).toUpperCase();
@@ -206,7 +211,7 @@ export function buildActionRecordPayload({ agent, action, result, source, reques
     params: action.params || {},
     request_uid: requestUid,
     environment: action.environment || "prod",
-    approval_expires_at: result.decision === "approval_required" ? new Date(Date.now() + 72 * 3600 * 1000).toISOString() : null,
+    approval_expires_at: result.decision === "approval_required" ? new Date(Date.now() + APPROVAL_WINDOW_HOURS * 3600 * 1000).toISOString() : null,
     blast_radius_score: blocked ? 5 : result.blast,
     reversibility: blocked ? "irreversible" : result.reversibility,
     decision: result.decision,

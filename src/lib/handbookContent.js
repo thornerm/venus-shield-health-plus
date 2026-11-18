@@ -12,7 +12,7 @@ export const HANDBOOK = [
     title: '2. System architecture',
     intro: 'A React + Tailwind console backed by platform entities and serverless functions. A shared server-side module owns the only governance logic.',
     rows: [
-      ['Console (UI)', 'Pages for passports, policy, approvals, audit and analytics. Human-driven evaluations go through evaluate-ui.'],
+      ['Console (UI)', 'Pages for passports, policy, approvals, audit and analytics. Human-driven evaluations go through evaluateAgentAction.'],
       ['Agent runtime', 'An MCP proxy, SDK or agent process calls enforce with a Bearer API key before any action runs.'],
       ['Shared engine', 'The single pure evaluator plus key authorization. Both endpoints import it.'],
       ['Data layer', 'ShieldAgent, ShieldPolicy, ActionRecord, AgentApiKey, AgentApprovalRequest, plus orchestration entities.'],
@@ -50,17 +50,17 @@ export const HANDBOOK = [
       'An ActionRecord is persisted for audit and alerting.',
       'Verdict returned: allow / approval_required / block.',
     ],
-    intro: 'enforce authenticates an agent API key and attributes the record to agent:<id>. evaluate-ui authenticates a signed-in user and attributes the record to that person. Both call the same evaluator, so a verdict never depends on which path asked.',
+    intro: 'enforce authenticates an agent API key and attributes the record to agent:<id>. evaluateAgentAction authenticates a signed-in user and attributes the record to that person. Both call the same evaluator, so a verdict never depends on which path asked.',
     rows: [
       ['allow', 'HTTP 200, verdict + evaluation_id.'],
       ['approval_required', 'HTTP 202.'],
       ['block', 'HTTP 200, owner alerted via the audit record.'],
-      ['enforce-status', 'While held for approval, the agent polls with the same key and evaluation_id. Returns pending / approved / denied; an agent can only read its own evaluations.'],
+      ['enforceStatus', 'While held for approval, the agent polls with the same key and evaluation_id. Returns pending / approved / denied; an agent can only read its own evaluations.'],
     ],
   },
   {
     title: '5. Runtime credentials',
-    intro: 'Keys are credentials; passports are permissions. A runtime key is bound to exactly one agent and managed by the admin-only agent-keys function.',
+    intro: 'Keys are credentials; passports are permissions. A runtime key is bound to exactly one agent and managed by the admin-only agentKeys function.',
     rows: [
       ['Format', 'vs_live_<40 chars>.'],
       ['Storage', 'Only the SHA-256 hash is stored; plaintext is returned once at issue.'],
@@ -104,7 +104,7 @@ export const HANDBOOK = [
     rows: [
       ['Policy engine', 'Policies are entity records matched in-process; no external engine (e.g. OPA) or versioned bundle.'],
       ['Key hashing', 'Unsalted SHA-256 hashes; rotation is manual revoke + reissue.'],
-      ['Approval callbacks', 'Agents poll enforce-status; no signed webhook callback on decision.'],
+      ['Approval callbacks', 'Agents poll enforceStatus; no signed webhook callback on decision.'],
       ['Approval window', 'Fixed at 72 hours; no reminder or escalation workflow.'],
       ['Rate limiting', 'No per-key rate limiting or quotas beyond the platform limits.'],
       ['Transport', 'No mTLS or IP allowlisting on runtime endpoints; standard HTTPS only.'],
