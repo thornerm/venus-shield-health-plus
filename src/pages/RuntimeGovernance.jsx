@@ -5,6 +5,9 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 import EvaluateForm from '@/components/governance/EvaluateForm';
 import DecisionLog from '@/components/governance/DecisionLog';
 import PassportsPolicies from '@/components/governance/PassportsPolicies';
+import RiskScorecardTab from '@/components/governance/RiskScorecardTab';
+import AlertsTrendsTab from '@/components/governance/AlertsTrendsTab';
+import AgentPerformanceTab from '@/components/governance/AgentPerformanceTab';
 
 const page = (r) => (Array.isArray(r) ? r : r.items || []);
 
@@ -42,7 +45,19 @@ export default function RuntimeGovernance() {
           <TabsTrigger value="evaluate">Evaluate action</TabsTrigger>
           <TabsTrigger value="log">Decision log{pending ? ` (${pending} pending)` : ''}</TabsTrigger>
           <TabsTrigger value="passports">Passports & policies</TabsTrigger>
+          <TabsTrigger value="scorecard">Risk scorecard</TabsTrigger>
+          <TabsTrigger value="alerts">Alerts & trends</TabsTrigger>
+          <TabsTrigger value="performance">Agent performance</TabsTrigger>
         </TabsList>
+        <TabsContent value="scorecard" className="mt-5">
+          <RiskScorecardTab agents={agents} policies={policies} records={records} />
+        </TabsContent>
+        <TabsContent value="alerts" className="mt-5">
+          <AlertsTrendsTab agents={agents} records={records} />
+        </TabsContent>
+        <TabsContent value="performance" className="mt-5">
+          <AgentPerformanceTab agents={agents} records={records} />
+        </TabsContent>
         <TabsContent value="evaluate" className="mt-5">
           <EvaluateForm agents={agents} onDone={load} />
         </TabsContent>
