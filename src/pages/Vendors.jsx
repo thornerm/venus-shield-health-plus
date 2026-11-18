@@ -19,7 +19,6 @@ const CATEGORY_LABEL = {
 
 const BAA_TONE = { signed: 'ok', in_review: 'warning', none: 'critical', not_required: 'neutral' };
 const TIER_TONE = { low: 'ok', medium: 'warning', high: 'critical', critical: 'critical' };
-const RISK_WEIGHT = { llm_provider: 25, subprocessor: 20, infrastructure: 10, analytics: 15, consulting: 5, other: 10 };
 
 export default function Vendors() {
   const { toast } = useToast();
@@ -204,31 +203,6 @@ export default function Vendors() {
             </p>
           </div>
         )}
-      </div>
-
-      <div className="mt-5 grid grid-cols-1 gap-4 lg:grid-cols-2">
-        <section className="rounded-lg border border-border bg-card p-4">
-          <h3 className="text-[12.5px] font-medium text-foreground">Proposed risk rubric</h3>
-          <p className="mt-0.5 text-[11px] text-muted-foreground">PROPOSED — not specified in the PRD. Score 0–100, reviewed at each attestation cycle.</p>
-          <ul className="mt-2.5 space-y-1.5 text-[11.5px] text-muted-foreground">
-            <li className="flex justify-between border-b border-dashed border-border pb-1"><span>Category weight</span><span className="font-mono text-foreground">{Object.entries(RISK_WEIGHT).map(([k, v]) => `${CATEGORY_LABEL[k]} ${v}`).join(' · ')}</span></li>
-            <li className="flex justify-between border-b border-dashed border-border pb-1"><span>PHI exposure</span><span className="font-mono text-foreground">+25</span></li>
-            <li className="flex justify-between border-b border-dashed border-border pb-1"><span>BAA missing / in review</span><span className="font-mono text-foreground">+20 / +10</span></li>
-            <li className="flex justify-between border-b border-dashed border-border pb-1"><span>No named owner</span><span className="font-mono text-foreground">+10</span></li>
-            <li className="flex justify-between"><span>Review overdue &gt; 12 months</span><span className="font-mono text-foreground">+10</span></li>
-          </ul>
-          <p className="mt-2 text-[10.5px] text-muted-foreground">Tiers: low &lt; 35 · medium 35–54 · high 55–74 · critical ≥ 75.</p>
-        </section>
-
-        <section className="rounded-lg border border-border bg-card p-4">
-          <h3 className="text-[12.5px] font-medium text-foreground">Reference posture</h3>
-          <ul className="mt-2 space-y-2 text-[11.5px] leading-relaxed text-muted-foreground">
-            <li>Venus applies the same posture to itself: every subprocessor BAA-covered, no non-BAA LLM APIs.</li>
-            <li>Baby-step onboarding: a vendor added outside the single AWS BAA needs its own executed BAA review before any PHI-adjacent use.</li>
-            <li>Typical client posture is OpenAI or Azure OpenAI under a BAA. Where OpenAI is not yet covered, traffic routes through Azure OpenAI.</li>
-            <li>The register links vendors to agents by name; an agent whose vendor has no BAA raises R-10.</li>
-          </ul>
-        </section>
       </div>
 
       <AddVendorDialog open={addOpen} onOpenChange={setAddOpen} onCreate={addVendor} busy={busy} />

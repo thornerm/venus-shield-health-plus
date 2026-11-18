@@ -113,4 +113,24 @@ export const HANDBOOK = [
       ['Budgets', 'Financial limits are per-agent USD thresholds, not rolling-window budgets.'],
     ],
   },
+  {
+    title: '9. Note: vendor risk rubric and reference posture',
+    intro: 'The rubric is proposed and not specified in the PRD. Vendors are scored 0 to 100 and reviewed at each attestation cycle.',
+    subtitle: 'Proposed risk rubric',
+    bullets: [
+      'Category weight: LLM provider 25 · Subprocessor 20 · Infrastructure 10 · Analytics 15 · Consulting 5 · Other 10.',
+      'PHI exposure: +25.',
+      'BAA missing: +20. BAA in review: +10.',
+      'No named owner: +10.',
+      'Review overdue by more than 12 months: +10.',
+      'Tiers: low under 35 · medium 35 to 54 · high 55 to 74 · critical 75 and above.',
+    ],
+    subtitle2: 'Reference posture',
+    bullets2: [
+      'Venus applies the same posture to itself: every subprocessor BAA-covered, no non-BAA LLM APIs.',
+      'Baby-step onboarding: a vendor added outside the single AWS BAA needs its own executed BAA review before any PHI-adjacent use.',
+      'Typical client posture is OpenAI or Azure OpenAI under a BAA. Where OpenAI is not yet covered, traffic routes through Azure OpenAI.',
+      'The register links vendors to agents by name; an agent whose vendor has no BAA raises R-10.',
+    ],
+  },
 ];
