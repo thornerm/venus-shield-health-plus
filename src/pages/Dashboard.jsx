@@ -8,6 +8,7 @@ import RedFlagQueue from '@/components/dashboard/RedFlagQueue';
 import DealDeadlines from '@/components/dashboard/DealDeadlines';
 import ReviewWindowCard from '@/components/dashboard/ReviewWindowCard';
 import PolicyCoverageCard from '@/components/dashboard/PolicyCoverageCard';
+import GovernanceOverview from '@/components/dashboard/GovernanceOverview';
 import { computeFlags } from '@/lib/rules';
 import { buildPackRows, summarizePack } from '@/lib/packs';
 import { daysUntil } from '@/lib/format';
@@ -104,6 +105,8 @@ export default function Dashboard() {
           </>
         }
       />
+
+      <GovernanceOverview />
 
       {oversightGaps.length > 0 ? (
         <div className="mb-6 flex flex-col gap-3 rounded-lg border border-[#F2C7C2] bg-[#FDF3F2] px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
