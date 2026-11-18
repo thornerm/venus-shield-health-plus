@@ -26,6 +26,7 @@ import RenewalAlerts from '@/pages/RenewalAlerts';
 import Regulatory from '@/pages/Regulatory';
 import Kpis from '@/pages/Kpis';
 import Partners from '@/pages/Partners';
+import Team from '@/pages/Team';
 import VendorPortal from '@/pages/VendorPortal';
 import AuditTrail from '@/pages/AuditTrail';
 import RuntimeGovernance from '@/pages/RuntimeGovernance';
@@ -97,6 +98,7 @@ const AuthenticatedApp = () => {
         <Route path="/regulatory" element={<Regulatory />} />
         <Route path="/kpis" element={<Kpis />} />
         <Route path="/partners" element={<Partners />} />
+        <Route path="/team" element={<Team />} />
       </Route>
       <Route path="*" element={<PageNotFound />} />
     </Routes>

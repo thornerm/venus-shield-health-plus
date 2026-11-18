@@ -34,7 +34,7 @@ if (typeof document !== 'undefined' && !window.__gads_loaded) {
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import {
   LayoutDashboard, Bot, FileText, FileCheck2, ShieldCheck, ClipboardList,
-  Library, Building2, RefreshCw, Scale, Gauge, Users, Menu, X, ShieldAlert, FileSignature, BellRing, MessageSquareText, History, Sheet, BarChart3,
+  UserCog, Library, Building2, RefreshCw, Scale, Gauge, Users, Menu, X, ShieldAlert, FileSignature, BellRing, MessageSquareText, History, Sheet, BarChart3,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import VenusLogo from '@/components/brand/VenusLogo';
@@ -73,6 +73,7 @@ const NAV = [
       { to: '/kpis', label: 'KPIs', icon: Gauge },
       { to: '/reports', label: 'Reports', icon: BarChart3 },
       { to: '/partners', label: 'Partner console', icon: Users },
+      { to: '/team', label: 'Team & access', icon: UserCog },
       { to: '/sheets-sync', label: 'Sheets tracker', icon: Sheet },
     ],
   },
@@ -99,6 +100,7 @@ const TITLES = {
   '/kpis': 'KPIs',
   '/reports': 'Reports',
   '/partners': 'Partner console',
+  '/team': 'Team & access',
   '/sheets-sync': 'Sheets tracker',
 };
 
