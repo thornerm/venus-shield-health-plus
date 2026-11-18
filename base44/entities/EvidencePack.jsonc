@@ -1,0 +1,58 @@
+{
+  "name": "EvidencePack",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string"
+    },
+    "questionnaire_id": {
+      "type": "string"
+    },
+    "generated_by": {
+      "type": "string"
+    },
+    "rows_count": {
+      "type": "number",
+      "default": 0
+    },
+    "gap_count": {
+      "type": "number",
+      "default": 0
+    },
+    "coverage_percent": {
+      "type": "number",
+      "default": 0
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "current",
+        "superseded",
+        "draft"
+      ],
+      "default": "current"
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "frameworks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "title",
+    "version"
+  ]
+}

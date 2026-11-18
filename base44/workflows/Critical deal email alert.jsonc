@@ -1,0 +1,42 @@
+{
+  "name": "Critical deal email alert",
+  "description": "When a deal intake is marked critical, email the admin team.",
+  "trigger": {
+    "config": {
+      "trigger_type": "entity",
+      "entity_name": "DealIntake",
+      "events": [
+        "create",
+        "update"
+      ]
+    },
+    "condition": "${ .trigger.data.is_critical == true and .trigger.old_data.is_critical != true }"
+  },
+  "definition": {
+    "document": {
+      "dsl": "1.0.0",
+      "name": "critical_deal_email_alert",
+      "version": "1.0",
+      "namespace": "base44"
+    },
+    "do": [
+      {
+        "email_team": {
+          "call": "invoke_backend_function",
+          "with": {
+            "function_name": "notifyTeamAlert",
+            "args": {
+              "kind": "critical_intake",
+              "record_id": "${ .trigger.entity_id }"
+            }
+          },
+          "then": "end",
+          "x-base44": {
+            "title": "Email admins about critical deal",
+            "description": "Sent when flagged critical"
+          }
+        }
+      }
+    ]
+  }
+}

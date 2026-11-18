@@ -1,0 +1,94 @@
+{
+  "name": "Agent",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "platform": {
+      "type": "string",
+      "enum": [
+        "openai",
+        "azure_openai",
+        "bedrock_agents",
+        "bedrock_agentcore",
+        "copilot_studio",
+        "langgraph",
+        "n8n",
+        "manual_csv",
+        "other"
+      ]
+    },
+    "external_id": {
+      "type": "string"
+    },
+    "owner_name": {
+      "type": "string"
+    },
+    "owner_email": {
+      "type": "string"
+    },
+    "manager_name": {
+      "type": "string"
+    },
+    "manager_email": {
+      "type": "string"
+    },
+    "model": {
+      "type": "string"
+    },
+    "tools": {
+      "type": "string"
+    },
+    "data_sources": {
+      "type": "string"
+    },
+    "phi_capable": {
+      "type": "boolean",
+      "default": false
+    },
+    "discovery_source": {
+      "type": "string",
+      "enum": [
+        "connector",
+        "manual_csv",
+        "import"
+      ]
+    },
+    "self_attested": {
+      "type": "boolean",
+      "default": false
+    },
+    "last_attested_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "unowned_since": {
+      "type": "string",
+      "format": "date"
+    },
+    "discovered_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "inactive",
+        "retired"
+      ],
+      "default": "active"
+    },
+    "connector_id": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "name",
+    "platform"
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "name": "Attestation",
+  "type": "object",
+  "properties": {
+    "agent_id": {
+      "type": "string"
+    },
+    "agent_name": {
+      "type": "string"
+    },
+    "attestation_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "attested_by": {
+      "type": "string"
+    },
+    "method": {
+      "type": "string",
+      "enum": [
+        "quarterly_review",
+        "manual",
+        "connector_sync"
+      ]
+    },
+    "statement": {
+      "type": "string"
+    },
+    "next_due_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "immutable": {
+      "type": "boolean",
+      "default": true
+    },
+    "retention_until": {
+      "type": "string",
+      "format": "date"
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 1000
+    }
+  },
+  "required": [
+    "agent_id",
+    "attestation_date"
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "name": "DealIntake",
+  "type": "object",
+  "properties": {
+    "client_name": {
+      "type": "string"
+    },
+    "contact_name": {
+      "type": "string"
+    },
+    "contact_email": {
+      "type": "string"
+    },
+    "plan": {
+      "type": "string",
+      "enum": [
+        "deal_readiness_sprint",
+        "retainer_starter",
+        "retainer_growth"
+      ]
+    },
+    "deal_value": {
+      "type": "number",
+      "default": 0
+    },
+    "hospital_name": {
+      "type": "string"
+    },
+    "review_deadline": {
+      "type": "string",
+      "format": "date"
+    },
+    "kickoff_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "signature_name": {
+      "type": "string"
+    },
+    "signature_title": {
+      "type": "string"
+    },
+    "baa_signed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "sow_signed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "intake",
+        "signed",
+        "kickoff_scheduled",
+        "active"
+      ],
+      "default": "intake"
+    },
+    "is_critical": {
+      "type": "boolean",
+      "default": false
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "client_name",
+    "plan"
+  ]
+}

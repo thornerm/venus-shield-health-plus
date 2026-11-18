@@ -1,0 +1,83 @@
+{
+  "name": "Questionnaire",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "hospital_name": {
+      "type": "string"
+    },
+    "received_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "due_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "question_count": {
+      "type": "number",
+      "default": 0
+    },
+    "parsed_count": {
+      "type": "number",
+      "default": 0
+    },
+    "answered_count": {
+      "type": "number",
+      "default": 0
+    },
+    "needs_evidence_count": {
+      "type": "number",
+      "default": 0
+    },
+    "needs_input_count": {
+      "type": "number",
+      "default": 0
+    },
+    "unmatched_count": {
+      "type": "number",
+      "default": 0
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "intake",
+        "in_progress",
+        "submitted",
+        "approved",
+        "follow_up",
+        "rejected"
+      ],
+      "default": "intake"
+    },
+    "deal_value": {
+      "type": "number",
+      "default": 0
+    },
+    "source_format": {
+      "type": "string"
+    },
+    "source_file_url": {
+      "type": "string"
+    },
+    "required_requirements": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "submitted_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "title",
+    "hospital_name"
+  ]
+}

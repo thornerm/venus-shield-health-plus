@@ -1,0 +1,43 @@
+{
+  "name": "AccessLogEntry",
+  "type": "object",
+  "properties": {
+    "share_id": {
+      "type": "string"
+    },
+    "share_label": {
+      "type": "string"
+    },
+    "viewer_name": {
+      "type": "string"
+    },
+    "viewer_org": {
+      "type": "string"
+    },
+    "viewer_domain": {
+      "type": "string"
+    },
+    "action": {
+      "type": "string",
+      "enum": [
+        "view",
+        "download"
+      ],
+      "default": "view"
+    },
+    "resource": {
+      "type": "string"
+    },
+    "ip_hint": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 1000
+    }
+  },
+  "required": [
+    "share_id",
+    "action"
+  ]
+}

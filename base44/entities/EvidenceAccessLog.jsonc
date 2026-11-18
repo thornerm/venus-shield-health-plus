@@ -1,0 +1,70 @@
+{
+  "name": "EvidenceAccessLog",
+  "type": "object",
+  "properties": {
+    "evidence_item_id": {
+      "type": "string"
+    },
+    "evidence_title": {
+      "type": "string"
+    },
+    "evidence_type": {
+      "type": "string"
+    },
+    "file_ref": {
+      "type": "string"
+    },
+    "action": {
+      "type": "string",
+      "enum": [
+        "view",
+        "download"
+      ],
+      "default": "view"
+    },
+    "accessor_name": {
+      "type": "string"
+    },
+    "accessor_email": {
+      "type": "string"
+    },
+    "accessor_role": {
+      "type": "string",
+      "enum": [
+        "vendor",
+        "reviewer"
+      ],
+      "default": "reviewer"
+    },
+    "vendor_name": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 1000
+    }
+  },
+  "required": [
+    "evidence_item_id",
+    "action"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": false
+  }
+}

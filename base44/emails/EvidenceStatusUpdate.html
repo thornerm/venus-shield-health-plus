@@ -1,0 +1,55 @@
+<mjml>
+  <mj-head>
+    <mj-title>{{status_label}}: {{evidence_title}}</mj-title>
+    <mj-preview>Review update on the evidence you submitted.</mj-preview>
+    <mj-attributes>
+      <mj-all font-family="Inter, Arial, sans-serif" />
+      <mj-text color="#000000" font-size="15px" line-height="1.6" padding="0" />
+    </mj-attributes>
+  </mj-head>
+  <mj-body background-color="#f6f7f9">
+    <mj-section background-color="#0052cc" padding="22px 36px">
+      <mj-column>
+        <mj-image src="https://media.base44.com/images/public/6ae115c8a5ad37d75ae8c33e/6c7b52460_logo.png" width="28px" align="left" alt="Healthcare (US) Module" />
+        <mj-text color="#ffffff" font-size="16px" font-weight="600" padding="10px 0 0 0">Healthcare (US) Module</mj-text>
+        <mj-text color="#ffffff" font-size="10px" letter-spacing="2px" text-transform="uppercase" padding="4px 0 0 0">Evidence review update</mj-text>
+      </mj-column>
+    </mj-section>
+
+    <mj-section background-color="#ffffff" padding="36px 36px 8px 36px">
+      <mj-column>
+        <mj-text font-size="26px" line-height="1.2" font-weight="700" padding="0">{{status_label}}, {{vendor_name}}</mj-text>
+        <mj-text color="#6b7280" padding="10px 0 0 0">
+          Our review of <strong>{{evidence_title}}</strong> is complete and it cannot be used as submitted.
+        </mj-text>
+      </mj-column>
+    </mj-section>
+
+    <mj-section background-color="#ffffff" padding="16px 36px 0 36px">
+      <mj-column>
+        <mj-text font-size="11px" letter-spacing="1.4px" text-transform="uppercase" color="#6b7280" padding="0 0 6px 0">Summary</mj-text>
+        <mj-text line-height="1.8">Status: <strong>{{status_label}}</strong><br/>Agent: {{agent_name}}<br/>Valid until: {{valid_until}}</mj-text>
+      </mj-column>
+    </mj-section>
+
+    <mj-section background-color="#ffffff" padding="16px 36px 24px 36px">
+      <mj-column>
+        <mj-text font-size="11px" letter-spacing="1.4px" text-transform="uppercase" color="#6b7280" padding="0 0 6px 0">Reviewer notes and outstanding items</mj-text>
+        <mj-text>{{details}}</mj-text>
+      </mj-column>
+    </mj-section>
+
+    <mj-section background-color="#f6f7f9" padding="24px 36px" border-top="1px solid #e5e7eb">
+      <mj-column>
+        <mj-text font-size="11px" letter-spacing="1.4px" text-transform="uppercase" color="#6b7280" padding="0 0 6px 0">What to do next</mj-text>
+        <mj-text>Reply with a corrected or refreshed document and the compliance team will review it again.</mj-text>
+      </mj-column>
+    </mj-section>
+
+    <mj-section background-color="#ffffff" padding="24px 36px 34px 36px" border-top="1px solid #e5e7eb">
+      <mj-column>
+        <mj-text font-size="12px" color="#6b7280">Sent on behalf of the compliance team at the requesting health system. This is a documentation request, not legal advice.</mj-text>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>

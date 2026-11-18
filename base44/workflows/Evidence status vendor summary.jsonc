@@ -1,0 +1,40 @@
+{
+  "name": "Evidence status vendor summary",
+  "description": "When an evidence item's review status changes to Needs refresh or Rejected, email the vendor a summary and log a notification.",
+  "trigger": {
+    "config": {
+      "trigger_type": "entity",
+      "entity_name": "EvidenceItem",
+      "events": [
+        "update"
+      ]
+    },
+    "condition": "${ (.trigger.changed_fields | index(\"review_status\") != null) and (.trigger.data.review_status == \"needs_refresh\" or .trigger.data.review_status == \"rejected\") }"
+  },
+  "definition": {
+    "document": {
+      "dsl": "1.0.0",
+      "name": "evidence_status_vendor_summary",
+      "version": "1.0",
+      "namespace": "base44"
+    },
+    "do": [
+      {
+        "email_vendor_summary": {
+          "call": "invoke_backend_function",
+          "with": {
+            "function_name": "notifyEvidenceStatusChange",
+            "args": {
+              "evidence_item_id": "${ .trigger.entity_id }"
+            }
+          },
+          "then": "end",
+          "x-base44": {
+            "title": "Email vendor the review summary",
+            "description": "Needs refresh or Rejected"
+          }
+        }
+      }
+    ]
+  }
+}

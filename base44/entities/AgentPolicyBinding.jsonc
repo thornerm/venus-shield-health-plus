@@ -1,0 +1,74 @@
+{
+  "name": "AgentPolicyBinding",
+  "type": "object",
+  "properties": {
+    "agent_id": {
+      "type": "string"
+    },
+    "agent_name": {
+      "type": "string"
+    },
+    "policy_id": {
+      "type": "string"
+    },
+    "policy_code": {
+      "type": "string"
+    },
+    "policy_title": {
+      "type": "string"
+    },
+    "binding_type": {
+      "type": "string",
+      "enum": [
+        "required",
+        "proposed"
+      ]
+    },
+    "rationale": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "bound",
+        "gap",
+        "waived"
+      ],
+      "default": "bound"
+    },
+    "expires_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "renewal_status": {
+      "type": "string",
+      "enum": [
+        "current",
+        "expiring",
+        "notified",
+        "escalated",
+        "renewed"
+      ],
+      "default": "current"
+    },
+    "notified_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "escalated_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 1000
+    }
+  },
+  "required": [
+    "agent_id",
+    "policy_id"
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "name": "Evidence review watch",
+  "description": "When a vendor adds evidence, check it against the active questionnaire's required criteria. Incomplete: wait 3 days, then email the vendor a reminder. Complete: notify the responsible agent's owner for final verification.",
+  "trigger": {
+    "config": {
+      "trigger_type": "entity",
+      "entity_name": "EvidenceItem",
+      "events": [
+        "create"
+      ]
+    },
+    "condition": "${ .trigger.data.submitter_type == \"vendor\" }"
+  },
+  "definition": {
+    "document": {
+      "dsl": "1.0.0",
+      "name": "evidence_review_watch",
+      "version": "1.0",
+      "namespace": "base44"
+    },
+    "do": [
+      {
+        "evaluate_item": {
+          "call": "invoke_backend_function",
+          "with": {
+            "function_name": "evaluateEvidenceItem",
+            "args": {
+              "evidence_item_id": "${ .trigger.entity_id }"
+            }
+          },
+          "then": "route_by_completeness",
+          "x-base44": {
+            "title": "Check against questionnaire criteria",
+            "description": "Coverage, file, source, validity, vendor contact"
+          }
+        }
+      },
+      {
+        "route_by_completeness": {
+          "switch": [
+            {
+              "when": "${ .evaluate_item.complete == true }",
+              "then": "notify_agent"
+            },
+            {
+              "when": "${ true }",
+              "then": "wait_three_days"
+            }
+          ],
+          "x-base44": {
+            "title": "Complete or incomplete?",
+            "description": "Complete routes to verification, incomplete to the reminder wait"
+          }
+        }
+      },
+      {
+        "wait_three_days": {
+          "wait": "P3D",
+          "then": "send_vendor_reminder",
+          "x-base44": {
+            "title": "Wait 3 days",
+            "description": "Durable pause before the vendor reminder"
+          }
+        }
+      },
+      {
+        "send_vendor_reminder": {
+          "call": "invoke_backend_function",
+          "with": {
+            "function_name": "sendEvidenceReminder",
+            "args": {
+              "evidence_item_id": "${ .trigger.entity_id }"
+            }
+          },
+          "then": "end",
+          "x-base44": {
+            "title": "Email the vendor reminder",
+            "description": "Skips if the item was completed during the wait"
+          }
+        }
+      },
+      {
+        "notify_agent": {
+          "call": "invoke_backend_function",
+          "with": {
+            "function_name": "notifyEvidenceVerification",
+            "args": {
+              "evidence_item_id": "${ .trigger.entity_id }"
+            }
+          },
+          "then": "end",
+          "x-base44": {
+            "title": "Notify agent for final verification",
+            "description": "Sent to the responsible agent's owner"
+          }
+        }
+      }
+    ]
+  }
+}

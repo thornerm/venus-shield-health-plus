@@ -1,0 +1,60 @@
+{
+  "name": "ClientWorkspace",
+  "type": "object",
+  "properties": {
+    "client_name": {
+      "type": "string"
+    },
+    "plan": {
+      "type": "string",
+      "enum": [
+        "deal_readiness_sprint",
+        "retainer_starter",
+        "retainer_growth"
+      ]
+    },
+    "role": {
+      "type": "string",
+      "enum": [
+        "owner",
+        "editor",
+        "viewer",
+        "partner"
+      ]
+    },
+    "agents_count": {
+      "type": "number",
+      "default": 0
+    },
+    "open_flags": {
+      "type": "number",
+      "default": 0
+    },
+    "retainer_ends": {
+      "type": "string",
+      "format": "date"
+    },
+    "deal_stage": {
+      "type": "string"
+    },
+    "questionnaire_due": {
+      "type": "string",
+      "format": "date"
+    },
+    "last_visit": {
+      "type": "string",
+      "format": "date"
+    },
+    "referral": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 1000
+    }
+  },
+  "required": [
+    "client_name",
+    "plan"
+  ]
+}

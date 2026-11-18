@@ -1,0 +1,43 @@
+{
+  "name": "DealOutcome",
+  "type": "object",
+  "properties": {
+    "questionnaire_id": {
+      "type": "string"
+    },
+    "hospital_name": {
+      "type": "string"
+    },
+    "outcome": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "approved",
+        "follow_up",
+        "rejected"
+      ],
+      "default": "pending"
+    },
+    "decided_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "deal_value": {
+      "type": "number",
+      "default": 0
+    },
+    "days_to_pack": {
+      "type": "number"
+    },
+    "sprint_name": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "hospital_name",
+    "outcome"
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "name": "SprintMetric",
+  "type": "object",
+  "properties": {
+    "sprint_name": {
+      "type": "string"
+    },
+    "client_name": {
+      "type": "string"
+    },
+    "kickoff_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "pack_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "business_days_to_pack": {
+      "type": "number"
+    },
+    "agents_first_7_days": {
+      "type": "number"
+    },
+    "consultant_hours": {
+      "type": "number"
+    },
+    "questionnaires_supported": {
+      "type": "number"
+    },
+    "pack_coverage_percent": {
+      "type": "number"
+    },
+    "outcome": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "approved",
+        "follow_up",
+        "rejected"
+      ]
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 1000
+    }
+  },
+  "required": [
+    "sprint_name"
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "name": "Connector",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "platform": {
+      "type": "string",
+      "enum": [
+        "openai",
+        "azure_openai",
+        "bedrock_agents",
+        "copilot_studio",
+        "manual_csv"
+      ]
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "oauth",
+        "scoped_api_key",
+        "manual_csv"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "connected",
+        "stale",
+        "disconnected"
+      ],
+      "default": "connected"
+    },
+    "scopes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "last_sync_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "stale_since": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "agents_found": {
+      "type": "number",
+      "default": 0
+    },
+    "capability_note": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "name",
+    "platform"
+  ]
+}

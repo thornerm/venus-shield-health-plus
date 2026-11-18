@@ -1,0 +1,44 @@
+{
+  "definition": {
+    "document": {
+      "dsl": "1.0.0",
+      "name": "binding_expiry_watch",
+      "version": "1.0",
+      "namespace": "base44"
+    },
+    "do": [
+      {
+        "check_expiring_bindings": {
+          "call": "invoke_backend_function",
+          "with": {
+            "function_name": "bindingExpiryCheck"
+          },
+          "then": "end",
+          "x-base44": {
+            "title": "Check bindings expiring in 30 days",
+            "description": "Notify owner, escalate to manager after 7 days, open renewal task"
+          }
+        }
+      }
+    ]
+  },
+  "trigger": {
+    "condition": null,
+    "config": {
+      "trigger_type": "scheduled",
+      "events": [],
+      "schedule_mode": "recurring",
+      "cron_expression": "0 8 * * *",
+      "one_time_date": null,
+      "timezone": "America/Los_Angeles",
+      "interval_value": null,
+      "interval_unit": null,
+      "interval_anchor": null,
+      "ends_type": "never",
+      "ends_on_date": null,
+      "ends_after_count": null
+    }
+  },
+  "name": "Binding expiry watch",
+  "description": "Daily check for policy bindings expiring within 30 days: notify the agent owner, escalate to their manager after 7 days without a recorded renewal, and open a renewal task."
+}

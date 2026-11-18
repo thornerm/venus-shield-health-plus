@@ -1,0 +1,125 @@
+{
+  "name": "EvidenceItem",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "policy",
+        "attestation",
+        "config_export",
+        "screenshot",
+        "report",
+        "baa",
+        "risk_register"
+      ]
+    },
+    "requirement_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "agent_id": {
+      "type": "string"
+    },
+    "agent_name": {
+      "type": "string"
+    },
+    "policy_id": {
+      "type": "string"
+    },
+    "policy_title": {
+      "type": "string"
+    },
+    "source_system": {
+      "type": "string"
+    },
+    "file_url": {
+      "type": "string"
+    },
+    "last_reviewed_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "valid_until": {
+      "type": "string",
+      "format": "date"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "current",
+        "expired",
+        "missing"
+      ],
+      "default": "current"
+    },
+    "submitter_type": {
+      "type": "string",
+      "enum": [
+        "vendor",
+        "agent_owner",
+        "consultant",
+        "connector"
+      ],
+      "default": "consultant"
+    },
+    "vendor_id": {
+      "type": "string"
+    },
+    "vendor_name": {
+      "type": "string"
+    },
+    "review_status": {
+      "type": "string",
+      "enum": [
+        "pending_check",
+        "incomplete",
+        "reminder_sent",
+        "pending_verification",
+        "verified",
+        "needs_refresh",
+        "rejected"
+      ],
+      "default": "pending_check"
+    },
+    "review_note": {
+      "type": "string"
+    },
+    "vendor_response": {
+      "type": "string"
+    },
+    "vendor_response_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "missing_requirements": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "reminder_sent_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "verification_owner": {
+      "type": "string"
+    },
+    "verified_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "title",
+    "type"
+  ]
+}

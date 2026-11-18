@@ -1,0 +1,76 @@
+{
+  "name": "QuestionItem",
+  "type": "object",
+  "properties": {
+    "questionnaire_id": {
+      "type": "string"
+    },
+    "number": {
+      "type": "string"
+    },
+    "section": {
+      "type": "string"
+    },
+    "question_text": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "data_governance",
+        "model_lifecycle",
+        "human_oversight",
+        "security",
+        "incident_response"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "answered",
+        "needs_evidence",
+        "needs_input",
+        "unmatched"
+      ],
+      "default": "unmatched"
+    },
+    "answer_text": {
+      "type": "string"
+    },
+    "matched_answer_id": {
+      "type": "string"
+    },
+    "confidence": {
+      "type": "number",
+      "default": 0
+    },
+    "review_state": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "suggested",
+        "human_approved"
+      ],
+      "default": "draft"
+    },
+    "reviewer": {
+      "type": "string"
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "ai_rationale": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "questionnaire_id",
+    "question_text"
+  ]
+}

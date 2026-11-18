@@ -1,0 +1,56 @@
+{
+  "name": "TrustPageShare",
+  "type": "object",
+  "properties": {
+    "label": {
+      "type": "string"
+    },
+    "token": {
+      "type": "string"
+    },
+    "scope": {
+      "type": "string"
+    },
+    "agent_count": {
+      "type": "number",
+      "default": 0
+    },
+    "expires_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "expired",
+        "revoked"
+      ],
+      "default": "active"
+    },
+    "view_count": {
+      "type": "number",
+      "default": 0
+    },
+    "last_viewed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "never_phi": {
+      "type": "boolean",
+      "default": true
+    },
+    "created_for": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 1000
+    }
+  },
+  "required": [
+    "label",
+    "token",
+    "expires_date"
+  ]
+}

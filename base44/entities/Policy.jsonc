@@ -1,0 +1,92 @@
+{
+  "name": "Policy",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "code": {
+      "type": "string"
+    },
+    "template_key": {
+      "type": "string",
+      "enum": [
+        "ai_acceptable_use",
+        "vendor_subprocessor_management",
+        "human_oversight",
+        "ai_incident_response",
+        "model_change_management",
+        "phi_in_prompt",
+        "ab_3030",
+        "colorado_ai",
+        "texas_traiga",
+        "onc_hti_1"
+      ]
+    },
+    "jurisdiction": {
+      "type": "string",
+      "enum": [
+        "federal",
+        "CA",
+        "CO",
+        "TX",
+        "ONC",
+        "multi"
+      ]
+    },
+    "is_addon": {
+      "type": "boolean",
+      "default": false
+    },
+    "summary": {
+      "type": "string"
+    },
+    "body": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "in_review",
+        "approved",
+        "delivered"
+      ],
+      "default": "draft"
+    },
+    "current_version": {
+      "type": "string",
+      "default": "v0.1"
+    },
+    "owner_name": {
+      "type": "string"
+    },
+    "approval_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "delivered_at": {
+      "type": "string",
+      "format": "date"
+    },
+    "last_reviewed_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "retention_until": {
+      "type": "string",
+      "format": "date"
+    },
+    "applies_to": {
+      "type": "string"
+    },
+    "source_note": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "title",
+    "code",
+    "template_key"
+  ]
+}

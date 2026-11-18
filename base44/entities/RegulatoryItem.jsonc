@@ -1,0 +1,48 @@
+{
+  "name": "RegulatoryItem",
+  "type": "object",
+  "properties": {
+    "regulation": {
+      "type": "string"
+    },
+    "jurisdiction": {
+      "type": "string"
+    },
+    "citation": {
+      "type": "string"
+    },
+    "prd_statement": {
+      "type": "string"
+    },
+    "current_status": {
+      "type": "string"
+    },
+    "effective_date": {
+      "type": "string"
+    },
+    "source_url": {
+      "type": "string"
+    },
+    "date_checked": {
+      "type": "string",
+      "format": "date"
+    },
+    "impact": {
+      "type": "string"
+    },
+    "module_artifact": {
+      "type": "string"
+    },
+    "baseline_changed": {
+      "type": "boolean",
+      "default": false
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "regulation",
+    "citation"
+  ]
+}

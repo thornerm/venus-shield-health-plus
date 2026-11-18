@@ -1,0 +1,68 @@
+{
+  "name": "Answer",
+  "type": "object",
+  "properties": {
+    "question": {
+      "type": "string"
+    },
+    "answer_text": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "data_governance",
+        "model_lifecycle",
+        "human_oversight",
+        "security",
+        "incident_response"
+      ]
+    },
+    "requirements": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "evidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "seed_public",
+        "pilot",
+        "redacted_questionnaire",
+        "manual"
+      ]
+    },
+    "last_reviewed_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "reuse_count": {
+      "type": "number",
+      "default": 0
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "needs_refresh"
+      ],
+      "default": "active"
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 1000
+    }
+  },
+  "required": [
+    "question",
+    "answer_text",
+    "category"
+  ]
+}

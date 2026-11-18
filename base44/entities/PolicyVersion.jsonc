@@ -1,0 +1,43 @@
+{
+  "name": "PolicyVersion",
+  "type": "object",
+  "properties": {
+    "policy_id": {
+      "type": "string"
+    },
+    "policy_title": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string"
+    },
+    "body": {
+      "type": "string"
+    },
+    "change_summary": {
+      "type": "string"
+    },
+    "edited_by": {
+      "type": "string"
+    },
+    "approved_by": {
+      "type": "string"
+    },
+    "approved_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "immutable": {
+      "type": "boolean",
+      "default": true
+    },
+    "retention_until": {
+      "type": "string",
+      "format": "date"
+    }
+  },
+  "required": [
+    "policy_id",
+    "version"
+  ]
+}

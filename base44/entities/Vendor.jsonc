@@ -1,0 +1,84 @@
+{
+  "name": "Vendor",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "llm_provider",
+        "subprocessor",
+        "infrastructure",
+        "analytics",
+        "consulting",
+        "other"
+      ]
+    },
+    "contact_name": {
+      "type": "string"
+    },
+    "contact_email": {
+      "type": "string"
+    },
+    "baa_status": {
+      "type": "string",
+      "enum": [
+        "signed",
+        "in_review",
+        "none",
+        "not_required"
+      ],
+      "default": "none"
+    },
+    "baa_signed_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "baa_expires_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "phi_access": {
+      "type": "boolean",
+      "default": false
+    },
+    "risk_score": {
+      "type": "number",
+      "default": 0
+    },
+    "risk_tier": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ]
+    },
+    "data_classes": {
+      "type": "string"
+    },
+    "linked_agent_names": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "owner_name": {
+      "type": "string"
+    },
+    "last_reviewed_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "name",
+    "category"
+  ]
+}
