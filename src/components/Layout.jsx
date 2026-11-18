@@ -101,6 +101,7 @@ const TITLES = {
   '/reports': 'Reports',
   '/partners': 'Partner console',
   '/team': 'Team & access',
+  '/help': 'Help',
   '/sheets-sync': 'Sheets tracker',
 };
 
@@ -160,6 +161,7 @@ function SidebarFooter() {
       <div className="mt-3 flex gap-4 px-1 text-[11px] text-white/50">
         <NavLink to="/about" className="hover:text-white">About</NavLink>
         <NavLink to="/contact" className="hover:text-white">Contact</NavLink>
+        <NavLink to="/help" className="hover:text-white">Help</NavLink>
       </div>
       <p className="mt-3 px-1 text-[10px] leading-relaxed text-white/25">
         Read-only, metadata-first. No PHI. Not in your production request path.
