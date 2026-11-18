@@ -7,6 +7,7 @@ import StatCard from '@/components/StatCard';
 import StatusPill from '@/components/StatusPill';
 import PolicyDialog from '@/components/policies/PolicyDialog';
 import AddOnCard from '@/components/policies/AddOnCard';
+import RuntimePolicies from '@/components/policies/RuntimePolicies';
 import { POLICY_STATUS_LABEL } from '@/lib/constants';
 import { fmtDate, isoDate, downloadDoc, downloadCsv } from '@/lib/format';
 
@@ -153,6 +154,8 @@ export default function PolicyLibrary() {
         <StatCard label="Versions sealed" value={versions.filter((v) => v.immutable).length} hint="Immutable, retained six years" />
         <StatCard label="Jurisdiction add-ons" value={addons.length} hint="CA, CO, TX and ONC-gated" />
       </div>
+
+      <RuntimePolicies />
 
       <div className="overflow-hidden rounded-lg border border-border bg-card">
         <div className="flex items-center justify-between border-b border-border px-4 py-3">
