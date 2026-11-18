@@ -67,6 +67,7 @@ const NAV = [
   {
     label: 'Program',
     items: [
+      { to: '/compliance', label: 'Compliance dashboard', icon: ShieldCheck, adminOnly: true },
       { to: '/alerts', label: 'Renewal alerts', icon: BellRing },
       { to: '/retainer', label: 'Retainer cycle', icon: RefreshCw },
       { to: '/regulatory', label: 'Regulatory tracker', icon: Scale },
@@ -94,6 +95,7 @@ const TITLES = {
   '/questionnaires': 'Questionnaires',
   '/answer-library': 'Answer library',
   '/vendors': 'Vendors & BAAs',
+  '/compliance': 'Compliance dashboard',
   '/alerts': 'Renewal alerts',
   '/retainer': 'Retainer cycle',
   '/regulatory': 'Regulatory tracker',
@@ -110,13 +112,14 @@ function Wordmark() {
 }
 
 function NavBody({ onNavigate }) {
+  const isAdmin = useAuth().user?.role === 'admin';
   return (
     <nav className="sidebar-scroll flex-1 space-y-7 overflow-y-auto px-4 py-6">
       {NAV.map((group) => (
         <div key={group.label}>
           <p className="px-2 pb-2 text-[10px] font-medium uppercase tracking-[0.18em] text-white/30">{group.label}</p>
           <div className="space-y-0.5">
-            {group.items.map(({ to, label, icon: Icon }) => (
+            {group.items.filter((i) => !i.adminOnly || isAdmin).map(({ to, label, icon: Icon }) => (
               <NavLink
                 key={to}
                 to={to}

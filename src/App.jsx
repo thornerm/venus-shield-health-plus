@@ -25,6 +25,7 @@ import Retainer from '@/pages/Retainer';
 import RenewalAlerts from '@/pages/RenewalAlerts';
 import Regulatory from '@/pages/Regulatory';
 import Kpis from '@/pages/Kpis';
+import Compliance from '@/pages/Compliance';
 import Partners from '@/pages/Partners';
 import Team from '@/pages/Team';
 import Help from '@/pages/Help';
@@ -98,6 +99,7 @@ const AuthenticatedApp = () => {
         <Route path="/retainer" element={<Retainer />} />
         <Route path="/regulatory" element={<Regulatory />} />
         <Route path="/kpis" element={<Kpis />} />
+        <Route path="/compliance" element={<Compliance />} />
         <Route path="/partners" element={<Partners />} />
         <Route path="/team" element={<Team />} />
         <Route path="/help" element={<Help />} />

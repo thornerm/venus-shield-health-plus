@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { AlertTriangle, ArrowRight, ClipboardList, ShieldAlert } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import PageHeader from '@/components/PageHeader';
+import { useAuth } from '@/lib/AuthContext';
 import StatCard from '@/components/StatCard';
 import RedFlagQueue from '@/components/dashboard/RedFlagQueue';
 import DealDeadlines from '@/components/dashboard/DealDeadlines';
@@ -14,6 +15,7 @@ import { buildPackRows, summarizePack } from '@/lib/packs';
 import { daysUntil } from '@/lib/format';
 
 export default function Dashboard() {
+  const isAdmin = useAuth().user?.role === 'admin';
   const [data, setData] = useState({
     agents: [], connectors: [], policies: [], bindings: [], vendors: [], evidence: [],
     questionnaires: [], items: [], packs: [], shares: [], regulatory: [], sprints: [], intakes: [],
@@ -96,6 +98,11 @@ export default function Dashboard() {
             >
               <ClipboardList className="h-3.5 w-3.5" /> Open live questionnaire
             </Link>
+            {isAdmin && (
+              <Link to="/compliance" className="inline-flex items-center gap-2 rounded-[3px] border border-border bg-card px-3.5 py-2 text-[12.5px] font-medium text-foreground transition-colors hover:bg-muted">
+                Compliance dashboard
+              </Link>
+            )}
             <Link
               to="/evidence"
               className="inline-flex items-center gap-2 rounded-[3px] border border-border bg-card px-3.5 py-2 text-[12.5px] font-medium text-foreground transition-colors hover:bg-muted"
