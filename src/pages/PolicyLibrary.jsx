@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { FileDown, FileText, ShieldCheck } from 'lucide-react';
+import { FileDown, FileText, ShieldCheck, Upload } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import { useToast } from '@/components/ui/use-toast';
 import PageHeader from '@/components/PageHeader';
@@ -8,6 +8,7 @@ import StatusPill from '@/components/StatusPill';
 import PolicyDialog from '@/components/policies/PolicyDialog';
 import AddOnCard from '@/components/policies/AddOnCard';
 import RuntimePolicies from '@/components/policies/RuntimePolicies';
+import PolicyImportDialog from '@/components/policies/PolicyImportDialog';
 import { POLICY_STATUS_LABEL } from '@/lib/constants';
 import { fmtDate, isoDate, downloadDoc, downloadCsv } from '@/lib/format';
 
@@ -26,6 +27,7 @@ export default function PolicyLibrary() {
   const [selected, setSelected] = useState(null);
   const [busy, setBusy] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [importOpen, setImportOpen] = useState(false);
 
   const load = useCallback(async () => {
     const [p, v, b, a] = await Promise.all([
@@ -140,6 +142,9 @@ export default function PolicyLibrary() {
           <>
             <button onClick={exportPackIndex} className="inline-flex items-center gap-2 rounded-[3px] border border-border bg-card px-3.5 py-2 text-[12.5px] font-medium text-foreground hover:bg-muted">
               <FileDown className="h-3.5 w-3.5" /> Export pack index
+            </button>
+            <button onClick={() => setImportOpen(true)} className="inline-flex items-center gap-2 rounded-[3px] border border-border bg-card px-3.5 py-2 text-[12.5px] font-medium text-foreground hover:bg-muted">
+              <Upload className="h-3.5 w-3.5" /> Import CSV
             </button>
             <button onClick={() => setSelected(templates[0])} className="inline-flex items-center gap-2 rounded-[3px] bg-primary px-3.5 py-2 text-[12.5px] font-medium text-primary-foreground hover:opacity-90">
               <FileText className="h-3.5 w-3.5" /> Open latest policy
@@ -269,6 +274,13 @@ export default function PolicyLibrary() {
         onSaveVersion={saveVersion}
         onApprove={approve}
         onDeliver={deliver}
+      />
+
+      <PolicyImportDialog
+        open={importOpen}
+        onOpenChange={setImportOpen}
+        existingPolicies={policies}
+        onImported={load}
       />
     </div>
   );
