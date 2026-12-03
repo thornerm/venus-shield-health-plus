@@ -56,8 +56,10 @@ const FEASIBILITY = [
 
 const STATUS_TONE = { Available: 'ok', Partial: 'warning', 'Not available': 'critical', Unverified: 'neutral' };
 
+const TRACKER_URL = 'https://docs.google.com/spreadsheets/d/10nzcpdClaeyrgijJDDfjY-zQQMM0VY_a-rCgzrT3I9w/edit?usp=sharing';
+
 const ASSUMPTIONS = [
-  'The approved PRD baseline governs regulatory status. Rows marked as changed carry the PRD\u2019s statement that Colorado SB 24-205 was repealed on 14 May 2026 and replaced by SB 26-189, effective 1 January 2027.',
+  'The linked Google Sheet control catalog governs regulatory status; the earlier PRD tracker is no longer the baseline. Rows marked as changed carry the catalog statement that Colorado SB 24-205 was repealed on 14 May 2026 and replaced by SB 26-189, effective 1 January 2027.',
   'Primary-source verification is recorded per row with a check date. Recording a check is an operator assertion; outside healthcare counsel confirms deliverable wording.',
   'The HHS Security Rule update is treated as a proposal, so no compliance claim is made against it. The register is shaped as a prospective asset inventory only.',
   'ONC HTI-1 applies only to ONC-certified health IT. Meridian is not certified, so the template is shipped as reference and excluded from the pack.',
@@ -106,7 +108,17 @@ export default function Regulatory() {
       <PageHeader
         eyebrow="Crosswalk verification · checked 2026-10-27"
         title="Regulatory tracker"
-        description="Every crosswalk row with its current status, effective date, primary source and the artifact it drives. A repealed or proposed rule never becomes a compliance claim."
+        description="Every crosswalk row with its current status, effective date, primary source and the artifact it drives, linked to the Google Sheet control catalog. A repealed or proposed rule never becomes a compliance claim."
+        actions={
+          <a
+            href={TRACKER_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-2 rounded-[3px] border border-border bg-card px-3.5 py-2 text-[12.5px] font-medium text-foreground hover:bg-muted"
+          >
+            <ExternalLink className="h-3.5 w-3.5" /> Open tracker sheet
+          </a>
+        }
       />
 
       <div className="mb-5 flex flex-wrap gap-2">
@@ -121,13 +133,15 @@ export default function Regulatory() {
           <h2 className="flex items-center gap-2 text-[13px] font-medium text-foreground">
             <Scale className="h-3.5 w-3.5 text-muted-foreground" /> Requirement crosswalk
           </h2>
-          <span className="text-[11px] text-muted-foreground">PRD statement → current status → artifact</span>
+          <a href={TRACKER_URL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[11px] text-primary hover:underline">
+            Source: Google Sheet tracker <ExternalLink className="h-2.5 w-2.5" />
+          </a>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[1040px]">
             <thead>
               <tr className="border-b border-border bg-muted text-left">
-                {['Requirement', 'PRD statement', 'Current status', 'Effective', 'Source', 'Checked', 'Artifact', ''].map((h) => (
+                {['Requirement', 'Tracker statement', 'Current status', 'Effective', 'Source', 'Checked', 'Artifact', ''].map((h) => (
                   <th key={h} className="px-3 py-2 text-[10px] font-medium uppercase tracking-[0.12em] text-muted-foreground">{h}</th>
                 ))}
               </tr>
