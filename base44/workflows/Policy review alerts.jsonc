@@ -1,0 +1,44 @@
+{
+  "definition": {
+    "document": {
+      "dsl": "1.0.0",
+      "name": "policy_review_alerts",
+      "version": "1.0",
+      "namespace": "base44"
+    },
+    "do": [
+      {
+        "email_policy_review_alerts": {
+          "call": "invoke_backend_function",
+          "with": {
+            "function_name": "policyReviewAlerts"
+          },
+          "then": "end",
+          "x-base44": {
+            "title": "Email policies due for review",
+            "description": "Policies nearing review expiry or awaiting manual review, sent from Gmail"
+          }
+        }
+      }
+    ]
+  },
+  "trigger": {
+    "condition": null,
+    "config": {
+      "trigger_type": "scheduled",
+      "events": [],
+      "schedule_mode": "recurring",
+      "cron_expression": "0 8 * * *",
+      "one_time_date": null,
+      "timezone": "America/Los_Angeles",
+      "interval_value": null,
+      "interval_unit": null,
+      "interval_anchor": null,
+      "ends_type": "never",
+      "ends_on_date": null,
+      "ends_after_count": null
+    }
+  },
+  "name": "Policy review alerts",
+  "description": "Every morning at 8am, emails the team through Gmail when a policy in the library is within 30 days of its annual review expiry, is overdue, or is waiting on a manual review."
+}
