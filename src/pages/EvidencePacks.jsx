@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { FileCheck2, FileDown, FileJson, RefreshCw, ShieldCheck, Upload } from 'lucide-react';
-import FileAccessButtons from '@/components/evidence/FileAccessButtons';
+import EvidenceInventoryTable from '@/components/evidence/EvidenceInventoryTable';
 import VendorEvidenceDialog from '@/components/evidence/VendorEvidenceDialog';
 import { base44 } from '@/api/base44Client';
 import { useToast } from '@/components/ui/use-toast';
@@ -10,6 +10,7 @@ import StatusPill from '@/components/StatusPill';
 import { buildPackRows, summarizePack, REQUIREMENTS } from '@/lib/packs';
 import { fmtDate, daysSince, downloadFile } from '@/lib/format';
 import { exportPackPdf } from '@/lib/pdf';
+import { scoreEvidenceItems } from '@/lib/evidenceScore';
 import { listAll } from '@/lib/listAll';
 
 const bump = (version) => `v${Number((version || 'v4').replace('v', '')) + 1}`;
@@ -62,6 +63,8 @@ export default function EvidencePacks() {
   const summary = summarizePack(freshRows);
   const frameworks = useMemo(() => Array.from(new Set(REQUIREMENTS.map((r) => r.framework))), []);
   const expired = evidence.filter((e) => e.status === 'expired');
+  const scores = useMemo(() => scoreEvidenceItems({ evidence, policies }), [evidence, policies]);
+  const inventory = evidence.slice(0, 14);
 
   const generate = async () => {
     setBusy(true);
@@ -212,22 +215,11 @@ export default function EvidencePacks() {
           </h2>
           <span className="text-[11px] text-muted-foreground">Vanta/Drata export by file upload in MVP</span>
         </div>
-        <div className="grid grid-cols-1 gap-x-6 gap-y-1 px-4 py-3 sm:grid-cols-2">
-          {evidence.slice(0, 14).map((e) => (
-            <div key={e.id} className="flex items-center justify-between gap-2 border-b border-dashed border-border py-1.5">
-              <div className="min-w-0">
-                <p className="truncate text-[11.5px] text-foreground">{e.title}</p>
-                <p className="text-[10px] text-muted-foreground">{e.type.replace('_', ' ')} · {(e.requirement_refs || []).slice(0, 2).join(' · ')}</p>
-              </div>
-              <div className="flex shrink-0 items-center gap-3">
-                <FileAccessButtons item={e} role="reviewer" source="evidence_packs" />
-                <StatusPill tone={e.status === 'current' ? 'ok' : e.status === 'expired' ? 'critical' : 'warning'}>{e.status}</StatusPill>
-              </div>
-            </div>
-          ))}
-        </div>
+        <EvidenceInventoryTable items={inventory} scores={scores} total={REQUIREMENTS.length} />
         <p className="border-t border-border px-4 py-2 text-[10.5px] text-muted-foreground">
-          Showing 14 of {evidence.length} items. Evidence never contains PHI; the pack cites artifacts, it does not reproduce records.
+          Showing {inventory.length} of {evidence.length} items. The coverage score counts how many of the {REQUIREMENTS.length} tracked
+          requirements a file fulfils, through its requirement refs or the policy it evidences. Evidence never contains PHI; the pack
+          cites artifacts, it does not reproduce records.
         </p>
       </section>
 
