@@ -5,14 +5,16 @@ import { addDays, isoDate } from '@/lib/format';
 const input = 'w-full rounded-[3px] border border-border bg-white px-2.5 py-1.5 text-[12.5px] text-foreground outline-none focus:border-primary focus:ring-2 focus:ring-primary/15';
 const label = 'mb-1 block text-[10px] font-medium uppercase tracking-[0.1em] text-muted-foreground';
 
+const newToken = () => `ts_${Math.random().toString(36).slice(2, 10)}`;
+
 export default function TrustShareDialog({ open, onOpenChange, onCreate, busy }) {
   const [labelValue, setLabelValue] = useState('');
   const [createdFor, setCreatedFor] = useState('');
-  const [scope, setScope] = useState('Agent register, policy pack, evidence pack');
-  const [token, setToken] = useState('');
+  const [token, setToken] = useState(newToken);
   const [expiresDate, setExpiresDate] = useState(() => addDays(30));
+  const [scope, setScope] = useState('Agent register, policy pack, evidence pack');
 
-  const tokenInvalid = token.length > 0 && token.length < 6;
+  const tokenInvalid = token.length < 6;
   const expiresInvalid = !expiresDate || expiresDate < isoDate();
 
   return (
@@ -34,11 +36,7 @@ export default function TrustShareDialog({ open, onOpenChange, onCreate, busy })
             <input value={createdFor} onChange={(e) => setCreatedFor(e.target.value)} placeholder="Bayview Health AI governance committee" className={input} />
           </div>
           <div>
-            <label className={label}>Scope</label>
-            <input value={scope} onChange={(e) => setScope(e.target.value)} className={input} />
-          </div>
-          <div>
-            <label className={label}>Link token (optional)</label>
+            <label className={label}>Token</label>
             <input
               value={token}
               onChange={(e) => setToken(e.target.value.toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 40))}
@@ -46,15 +44,19 @@ export default function TrustShareDialog({ open, onOpenChange, onCreate, busy })
               className={input}
             />
             <p className="mt-1 text-[10.5px] text-muted-foreground">
-              {tokenInvalid ? 'Use at least 6 characters (letters, numbers, dashes).' : 'Letters, numbers, dashes and underscores. Left blank, a random token is generated.'}
+              {tokenInvalid ? 'Use at least 6 characters (letters, numbers, dashes).' : 'Prefilled and editable: the public link is /trust/<token>. Letters, numbers, dashes and underscores.'}
             </p>
           </div>
           <div>
-            <label className={label}>Expires on</label>
+            <label className={label}>Expiry date</label>
             <input type="date" min={isoDate()} value={expiresDate} onChange={(e) => setExpiresDate(e.target.value)} className={input} />
             <p className="mt-1 text-[10.5px] text-muted-foreground">
               {expiresInvalid ? 'Choose today or a future date.' : 'Expiry is enforced on the public link, not by convention.'}
             </p>
+          </div>
+          <div>
+            <label className={label}>Scope</label>
+            <input value={scope} onChange={(e) => setScope(e.target.value)} className={input} />
           </div>
         </div>
         <div className="flex justify-end gap-2 border-t border-border px-5 py-3">
@@ -65,7 +67,7 @@ export default function TrustShareDialog({ open, onOpenChange, onCreate, busy })
               onCreate({ label: labelValue, created_for: createdFor, scope, token, expires_date: expiresDate });
               setLabelValue('');
               setCreatedFor('');
-              setToken('');
+              setToken(newToken());
             }}
             className="rounded-[3px] bg-primary px-3.5 py-1.5 text-[12px] font-medium text-primary-foreground disabled:opacity-40"
           >
