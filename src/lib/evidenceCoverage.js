@@ -1,9 +1,6 @@
 import { daysUntil } from '@/lib/format';
 import { REQUIREMENTS } from '@/lib/packs';
 
-const MIN_DIGITS = 4;
-const MIN_TEXT = 6;
-
 const GENERIC = new Set([
   'hipaa', 'security', 'privacy', 'rule', 'health', 'insurance', 'portability', 'accountability',
   'federal', 'regulation', 'regulations', 'requirement', 'requirements', 'data', 'breach',
@@ -20,7 +17,7 @@ const normalize = (value) => String(value ?? '').toLowerCase().replace(/[^a-z0-9
 const digitKey = (value) => (String(value ?? '').match(/\d+/g) || []).join('');
 const words = (value) => String(value ?? '').toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
 const distinctiveWords = (value) =>
-  words(value).filter((w) => w.length >= 4 && !GENERIC_WORDS.has(w) && !/^\d+$/.test(w));
+  words(value).filter((w) => w.length >= 4 && !GENERIC.has(w) && !/^\d+$/.test(w));
 
 const digitOverlap = (a, b) => {
   const left = digitKey(a);
@@ -49,7 +46,7 @@ export function evidenceState(item) {
   return item.review_status === 'verified' ? 'current' : 'unverified';
 }
 
-function resolveCoverage(items, forceMissing = false) {
+function resolveCoverage(items) {
   const states = items.map(evidenceState);
   const issues = new Set();
   if (states.includes('outdated')) issues.add('outdated');
@@ -133,7 +130,7 @@ export function buildRegulationCoverage({ requirements = [], evidence = [], poli
 
       const { linkedPolicies: evidencePolicies, agentNames } = linkPolicies(linkedEvidence, policies, bindings);
       const linkedPolicies = [...codePolicies, ...evidencePolicies.filter((p) => !codeIds.has(p.id))];
-      const { status, issues } = resolve(linkedEvidence);
+      const { status, issues } = resolveCoverage(linkedEvidence);
 
       return {
         id: requirement.id,
@@ -175,7 +172,7 @@ export function buildQuestionCoverage({ questions = [], questionnaires = [], evi
 
       const linkedEvidence = [...linked.values()];
       const { linkedPolicies, agentNames } = linkPolicies(linkedEvidence, policies, bindings);
-      const base = resolve(linkedEvidence);
+      const base = resolveCoverage(linkedEvidence);
       const awaitingApproval = question.review_state && question.review_state !== 'human_approved';
       const issues = new Set(base.issues);
       if (awaitingApproval && linkedEvidence.length) issues.add('unverified');
