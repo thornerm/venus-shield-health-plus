@@ -45,26 +45,38 @@ export default function TrustPages() {
     const token = (requestedToken || '').trim() || newTrustToken();
     if (shares.some((s) => s.token === token)) {
       toast({ title: 'Token already in use', description: 'Pick a different token for this share.', variant: 'destructive' });
-      return;
+      return false;
     }
     setBusy(true);
-    const created = await base44.entities.TrustPageShare.create({
-      label,
-      token,
-      scope,
-      created_for,
-      expires_date,
-      agent_count: agents.filter((a) => a.status !== 'retired').length,
-      status: 'active',
-      view_count: 0,
-      never_phi: true,
-    });
-    base44.analytics.track({ eventName: 'trust_page_shared' });
-    await load();
-    setSelectedId(created.id);
-    setBusy(false);
-    setDialogOpen(false);
-    toast({ title: 'Trust Page created', description: `Expires ${fmtDate(expires_date)} · viewer access is logged.` });
+    try {
+      const created = await base44.entities.TrustPageShare.create({
+        label,
+        token,
+        scope,
+        created_for,
+        expires_date,
+        agent_count: agents.filter((a) => a.status !== 'retired').length,
+        status: 'active',
+        view_count: 0,
+        never_phi: true,
+      });
+      // Show the saved share from the create response so the link is available immediately.
+      setShares((prev) => [created, ...prev]);
+      setSelectedId(created.id);
+      setDialogOpen(false);
+      base44.analytics.track({ eventName: 'trust_page_shared' });
+      toast({ title: 'Trust Page created', description: `Expires ${fmtDate(expires_date)} · viewer access is logged.` });
+      return true;
+    } catch (error) {
+      toast({
+        title: 'Share not created',
+        description: error?.message || 'The trust page share could not be saved. Try again.',
+        variant: 'destructive',
+      });
+      return false;
+    } finally {
+      setBusy(false);
+    }
   };
 
   const copyLink = async (share) => {

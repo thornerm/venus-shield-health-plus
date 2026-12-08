@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { addDays, isoDate } from '@/lib/format';
 import { newTrustToken, MIN_TRUST_TOKEN_LENGTH } from '@/lib/trustToken';
@@ -12,9 +12,36 @@ export default function TrustShareDialog({ open, onOpenChange, onCreate, busy })
   const [token, setToken] = useState(newTrustToken);
   const [expiresDate, setExpiresDate] = useState(() => addDays(30));
   const [scope, setScope] = useState('Agent register, policy pack, evidence pack');
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState('');
 
   const tokenInvalid = token.length < MIN_TRUST_TOKEN_LENGTH;
   const expiresInvalid = !expiresDate || expiresDate < isoDate();
+
+  // Every open starts from a clean, valid form so a failed attempt never blocks a retry.
+  useEffect(() => {
+    if (!open) return;
+    setLabelValue('');
+    setCreatedFor('');
+    setToken(newTrustToken());
+    setExpiresDate(addDays(30));
+    setScope('Agent register, policy pack, evidence pack');
+    setError('');
+    setSubmitting(false);
+  }, [open]);
+
+  const submit = async () => {
+    setError('');
+    setSubmitting(true);
+    try {
+      const created = await onCreate({ label: labelValue.trim(), created_for: createdFor.trim(), scope, token, expires_date: expiresDate });
+      if (created === false) setError('The share was not created. Check the message above and try again.');
+    } catch (err) {
+      setError(err?.message || 'The share could not be created. Try again.');
+    } finally {
+      setSubmitting(false);
+    }
+  };
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -58,19 +85,15 @@ export default function TrustShareDialog({ open, onOpenChange, onCreate, busy })
             <input value={scope} onChange={(e) => setScope(e.target.value)} className={input} />
           </div>
         </div>
-        <div className="flex justify-end gap-2 border-t border-border px-5 py-3">
+        <div className="flex items-center justify-end gap-2 border-t border-border px-5 py-3">
+          {error && <p className="mr-auto text-[11px] leading-snug text-[#B42318]">{error}</p>}
           <button onClick={() => onOpenChange(false)} className="rounded-[3px] px-3 py-1.5 text-[12px] text-muted-foreground">Cancel</button>
           <button
-            disabled={busy || !labelValue.trim() || tokenInvalid || expiresInvalid}
-            onClick={() => {
-              onCreate({ label: labelValue, created_for: createdFor, scope, token, expires_date: expiresDate });
-              setLabelValue('');
-              setCreatedFor('');
-              setToken(newTrustToken());
-            }}
+            disabled={busy || submitting || !labelValue.trim() || tokenInvalid || expiresInvalid}
+            onClick={submit}
             className="rounded-[3px] bg-primary px-3.5 py-1.5 text-[12px] font-medium text-primary-foreground disabled:opacity-40"
           >
-            Create link
+            {busy || submitting ? 'Creating…' : 'Create link'}
           </button>
         </div>
       </DialogContent>
