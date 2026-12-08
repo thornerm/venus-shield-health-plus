@@ -1,5 +1,43 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.54';
 
+// This endpoint is open to anyone, so the paid drafting call is capped per visitor and per day.
+const DAILY_PER_VISITOR = 20;
+const DAILY_TOTAL = 200;
+
+async function visitorHash(req) {
+  const forwarded = req.headers.get('x-forwarded-for') || req.headers.get('x-real-ip') || '';
+  const ip = forwarded.split(',')[0].trim() || 'unknown';
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(ip));
+  return [...new Uint8Array(digest)]
+    .slice(0, 8)
+    .map((b) => b.toString(16).padStart(2, '0'))
+    .join('');
+}
+
+async function readCounter(base44, key, window) {
+  const found = await base44.asServiceRole.entities.UsageCounter.filter({ key, window }, { limit: 1 });
+  const list = Array.isArray(found) ? found : (found && found.items) || [];
+  return list[0] || null;
+}
+
+async function takeBudget(base44, window, visitor) {
+  const counters = [
+    { key: `suggestAnswer:visitor:${visitor}`, limit: DAILY_PER_VISITOR },
+    { key: 'suggestAnswer:all', limit: DAILY_TOTAL },
+  ];
+  const existing = await Promise.all(counters.map((c) => readCounter(base44, c.key, window)));
+  if (counters.some((c, i) => (existing[i] ? existing[i].count || 0 : 0) >= c.limit)) return false;
+  const db = base44.asServiceRole.entities.UsageCounter;
+  await Promise.all(
+    counters.map((c, i) =>
+      existing[i]
+        ? db.update(existing[i].id, { count: (existing[i].count || 0) + 1 })
+        : db.create({ key: c.key, window, count: 1 })
+    )
+  );
+  return true;
+}
+
 // Bedrock-assisted answer drafting. Returns a suggestion only: the human review
 // gate lives in the Module (a suggestion is never written to a QuestionItem).
 export default async function (req) {
@@ -15,6 +53,15 @@ export default async function (req) {
     if (!question) return Response.json({ error: 'question is required' }, { status: 400 });
 
     const base44 = createClientFromRequest(req);
+
+    const window = new Date().toISOString().slice(0, 10);
+    const allowed = await takeBudget(base44, window, await visitorHash(req));
+    if (!allowed) {
+      return Response.json(
+        { error: 'The daily AI drafting limit is used up. Library match and manual drafting still work.' },
+        { status: 429 }
+      );
+    }
 
     const prompt = `You are drafting an answer for a US health-tech vendor responding to a hospital AI governance vendor questionnaire. The vendor runs AI agents against PHI-capable workflows. Shield is a read-only agent register and evidence engine: agent metadata only, no PHI, never in the production request path.
 

@@ -9,7 +9,10 @@ export default async function (req) {
     if (!user) return Response.json({ error: "Unauthorized" }, { status: 401 });
 
     const body = await req.json().catch(() => ({}));
-    const { agent_id, action_type, target_system } = body;
+    const text = (value, max) => (typeof value === 'string' ? value.trim().slice(0, max) : '');
+    const agent_id = text(body.agent_id, 120);
+    const action_type = text(body.action_type, 80);
+    const target_system = text(body.target_system, 120);
     if (!agent_id || !action_type || !target_system) {
       return Response.json({ error: "agent_id, action_type and target_system are required." }, { status: 400 });
     }
@@ -28,13 +31,19 @@ export default async function (req) {
     };
 
     const result = evaluateGovernance({ agent, policies, action, requester });
-    const record = await base44.entities.ActionRecord.create(
-      buildActionRecordPayload({ agent, action, result, source: "ui", requestedBy: requester })
-    );
-
+    // The autonomy ratchet belongs to the key-authenticated runtime (enforce): a console
+    // evaluation must never change a live passport.
+    const recordResult = { ...result, downgrade: false, newAuto: result.prevAuto };
     if (result.downgrade) {
-      await base44.asServiceRole.entities.ShieldAgent.update(agent.id, { autonomy_level: "restricted" });
+      recordResult.reasons = result.reasons.map((line) =>
+        line.includes("RATCHET")
+          ? line.replace(/RATCHET: .*$/, "RATCHET: The autonomy ratchet applies to the agent runtime only; this console evaluation left the passport unchanged.")
+          : line
+      );
     }
+    const record = await base44.entities.ActionRecord.create(
+      buildActionRecordPayload({ agent, action, result: recordResult, source: "ui", requestedBy: requester })
+    );
 
     return Response.json({
       record,

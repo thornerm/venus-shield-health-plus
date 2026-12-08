@@ -58,17 +58,7 @@ export default function EvidenceCoverage() {
     setSyncing(true);
     try {
       const res = await base44.functions.invoke('syncMissingEvidenceToTasks', {
-        items: missing.map((r) => ({
-          title: `Evidence needed: ${r.title}`,
-          notes: [
-            r.reference,
-            r.context,
-            r.kind === 'regulatory' ? 'Regulatory requirement' : 'Questionnaire question',
-            'Flagged as missing in Venus Shield evidence coverage.',
-          ]
-            .filter(Boolean)
-            .join('\n'),
-        })),
+        items: missing.map((r) => ({ kind: r.kind, id: r.id })),
       });
       const { created = 0, skipped = 0, failed = 0 } = res.data || {};
       toast({

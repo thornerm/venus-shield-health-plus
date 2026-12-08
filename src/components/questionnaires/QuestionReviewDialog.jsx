@@ -36,7 +36,9 @@ export default function QuestionReviewDialog({ item, questionnaire, answers, evi
       setText(res.data.suggestion || '');
       setEditing(true);
     } catch (error) {
-      setAi({ error: 'Drafting unavailable. Library match and manual drafting still work.' });
+      setAi({
+        error: error?.response?.data?.error || 'Drafting unavailable. Library match and manual drafting still work.',
+      });
     } finally {
       setDrafting(false);
     }

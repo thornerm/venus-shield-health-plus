@@ -1,0 +1,48 @@
+{
+  "name": "UsageCounter",
+  "type": "object",
+  "title": "Usage Counter",
+  "description": "Request counters that cap anonymous access to paid operations. Written only by backend functions.",
+  "properties": {
+    "key": {
+      "type": "string",
+      "title": "Counter Key"
+    },
+    "window": {
+      "type": "string",
+      "title": "Window",
+      "description": "The UTC date the counter belongs to, as YYYY-MM-DD."
+    },
+    "count": {
+      "type": "number",
+      "title": "Count",
+      "default": 0
+    }
+  },
+  "required": [
+    "key",
+    "window"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

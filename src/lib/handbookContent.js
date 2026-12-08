@@ -36,7 +36,7 @@ export const HANDBOOK = [
       ['Blast radius', '5 = exfiltration; 4 = $50k+; 3 = $10k+; 2 = any spend; 1 = none.'],
       ['Reversibility', 'Irreversible (delete/exfil); partially (payments, blast 4+); reversible.'],
       ['Policy conflict', 'blocked beats approval_required beats allow, then by priority.'],
-      ['Autonomy ratchet', 'A blocked verdict downgrades the agent to restricted (one-way).'],
+      ['Autonomy ratchet', 'A blocked verdict from the agent runtime downgrades the agent to restricted (one-way).'],
     ],
   },
   {

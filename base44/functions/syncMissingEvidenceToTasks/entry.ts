@@ -3,6 +3,10 @@ import { createClientFromRequest } from 'npm:@base44/sdk@0.8.54';
 const MAX_ITEMS = 50;
 const TASKS_URL = 'https://tasks.googleapis.com/tasks/v1/users/@me/lists/@default/tasks';
 
+function asRows(result) {
+  return Array.isArray(result) ? result : (result && result.items) || [];
+}
+
 export default async function (req) {
   try {
     const base44 = createClientFromRequest(req);
@@ -10,14 +14,62 @@ export default async function (req) {
     if (!user) return Response.json({ error: 'Unauthorized' }, { status: 401 });
 
     const body = await req.json().catch(() => ({}));
-    const incoming = Array.isArray(body.items) ? body.items : [];
-    const items = incoming
-      .filter((item) => item && typeof item.title === 'string' && item.title.trim())
-      .slice(0, MAX_ITEMS)
-      .map((item) => ({
-        title: item.title.trim().slice(0, 250),
-        notes: typeof item.notes === 'string' ? item.notes.slice(0, 1500) : '',
-      }));
+    const incoming = Array.isArray(body.items) ? body.items.slice(0, MAX_ITEMS) : [];
+    const idsOf = (kind) => [
+      ...new Set(
+        incoming
+          .filter((item) => item && item.kind === kind && typeof item.id === 'string' && /^[a-f0-9]{24}$/i.test(item.id.trim()))
+          .map((item) => item.id.trim())
+      ),
+    ];
+
+    const regulatoryIds = idsOf('regulatory');
+    const questionIds = idsOf('question');
+    if (regulatoryIds.length === 0 && questionIds.length === 0) {
+      return Response.json({ error: 'No missing evidence items to sync' }, { status: 400 });
+    }
+
+    // Task text is built from the stored records, never from caller-supplied wording.
+    const admin = base44.asServiceRole;
+    const [requirements, questions] = await Promise.all([
+      regulatoryIds.length ? admin.entities.RegulatoryItem.filter({ id: { $in: regulatoryIds } }) : [],
+      questionIds.length ? admin.entities.QuestionItem.filter({ id: { $in: questionIds } }) : [],
+    ]);
+    const requirementRows = asRows(requirements);
+    const questionRows = asRows(questions);
+
+    const questionnaireIds = [...new Set(questionRows.map((q) => q.questionnaire_id).filter(Boolean))];
+    const questionnaires = questionnaireIds.length
+      ? asRows(await admin.entities.Questionnaire.filter({ id: { $in: questionnaireIds } }))
+      : [];
+    const questionnaireTitles = new Map(questionnaires.map((q) => [q.id, q.title]));
+
+    const items = [
+      ...requirementRows.map((r) => ({
+        title: `Evidence needed: ${r.regulation || 'Regulatory requirement'}`.slice(0, 250),
+        notes: [
+          r.citation,
+          [r.jurisdiction, r.current_status].filter(Boolean).join(' · '),
+          'Regulatory requirement',
+          'Flagged as missing in Venus Shield evidence coverage.',
+        ]
+          .filter(Boolean)
+          .join('\n')
+          .slice(0, 1500),
+      })),
+      ...questionRows.map((q) => ({
+        title: `Evidence needed: ${q.question_text || 'Questionnaire question'}`.slice(0, 250),
+        notes: [
+          [q.number, String(q.category || '').replace(/_/g, ' ')].filter(Boolean).join(' · '),
+          questionnaireTitles.get(q.questionnaire_id) || 'Unassigned questionnaire',
+          'Questionnaire question',
+          'Flagged as missing in Venus Shield evidence coverage.',
+        ]
+          .filter(Boolean)
+          .join('\n')
+          .slice(0, 1500),
+      })),
+    ].slice(0, MAX_ITEMS);
 
     if (items.length === 0) {
       return Response.json({ error: 'No missing evidence items to sync' }, { status: 400 });
