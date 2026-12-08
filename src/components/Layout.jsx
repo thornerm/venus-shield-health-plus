@@ -64,6 +64,10 @@ import {
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import VenusLogo from '@/components/brand/VenusLogo';
+import { isNativeApp } from '@/lib/nativeApp';
+import NativeMobileHeader from '@/components/native/NativeMobileHeader';
+import NativeTabBar from '@/components/native/NativeTabBar';
+import NativeRouteTransition from '@/components/native/NativeRouteTransition';
 
 const NAV = [
   {
@@ -150,7 +154,7 @@ function Wordmark() {
 function NavBody({ onNavigate }) {
   const isAdmin = useAuth().user?.role === 'admin';
   return (
-    <nav className="sidebar-scroll flex-1 space-y-7 overflow-y-auto px-4 py-6">
+    <nav className="sidebar-scroll native-scroll flex-1 space-y-7 overflow-y-auto px-4 py-6">
       {NAV.map((group) => (
         <div key={group.label}>
           <p className="px-2 pb-2 text-[10px] font-medium uppercase tracking-[0.18em] text-white/30">{group.label}</p>
@@ -187,7 +191,7 @@ function NavBody({ onNavigate }) {
 
 function SidebarFooter() {
   return (
-    <div className="border-t border-white/[0.08] px-4 py-4">
+    <div className="native-safe-bottom border-t border-white/[0.08] px-4 py-4">
       <div className="flex items-center gap-2.5 rounded-[3px] bg-white/[0.04] px-2.5 py-2">
         <div className="flex h-7 w-7 items-center justify-center rounded-full bg-sidebar-primary/15 text-[11px] font-semibold text-sidebar-primary">
           DW
@@ -213,6 +217,8 @@ export default function Layout() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const { pathname } = useLocation();
   const { user } = useAuth();
+  const native = isNativeApp();
+  const pageTitle = TITLES[pathname] || (pathname.startsWith('/questionnaires/') ? 'Questionnaire detail' : 'Workspace');
 
   useEffect(() => {
     if (typeof window === 'undefined' || !user || !user.id) return;
@@ -249,22 +255,26 @@ export default function Layout() {
         <SidebarFooter />
       </aside>
 
-      {/* Mobile top bar */}
-      <div className="sticky top-0 z-30 flex items-center justify-between border-b border-border bg-sidebar px-4 py-3 lg:hidden">
-        <Wordmark />
-        <button
-          onClick={() => setMobileOpen(true)}
-          aria-label="Open navigation"
-          className="rounded-[3px] p-2 text-white/70 ring-1 ring-white/15"
-        >
-          <Menu className="h-4 w-4" />
-        </button>
-      </div>
+      {/* Mobile top bar — native header inside the store app, unchanged on the web */}
+      {native ? (
+        <NativeMobileHeader pathname={pathname} title={pageTitle} onOpenMenu={() => setMobileOpen(true)} />
+      ) : (
+        <div className="sticky top-0 z-30 flex items-center justify-between border-b border-border bg-sidebar px-4 py-3 lg:hidden">
+          <Wordmark />
+          <button
+            onClick={() => setMobileOpen(true)}
+            aria-label="Open navigation"
+            className="rounded-[3px] p-2 text-white/70 ring-1 ring-white/15"
+          >
+            <Menu className="h-4 w-4" />
+          </button>
+        </div>
+      )}
 
       {mobileOpen && (
         <div className="fixed inset-0 z-50 lg:hidden">
           <div className="absolute inset-0 bg-sidebar/60" onClick={() => setMobileOpen(false)} />
-          <div className="absolute inset-y-0 left-0 flex w-[268px] flex-col bg-sidebar">
+          <div className="native-safe-top absolute inset-y-0 left-0 flex w-[268px] flex-col bg-sidebar">
             <div className="flex items-start justify-between px-5 pb-4 pt-6">
               <Wordmark />
               <button onClick={() => setMobileOpen(false)} aria-label="Close navigation" className="text-white/50">
@@ -298,10 +308,14 @@ export default function Layout() {
           </div>
         </header>
 
-        <main className="mx-auto w-full max-w-[1320px] px-5 py-7 sm:px-8 sm:py-9">
-          <Outlet />
+        <main className={cn('mx-auto w-full max-w-[1320px] px-5 py-7 sm:px-8 sm:py-9', native && 'native-shell-main')}>
+          <NativeRouteTransition>
+            <Outlet />
+          </NativeRouteTransition>
         </main>
       </div>
+
+      {native && <NativeTabBar />}
     </div>
   );
 }

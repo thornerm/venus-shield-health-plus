@@ -6,6 +6,7 @@ import PageNotFound from './lib/PageNotFound';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 import ScrollToTop from './components/ScrollToTop';
+import NativeRuntime from '@/components/native/NativeRuntime';
 import Layout from '@/components/Layout';
 import Dashboard from '@/pages/Dashboard';
 import DealIntake from '@/pages/DealIntake';
@@ -125,6 +126,7 @@ function App() {
   return (
     <AuthProvider>
       <QueryClientProvider client={queryClientInstance}>
+        <NativeRuntime />
         <Router>
           <ScrollToTop />
           <AuthenticatedApp />
