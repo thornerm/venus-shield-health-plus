@@ -170,16 +170,17 @@ export default function QuestionReviewDialog({ item, questionnaire, answers, evi
           </div>
           <button
             disabled={busy || !current.trim()}
-            onClick={() =>
+            onClick={() => {
+              const rationale = ai?.rationale || item.ai_rationale;
               onSave(item, {
                 status: 'answered',
                 answer_text: current,
                 review_state: 'human_approved',
                 reviewer: 'Dana Whitfield',
                 confidence: ai?.confidence || item.confidence,
-                ai_rationale: ai?.rationale || item.ai_rationale,
-              })
-            }
+                ...(rationale ? { ai_rationale: rationale } : {}),
+              });
+            }}
             className="inline-flex items-center gap-1.5 rounded-[3px] bg-primary px-3 py-1.5 text-[12px] font-medium text-white disabled:opacity-40"
           >
             <Check className="h-3.5 w-3.5" /> Approve as answered

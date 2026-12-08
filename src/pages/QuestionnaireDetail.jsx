@@ -11,6 +11,7 @@ import { daysUntil, downloadCsv, fmtDate, isoDate } from '@/lib/format';
 import { recount, exportRows } from '@/lib/questionnaire';
 import { pushToSheet } from '@/lib/sheetsSync';
 import { listAll } from '@/lib/listAll';
+import { useAuth } from '@/lib/AuthContext';
 
 const TABS = [
   { key: 'all', label: 'All' },
@@ -22,6 +23,7 @@ const TABS = [
 
 export default function QuestionnaireDetail() {
   const { id } = useParams();
+  const { user } = useAuth();
   const { toast } = useToast();
   const [questionnaire, setQuestionnaire] = useState(null);
   const [items, setItems] = useState([]);
@@ -84,7 +86,7 @@ export default function QuestionnaireDetail() {
       hospital_name: questionnaire.hospital_name,
       outcome,
       decided_date: isoDate(),
-      deal_value: questionnaire.deal_value || 0,
+      ...(questionnaire.deal_value != null ? { deal_value: questionnaire.deal_value } : {}),
       days_to_pack: null,
       sprint_name: 'S-05 Bayview',
       notes,
@@ -102,6 +104,7 @@ export default function QuestionnaireDetail() {
   if (!questionnaire) return <div className="py-20 text-center text-[12px] text-muted-foreground">Questionnaire not found.</div>;
 
   const due = daysUntil(questionnaire.due_date);
+  const canSeeDeal = user?.role === 'admin' || (!!user?.id && questionnaire.created_by_id === user.id);
   const coverage = questionnaire.question_count ? Math.round((counts.answered_count / counts.question_count) * 100) : 0;
 
   return (
@@ -125,7 +128,8 @@ export default function QuestionnaireDetail() {
           </div>
           <h1 className="font-display text-[30px] leading-[1.1] tracking-[-0.015em] text-foreground">{questionnaire.hospital_name}</h1>
           <p className="mt-1.5 text-[12.5px] text-muted-foreground">
-            {questionnaire.title} · {counts.question_count} questions · {questionnaire.deal_value ? `$${Number(questionnaire.deal_value).toLocaleString()} ARR at stake` : 'value not recorded'}
+            {questionnaire.title} · {counts.question_count} questions
+            {canSeeDeal && questionnaire.deal_value ? ` · $${Number(questionnaire.deal_value).toLocaleString()} ARR at stake` : ''}
           </p>
         </div>
         <div className="flex flex-wrap gap-2">

@@ -5,8 +5,12 @@ import StatCard from '@/components/StatCard';
 import StatusPill from '@/components/StatusPill';
 import { fmtDate, daysUntil } from '@/lib/format';
 import { STATUS_TONE } from '@/components/StatusPill';
+import { useAuth } from '@/lib/AuthContext';
 
 export default function QuestionnaireList({ questionnaires, answerCount, onNew }) {
+  const { user } = useAuth();
+  const canSeeValue = (q) => user?.role === 'admin' || (!!user?.id && q.created_by_id === user.id);
+  const showDealColumn = questionnaires.some(canSeeValue);
   const live = questionnaires.filter((q) => ['intake', 'in_progress'].includes(q.status));
   const answered = questionnaires.reduce((s, q) => s + (q.answered_count || 0), 0);
   const totalQuestions = questionnaires.reduce((s, q) => s + (q.question_count || 0), 0);
@@ -43,7 +47,7 @@ export default function QuestionnaireList({ questionnaires, answerCount, onNew }
           <table className="w-full min-w-[900px]">
             <thead>
               <tr className="border-b border-border bg-muted text-left">
-                {['Hospital / instrument', 'Status', 'Due', 'Parsed', 'Answered', 'Needs evidence', 'Needs input', 'Deal value', ''].map((h) => (
+                {['Hospital / instrument', 'Status', 'Due', 'Parsed', 'Answered', 'Needs evidence', 'Needs input', ...(showDealColumn ? ['Deal value'] : []), ''].map((h) => (
                   <th key={h} className="px-4 py-2 text-[10px] font-medium uppercase tracking-[0.12em] text-muted-foreground">{h}</th>
                 ))}
               </tr>
@@ -79,7 +83,11 @@ export default function QuestionnaireList({ questionnaires, answerCount, onNew }
                     <td className="px-4 py-3 font-mono text-[11.5px] text-[#067647]">{q.answered_count}</td>
                     <td className="px-4 py-3 font-mono text-[11.5px] text-[#8A4B12]">{q.needs_evidence_count}</td>
                     <td className="px-4 py-3 font-mono text-[11.5px] text-primary">{q.needs_input_count}</td>
-                    <td className="px-4 py-3 font-mono text-[11.5px] text-foreground">{q.deal_value ? `$${Number(q.deal_value).toLocaleString()}` : '—'}</td>
+                    {showDealColumn && (
+                      <td className="px-4 py-3 font-mono text-[11.5px] text-foreground">
+                        {canSeeValue(q) && q.deal_value ? `$${Number(q.deal_value).toLocaleString()}` : '—'}
+                      </td>
+                    )}
                     <td className="px-4 py-3 text-right">
                       <Link to={`/questionnaires/${q.id}`} className="inline-flex items-center gap-1 text-[11.5px] text-muted-foreground hover:text-foreground">
                         Open <ArrowUpRight className="h-3 w-3" />

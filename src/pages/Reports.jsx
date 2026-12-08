@@ -4,6 +4,7 @@ import PageHeader from '@/components/PageHeader';
 import StatCard from '@/components/StatCard';
 import BottleneckChart from '@/components/reports/BottleneckChart';
 import { CATEGORY_LABEL } from '@/lib/constants';
+import { listAll } from '@/lib/listAll';
 
 const STATUSES = ['needs_evidence', 'needs_input', 'unmatched'];
 const rowsOf = (r) => r?.rows || [];
@@ -16,15 +17,14 @@ export default function Reports() {
 
   useEffect(() => {
     (async () => {
-      const [vendors, evTotal, evVerified, qAll, qs, ...qStatus] = await Promise.all([
+      const [vendors, evTotal, evVerified, qItems, qs] = await Promise.all([
         base44.entities.Vendor.list('-created_date', 500),
         base44.entities.EvidenceItem.aggregate({ query: { vendor_id: { $exists: true } }, groupBy: 'vendor_id' }),
         base44.entities.EvidenceItem.aggregate({ query: { review_status: 'verified', vendor_id: { $exists: true } }, groupBy: 'vendor_id' }),
-        base44.entities.QuestionItem.aggregate({ query: {}, groupBy: 'category' }),
+        listAll(base44.entities.QuestionItem),
         base44.entities.Questionnaire.list('-created_date', 200),
-        ...STATUSES.map((s) => base44.entities.QuestionItem.aggregate({ query: { status: s }, groupBy: 'category' })),
       ]);
-      setData({ vendors: vendors.items || vendors, evTotal, evVerified, qAll, qs: qs.items || qs, qStatus });
+      setData({ vendors: vendors.items || vendors, evTotal, evVerified, qItems, qs: qs.items || qs });
       setLoading(false);
     })();
   }, []);
@@ -45,11 +45,12 @@ export default function Reports() {
     const totals = Object.values(cats).reduce((s, v) => ({ total: s.total + v.total, ok: s.ok + v.ok }), { total: 0, ok: 0 });
 
     const bn = {};
-    rowsOf(data.qAll).forEach((r) => { bn[r.category] = { label: CATEGORY_LABEL?.[r.category] || r.category, total: r.count, needs_evidence: 0, needs_input: 0, unmatched: 0 }; });
-    STATUSES.forEach((s, i) => rowsOf(data.qStatus[i]).forEach((r) => {
-      bn[r.category] = bn[r.category] || { label: CATEGORY_LABEL?.[r.category] || r.category, total: 0, needs_evidence: 0, needs_input: 0, unmatched: 0 };
-      bn[r.category][s] = r.count;
-    }));
+    data.qItems.forEach((q) => {
+      const key = q.category || 'uncategorized';
+      bn[key] = bn[key] || { label: CATEGORY_LABEL?.[key] || key, total: 0, needs_evidence: 0, needs_input: 0, unmatched: 0 };
+      bn[key].total += 1;
+      if (STATUSES.includes(q.status)) bn[key][q.status] += 1;
+    });
     const bottlenecks = Object.values(bn)
       .map((b) => ({ ...b, stuck: b.needs_evidence + b.needs_input + b.unmatched }))
       .sort((a, b) => b.stuck - a.stuck);
