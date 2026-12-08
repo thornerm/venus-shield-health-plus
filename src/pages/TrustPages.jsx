@@ -9,6 +9,7 @@ import StatusPill from '@/components/StatusPill';
 import TrustShareDialog from '@/components/trust/TrustShareDialog';
 import { fmtDate, fmtDateTime, daysUntil } from '@/lib/format';
 import { listAll } from '@/lib/listAll';
+import { newTrustToken } from '@/lib/trustToken';
 
 export default function TrustPages() {
   const { toast } = useToast();
@@ -41,7 +42,7 @@ export default function TrustPages() {
   const shareLogs = useMemo(() => logs.filter((l) => l.share_id === selected?.id), [logs, selected]);
 
   const createShare = async ({ label, created_for, scope, expires_date, token: requestedToken }) => {
-    const token = (requestedToken || '').trim() || `ts_${Math.random().toString(36).slice(2, 10)}`;
+    const token = (requestedToken || '').trim() || newTrustToken();
     if (shares.some((s) => s.token === token)) {
       toast({ title: 'Token already in use', description: 'Pick a different token for this share.', variant: 'destructive' });
       return;

@@ -1,5 +1,14 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.54';
 
+// Record fields land in the alert email as HTML, so each interpolated value is escaped
+// and the <br/> separators are composed outside the escaped text.
+const esc = (value) =>
+  String(value == null ? '' : value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+
 export default async function (req) {
   try {
     const base44 = createClientFromRequest(req);
@@ -20,23 +29,23 @@ export default async function (req) {
     if (kind === 'critical_intake') {
       const d = await db.DealIntake.get(record_id).catch((e) => (e.status === 404 ? null : Promise.reject(e)));
       if (!d) return Response.json({ error: 'Deal intake not found' }, { status: 404 });
-      headline = `Critical deal: ${d.client_name}`;
+      headline = `Critical deal: ${esc(d.client_name)}`;
       subheadline = 'A deal intake was marked as critical.';
       details = [
-        `Client: ${d.client_name}`,
-        `Hospital: ${d.hospital_name || 'not recorded'}`,
-        `Review deadline: ${d.review_deadline || 'not set'}`,
-        `Deal value: ${d.deal_value ? '$' + Number(d.deal_value).toLocaleString() : 'n/a'}`,
+        `Client: ${esc(d.client_name)}`,
+        `Hospital: ${esc(d.hospital_name || 'not recorded')}`,
+        `Review deadline: ${esc(d.review_deadline || 'not set')}`,
+        `Deal value: ${esc(d.deal_value ? '$' + Number(d.deal_value).toLocaleString() : 'n/a')}`,
       ].join('<br/>');
     } else {
       const e = await db.EvidenceItem.get(record_id).catch((err) => (err.status === 404 ? null : Promise.reject(err)));
       if (!e) return Response.json({ error: 'Evidence item not found' }, { status: 404 });
-      headline = `New vendor evidence: ${e.title}`;
-      subheadline = `${e.vendor_name || 'A vendor'} uploaded an evidence file.`;
+      headline = `New vendor evidence: ${esc(e.title)}`;
+      subheadline = `${esc(e.vendor_name || 'A vendor')} uploaded an evidence file.`;
       details = [
-        `Vendor: ${e.vendor_name || 'unknown'}`,
-        `Type: ${(e.type || '').replace('_', ' ')}`,
-        `Agent: ${e.agent_name || 'not agent-specific'}`,
+        `Vendor: ${esc(e.vendor_name || 'unknown')}`,
+        `Type: ${esc((e.type || '').replace('_', ' '))}`,
+        `Agent: ${esc(e.agent_name || 'not agent-specific')}`,
         `File attached: ${e.file_url ? 'yes' : 'no'}`,
       ].join('<br/>');
     }

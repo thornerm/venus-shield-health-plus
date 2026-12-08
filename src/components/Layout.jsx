@@ -5,9 +5,35 @@ if (typeof document !== 'undefined' && !window.__gads_loaded) {
   window.__gads_loaded = true;
   window.dataLayer = window.dataLayer || [];
   const inIframe = (() => { try { return window.self !== window.top; } catch { return true; } })();
+  // The editor embeds the app in an iframe. Relay only to a Base44-hosted parent, addressed to
+  // that exact origin, and never forward payment values or internal record ids.
+  const parentOrigin = () => {
+    try {
+      if (window.location.ancestorOrigins && window.location.ancestorOrigins.length) {
+        return window.location.ancestorOrigins[0];
+      }
+    } catch (_e) { /* not available in this browser */ }
+    try {
+      return document.referrer ? new URL(document.referrer).origin : '';
+    } catch (_e) { return ''; }
+  };
+  const trustedOrigin = (origin) => {
+    try {
+      const host = new URL(origin).hostname;
+      return host === 'base44.com' || host.endsWith('.base44.com');
+    } catch (_e) { return false; }
+  };
+  const withoutSensitiveFields = (param) => {
+    if (!param || typeof param !== 'object') return param;
+    const copy = { ...param };
+    delete copy.value;
+    delete copy.transaction_id;
+    return copy;
+  };
+  const relayOrigin = inIframe ? parentOrigin() : '';
   window.gtag = function gtag() {
     window.dataLayer.push(arguments);
-    if (inIframe) {
+    if (inIframe && trustedOrigin(relayOrigin)) {
       try {
         const args = Array.prototype.slice.call(arguments);
         const cmd = args[0];
@@ -17,10 +43,10 @@ if (typeof document !== 'undefined' && !window.__gads_loaded) {
             source: 'gtag',
             timestamp: new Date().toLocaleTimeString(),
             command: cmd,
-            params: args.slice(1),
+            params: args.slice(1).map(withoutSensitiveFields),
             type: cmd === 'event' ? (args[1] || 'event') : cmd,
           },
-        }, '*');
+        }, relayOrigin);
       } catch (_e) { /* relay must not break gtag */ }
     }
   };

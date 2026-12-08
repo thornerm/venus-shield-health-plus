@@ -2,6 +2,14 @@ import { createClientFromRequest } from 'npm:@base44/sdk@0.8.54';
 
 const iso = (d) => d.toISOString().slice(0, 10);
 
+// Record fields reach the vendor email as HTML, so every interpolated value is escaped.
+const esc = (value) =>
+  String(value == null ? '' : value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+
 export default async function (req) {
   try {
     const base44 = createClientFromRequest(req);
@@ -49,10 +57,10 @@ export default async function (req) {
           to,
           template_name: 'EvidenceReminder',
           variables: {
-            vendor_name: vendor?.contact_name || vendor?.name || item.vendor_name || 'there',
-            evidence_title: item.title,
-            questionnaire_title: result.questionnaire_title || 'the hospital questionnaire',
-            missing_items: missing.join(' · '),
+            vendor_name: esc(vendor?.contact_name || vendor?.name || item.vendor_name || 'there'),
+            evidence_title: esc(item.title),
+            questionnaire_title: esc(result.questionnaire_title || 'the hospital questionnaire'),
+            missing_items: esc(missing.join(' · ')),
           },
           category: 'transactional',
         });

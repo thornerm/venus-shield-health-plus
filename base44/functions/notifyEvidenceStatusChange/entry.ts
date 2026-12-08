@@ -3,6 +3,14 @@ import { createClientFromRequest } from 'npm:@base44/sdk@0.8.54';
 const iso = (d) => d.toISOString().slice(0, 10);
 const LABELS = { needs_refresh: 'Needs refresh', rejected: 'Rejected' };
 
+// Record fields reach the vendor email as HTML, so every interpolated value is escaped.
+const esc = (value) =>
+  String(value == null ? '' : value)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+
 export default async function (req) {
   try {
     const base44 = createClientFromRequest(req);
@@ -50,12 +58,12 @@ export default async function (req) {
           to,
           template_name: 'EvidenceStatusUpdate',
           variables: {
-            vendor_name: vendorLabel,
-            evidence_title: item.title,
-            status_label: label,
-            agent_name: item.agent_name || 'Not linked',
-            valid_until: item.valid_until || 'Not specified',
-            details,
+            vendor_name: esc(vendorLabel),
+            evidence_title: esc(item.title),
+            status_label: esc(label),
+            agent_name: esc(item.agent_name || 'Not linked'),
+            valid_until: esc(item.valid_until || 'Not specified'),
+            details: esc(details),
           },
           category: 'transactional',
         });
