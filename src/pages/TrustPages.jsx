@@ -40,9 +40,13 @@ export default function TrustPages() {
   const selected = shares.find((s) => s.id === selectedId) || shares[0];
   const shareLogs = useMemo(() => logs.filter((l) => l.share_id === selected?.id), [logs, selected]);
 
-  const createShare = async ({ label, created_for, scope, expires_date }) => {
+  const createShare = async ({ label, created_for, scope, expires_date, token: requestedToken }) => {
+    const token = (requestedToken || '').trim() || `ts_${Math.random().toString(36).slice(2, 10)}`;
+    if (shares.some((s) => s.token === token)) {
+      toast({ title: 'Token already in use', description: 'Pick a different token for this share.', variant: 'destructive' });
+      return;
+    }
     setBusy(true);
-    const token = `ts_${Math.random().toString(36).slice(2, 10)}`;
     const created = await base44.entities.TrustPageShare.create({
       label,
       token,

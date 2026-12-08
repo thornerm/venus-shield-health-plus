@@ -66,14 +66,17 @@ export default function TrustView() {
     );
   }
 
+  const revoked = share.status === 'revoked';
   const expired = share.status !== 'active' || daysUntil(share.expires_date) < 0;
   if (expired) {
     return (
       <div className="flex min-h-screen flex-col items-center justify-center gap-3 px-6 text-center">
         <CalendarClock className="h-5 w-5 text-[#8A4B12]" />
-        <p className="text-[14px] text-foreground">This Trust Page link has expired.</p>
+        <p className="text-[14px] text-foreground">{revoked ? 'This Trust Page link has been revoked.' : 'This Trust Page link has expired.'}</p>
         <p className="max-w-sm text-[12px] text-muted-foreground">
-          {share.label} · expired {fmtDate(share.expires_date)}. Request a new link from the vendor; access is never extended silently.
+          {revoked
+            ? `${share.label} · access withdrawn by the vendor. Request a new link; access is never restored silently.`
+            : `${share.label} · expired ${fmtDate(share.expires_date)}. Request a new link from the vendor; access is never extended silently.`}
         </p>
       </div>
     );

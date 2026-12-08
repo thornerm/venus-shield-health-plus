@@ -1,15 +1,19 @@
 import { useState } from 'react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
-import { addDays } from '@/lib/format';
+import { addDays, isoDate } from '@/lib/format';
 
 const input = 'w-full rounded-[3px] border border-border bg-white px-2.5 py-1.5 text-[12.5px] text-foreground outline-none focus:border-primary focus:ring-2 focus:ring-primary/15';
 const label = 'mb-1 block text-[10px] font-medium uppercase tracking-[0.1em] text-muted-foreground';
 
 export default function TrustShareDialog({ open, onOpenChange, onCreate, busy }) {
-  const [label, setLabel] = useState('');
+  const [labelValue, setLabelValue] = useState('');
   const [createdFor, setCreatedFor] = useState('');
   const [scope, setScope] = useState('Agent register, policy pack, evidence pack');
-  const [days, setDays] = useState('30');
+  const [token, setToken] = useState('');
+  const [expiresDate, setExpiresDate] = useState(() => addDays(30));
+
+  const tokenInvalid = token.length > 0 && token.length < 6;
+  const expiresInvalid = !expiresDate || expiresDate < isoDate();
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -23,7 +27,7 @@ export default function TrustShareDialog({ open, onOpenChange, onCreate, busy })
         <div className="space-y-3 px-5 py-4">
           <div>
             <label className={label}>Label</label>
-            <input value={label} onChange={(e) => setLabel(e.target.value)} placeholder="Bayview — committee review" className={input} />
+            <input value={labelValue} onChange={(e) => setLabelValue(e.target.value)} placeholder="Bayview — committee review" className={input} />
           </div>
           <div>
             <label className={label}>Created for</label>
@@ -34,19 +38,34 @@ export default function TrustShareDialog({ open, onOpenChange, onCreate, busy })
             <input value={scope} onChange={(e) => setScope(e.target.value)} className={input} />
           </div>
           <div>
-            <label className={label}>Expires in (days)</label>
-            <input type="number" min="1" max="90" value={days} onChange={(e) => setDays(e.target.value)} className={input} />
-            <p className="mt-1 text-[10.5px] text-muted-foreground">Default 30 days. Expiry is enforced on the public link, not by convention.</p>
+            <label className={label}>Link token (optional)</label>
+            <input
+              value={token}
+              onChange={(e) => setToken(e.target.value.toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 40))}
+              placeholder="bayview-review-2027"
+              className={input}
+            />
+            <p className="mt-1 text-[10.5px] text-muted-foreground">
+              {tokenInvalid ? 'Use at least 6 characters (letters, numbers, dashes).' : 'Letters, numbers, dashes and underscores. Left blank, a random token is generated.'}
+            </p>
+          </div>
+          <div>
+            <label className={label}>Expires on</label>
+            <input type="date" min={isoDate()} value={expiresDate} onChange={(e) => setExpiresDate(e.target.value)} className={input} />
+            <p className="mt-1 text-[10.5px] text-muted-foreground">
+              {expiresInvalid ? 'Choose today or a future date.' : 'Expiry is enforced on the public link, not by convention.'}
+            </p>
           </div>
         </div>
         <div className="flex justify-end gap-2 border-t border-border px-5 py-3">
           <button onClick={() => onOpenChange(false)} className="rounded-[3px] px-3 py-1.5 text-[12px] text-muted-foreground">Cancel</button>
           <button
-            disabled={busy || !label.trim()}
+            disabled={busy || !labelValue.trim() || tokenInvalid || expiresInvalid}
             onClick={() => {
-              onCreate({ label, created_for: createdFor, scope, expires_date: addDays(Number(days) || 30), days: Number(days) || 30 });
-              setLabel('');
+              onCreate({ label: labelValue, created_for: createdFor, scope, token, expires_date: expiresDate });
+              setLabelValue('');
               setCreatedFor('');
+              setToken('');
             }}
             className="rounded-[3px] bg-primary px-3.5 py-1.5 text-[12px] font-medium text-primary-foreground disabled:opacity-40"
           >
