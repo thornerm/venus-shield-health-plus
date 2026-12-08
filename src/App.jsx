@@ -36,6 +36,7 @@ import RuntimeGovernance from '@/pages/RuntimeGovernance';
 import ThreatMap from '@/pages/ThreatMap';
 import SheetsSync from '@/pages/SheetsSync';
 import Reports from '@/pages/Reports';
+import CalendarSync from '@/pages/CalendarSync';
 import Unsubscribe from '@/pages/Unsubscribe';
 import About from '@/pages/About';
 import Contact from '@/pages/Contact';
@@ -91,6 +92,7 @@ const AuthenticatedApp = () => {
         <Route path="/threat-map" element={<ThreatMap />} />
         <Route path="/sheets-sync" element={<SheetsSync />} />
         <Route path="/reports" element={<Reports />} />
+        <Route path="/calendar-sync" element={<CalendarSync />} />
         <Route path="/evidence-guide" element={<EvidenceGuide />} />
         <Route path="/policy-guide" element={<PolicyGuide />} />
         <Route path="/readiness-advisor" element={<ReadinessAdvisor />} />

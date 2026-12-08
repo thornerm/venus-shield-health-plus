@@ -34,7 +34,7 @@ if (typeof document !== 'undefined' && !window.__gads_loaded) {
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import {
   LayoutDashboard, Bot, FileText, FileCheck2, ShieldCheck, ClipboardList,
-  UserCog, Library, Building2, RefreshCw, Scale, Gauge, Users, Menu, X, ShieldAlert, FileSignature, BellRing, MessageSquareText, History, Sheet, BarChart3, Link2, Radar,
+  UserCog, Library, Building2, RefreshCw, Scale, Gauge, Users, Menu, X, ShieldAlert, FileSignature, BellRing, MessageSquareText, History, Sheet, BarChart3, Link2, Radar, CalendarClock,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import VenusLogo from '@/components/brand/VenusLogo';
@@ -71,6 +71,7 @@ const NAV = [
     items: [
       { to: '/compliance', label: 'Compliance dashboard', icon: ShieldCheck, adminOnly: true },
       { to: '/alerts', label: 'Renewal alerts', icon: BellRing },
+      { to: '/calendar-sync', label: 'Calendar sync', icon: CalendarClock },
       { to: '/retainer', label: 'Retainer cycle', icon: RefreshCw },
       { to: '/regulatory', label: 'Regulatory tracker', icon: Scale },
       { to: '/kpis', label: 'KPIs', icon: Gauge },
@@ -101,6 +102,7 @@ const TITLES = {
   '/vendors': 'Vendors & BAAs',
   '/compliance': 'Compliance dashboard',
   '/alerts': 'Renewal alerts',
+  '/calendar-sync': 'Calendar sync',
   '/retainer': 'Retainer cycle',
   '/regulatory': 'Regulatory tracker',
   '/kpis': 'KPIs',
