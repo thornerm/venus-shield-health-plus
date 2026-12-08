@@ -12,6 +12,9 @@ export default async function (req) {
     const base44 = createClientFromRequest(req);
     const user = await base44.auth.me().catch((e) => (e.status === 401 ? null : Promise.reject(e)));
     if (!user) return Response.json({ error: 'Unauthorized' }, { status: 401 });
+    // The records read below bypass entity read rules (service role) and the write goes to the
+    // app-level Google Tasks account, so only admins may trigger this sync.
+    if (user.role !== 'admin') return Response.json({ error: 'Forbidden' }, { status: 403 });
 
     const body = await req.json().catch(() => ({}));
     const incoming = Array.isArray(body.items) ? body.items.slice(0, MAX_ITEMS) : [];
