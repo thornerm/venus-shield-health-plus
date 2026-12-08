@@ -131,15 +131,19 @@ export default function TrustPages() {
                     <p className="mt-1.5 text-[10.5px] text-muted-foreground">
                       {s.scope} · {s.view_count} views · last {s.last_viewed_at ? fmtDateTime(s.last_viewed_at) : 'never'}
                     </p>
-                    <p className="mt-0.5 font-mono text-[10px] text-muted-foreground">/trust/{s.token} · expires {fmtDate(s.expires_date)}</p>
+                    <p className="mt-0.5 font-mono text-[10px] text-muted-foreground">{s.token ? `/trust/${s.token} · ` : ''}expires {fmtDate(s.expires_date)}</p>
                   </button>
                   <div className="mt-2 flex flex-wrap items-center gap-1.5">
-                    <button onClick={() => copyLink(s)} className="inline-flex items-center gap-1 rounded-[3px] border border-border px-2 py-1 text-[10.5px] text-foreground hover:bg-muted">
-                      <Copy className="h-2.5 w-2.5" /> Copy link
-                    </button>
-                    <Link to={`/trust/${s.token}`} className="inline-flex items-center gap-1 rounded-[3px] border border-border px-2 py-1 text-[10.5px] text-foreground hover:bg-muted">
-                      <ExternalLink className="h-2.5 w-2.5" /> Preview
-                    </Link>
+                    {s.token && (
+                      <>
+                        <button onClick={() => copyLink(s)} className="inline-flex items-center gap-1 rounded-[3px] border border-border px-2 py-1 text-[10.5px] text-foreground hover:bg-muted">
+                          <Copy className="h-2.5 w-2.5" /> Copy link
+                        </button>
+                        <Link to={`/trust/${s.token}`} className="inline-flex items-center gap-1 rounded-[3px] border border-border px-2 py-1 text-[10.5px] text-foreground hover:bg-muted">
+                          <ExternalLink className="h-2.5 w-2.5" /> Preview
+                        </Link>
+                      </>
+                    )}
                     {s.status === 'active' && (
                       <button onClick={() => revoke(s)} disabled={busy} className="inline-flex items-center gap-1 rounded-[3px] border border-border px-2 py-1 text-[10.5px] text-[#B42318] hover:bg-[#FDF3F2]">
                         <Ban className="h-2.5 w-2.5" /> Revoke

@@ -19,35 +19,17 @@ export default function TrustView() {
     let cancelled = false;
     (async () => {
       const [s, a, p, att] = await Promise.all([
-        base44.entities.TrustPageShare.filter({ token }),
+        base44.functions.invoke('trustPageView', { token }),
         listAll(base44.entities.Agent),
         listAll(base44.entities.Policy),
         listAll(base44.entities.Attestation),
       ]);
       if (cancelled) return;
-      const record = s[0] || null;
-      setShare(record);
+      setShare(s?.data?.share || null);
       setAgents(a);
       setPolicies(p);
       setAttestations(att);
       setLoading(false);
-
-      if (record && record.status === 'active' && daysUntil(record.expires_date) >= 0) {
-        await base44.entities.AccessLogEntry.create({
-          share_id: record.id,
-          share_label: record.label,
-          viewer_name: 'Trust page viewer',
-          viewer_org: record.created_for || 'Hospital reviewer',
-          viewer_domain: '—',
-          action: 'view',
-          resource: 'Trust page',
-          ip_hint: 'logged at edge',
-        });
-        await base44.entities.TrustPageShare.update(record.id, {
-          view_count: (record.view_count || 0) + 1,
-          last_viewed_at: new Date().toISOString(),
-        });
-      }
     })().catch(() => setLoading(false));
     return () => {
       cancelled = true;
