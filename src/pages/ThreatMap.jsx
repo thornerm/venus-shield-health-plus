@@ -6,7 +6,8 @@ import StatCard from '@/components/StatCard';
 import ThreatCanvas from '@/components/threat/ThreatCanvas';
 import ThreatDetail from '@/components/threat/ThreatDetail';
 import GraphifyPanel from '@/components/threat/GraphifyPanel';
-import { buildThreatModel, matchSystemsToGraph, THREAT } from '@/lib/threatMap';
+import ThreatLegend from '@/components/threat/ThreatLegend';
+import { buildThreatModel, matchSystemsToGraph } from '@/lib/threatMap';
 
 const TABS = [
   { key: 'network', label: 'Agent network', icon: Radar },
@@ -104,12 +105,8 @@ export default function ThreatMap() {
             </button>
           ))}
         </div>
-        <div className="ml-auto flex flex-wrap items-center gap-2">
-          {Object.entries(THREAT).map(([key, tone]) => (
-            <span key={key} className="inline-flex items-center gap-1 text-[10.5px] text-muted-foreground">
-              <span className="h-2 w-2 rounded-full" style={{ backgroundColor: tone.color }} /> {tone.label}
-            </span>
-          ))}
+        <div className="ml-auto">
+          <ThreatLegend />
         </div>
       </div>
 

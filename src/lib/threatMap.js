@@ -7,6 +7,13 @@ export const THREAT = {
 
 const levelFor = (score) => (score >= 8 ? 'critical' : score >= 4 ? 'elevated' : score >= 1.5 ? 'guarded' : 'low');
 
+export const THREAT_SCALE = [
+  { key: 'critical', range: '8 +' },
+  { key: 'elevated', range: '4 – 7.9' },
+  { key: 'guarded', range: '1.5 – 3.9' },
+  { key: 'low', range: '< 1.5' },
+];
+
 // Where an agent can act, weighted by what actually happened there: blocked actions,
 // approvals still pending, policy gaps, full autonomy, live runtime keys and blast radius.
 export function buildThreatModel({ agents = [], actions = [], bindings = [], keys = [] }) {

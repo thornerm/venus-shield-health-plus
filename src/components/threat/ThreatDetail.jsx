@@ -69,15 +69,26 @@ export default function ThreatDetail({ system, node, nodeThreat }) {
 
         {nodeThreat ? (
           <>
-            <div className="mt-2 flex items-center gap-1.5">
+            <div className="mt-2 flex flex-wrap items-center gap-1.5">
               <StatusPill tone={nodeThreat.level === 'critical' ? 'critical' : nodeThreat.level === 'elevated' ? 'warning' : nodeThreat.level === 'guarded' ? 'info' : 'ok'}>
                 {THREAT[nodeThreat.level].label}
               </StatusPill>
+              <span className="font-mono text-[10.5px] text-muted-foreground">score {nodeThreat.score}</span>
               <span className="text-[10.5px] text-muted-foreground">reached by {nodeThreat.agents.length} agent(s)</span>
             </div>
+
+            <div className="mt-3 grid grid-cols-2 gap-1.5">
+              <Metric label="Blocked" value={nodeThreat.blocked} danger />
+              <Metric label="Pending" value={nodeThreat.pending} danger />
+              <Metric label="Policy gaps" value={nodeThreat.gaps} danger />
+              <Metric label="Full autonomy" value={nodeThreat.fullAutonomy} danger />
+            </div>
+
             <p className="mt-2 text-[11px] leading-relaxed text-muted-foreground">
-              Matched to the governed system <span className="text-foreground">{nodeThreat.name}</span> ·{' '}
-              {nodeThreat.blocked} blocked, {nodeThreat.pending} pending, {nodeThreat.gaps} policy gap(s).
+              Matched to the governed system <span className="text-foreground">{nodeThreat.name}</span>
+              {nodeThreat.approval > 0 ? ` · ${nodeThreat.approval} approval(s) required` : ''}
+              {nodeThreat.exposedKeys > 0 ? ` · ${nodeThreat.exposedKeys} live runtime key(s)` : ''}
+              {nodeThreat.maxBlast > 0 ? ` · blast radius up to ${nodeThreat.maxBlast}/5` : ''}.
             </p>
           </>
         ) : (

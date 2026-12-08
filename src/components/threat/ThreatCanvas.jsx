@@ -30,18 +30,19 @@ export default function ThreatCanvas({ mode, systems = [], graph, threatByNode, 
           const threat = threatByNode?.get(node.id);
           const tone = threat ? THREAT[threat.level] : null;
           const isSelected = selected?.kind === 'node' && selected.id === node.id;
+          const radius = threat ? 5 + Math.min(threat.score, 10) * 1.1 : 3.5;
           return (
             <g key={node.id} onClick={() => onSelect({ kind: 'node', id: node.id })} className="cursor-pointer">
               <circle
                 cx={node.x}
                 cy={node.y}
-                r={threat ? 7 : 4}
+                r={radius}
                 fill={tone ? tone.tint : '#F1F5F9'}
                 stroke={tone ? tone.color : '#94A3B8'}
-                strokeWidth={isSelected ? 2.6 : 1.4}
+                strokeWidth={isSelected ? 2.6 : threat ? 1.8 : 1.2}
               />
               {threat && (
-                <text x={node.x} y={node.y - 12} textAnchor="middle" fill="#334155" fontSize={9}>
+                <text x={node.x} y={node.y - radius - 4} textAnchor="middle" fill="#334155" fontSize={9}>
                   {node.label.slice(0, 26)}
                 </text>
               )}
