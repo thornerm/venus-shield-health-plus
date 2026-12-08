@@ -5,6 +5,7 @@ import { useToast } from '@/components/ui/use-toast';
 import PageHeader from '@/components/PageHeader';
 import StatusPill from '@/components/StatusPill';
 import { fmtDate, isoDate } from '@/lib/format';
+import { listAll } from '@/lib/listAll';
 
 const FEASIBILITY = [
   {
@@ -77,8 +78,7 @@ export default function Regulatory() {
   const [loading, setLoading] = useState(true);
 
   const load = useCallback(async () => {
-    const r = await base44.entities.RegulatoryItem.list();
-    setItems(r.sort((a, b) => a.regulation.localeCompare(b.regulation)));
+    setItems(await listAll(base44.entities.RegulatoryItem, { sort: 'regulation' }));
     setLoading(false);
   }, []);
 

@@ -26,11 +26,16 @@ export default async function (req) {
     }
     const missing = result.missing || [];
 
-    const vendors = await base44.asServiceRole.entities.Vendor.list();
-    const vendor =
-      vendors.find((v) => v.id === item.vendor_id) ||
-      vendors.find((v) => v.name === item.vendor_name) ||
-      null;
+    const vendorById = item.vendor_id
+      ? await base44.asServiceRole.entities.Vendor.get(item.vendor_id).catch((e) =>
+          e.status === 404 ? null : Promise.reject(e)
+        )
+      : null;
+    const vendorByName =
+      !vendorById && item.vendor_name
+        ? (await base44.asServiceRole.entities.Vendor.filter({ name: item.vendor_name }))[0] || null
+        : null;
+    const vendor = vendorById || vendorByName;
 
     const to = vendor?.contact_email || '';
     let delivery = 'not_sent';

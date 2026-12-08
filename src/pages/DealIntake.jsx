@@ -7,6 +7,7 @@ import PageHeader from '@/components/PageHeader';
 import StatusPill from '@/components/StatusPill';
 import { fmtDate, fmtDateTime, isoDate } from '@/lib/format';
 import { pushToSheet } from '@/lib/sheetsSync';
+import { listAll } from '@/lib/listAll';
 
 const input = 'w-full rounded-[3px] border border-border bg-white px-2.5 py-1.5 text-[12.5px] text-foreground outline-none focus:border-primary focus:ring-2 focus:ring-primary/15';
 const label = 'mb-1 block text-[10px] font-medium uppercase tracking-[0.1em] text-muted-foreground';
@@ -40,8 +41,7 @@ export default function DealIntake() {
   const [loading, setLoading] = useState(true);
 
   const load = useCallback(async () => {
-    const i = await base44.entities.DealIntake.list();
-    setIntakes(i.slice().sort((x, y) => new Date(y.created_date) - new Date(x.created_date)));
+    setIntakes(await listAll(base44.entities.DealIntake, { sort: '-created_date' }));
     setLoading(false);
   }, []);
 
