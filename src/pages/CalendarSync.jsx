@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { CalendarClock, CalendarPlus, ArrowUpRight } from 'lucide-react';
+import { CalendarClock, ArrowUpRight } from 'lucide-react';
+import CalendarConnectionCard from '@/components/calendar/CalendarConnectionCard';
 import { base44 } from '@/api/base44Client';
 import PageHeader from '@/components/PageHeader';
 import StatCard from '@/components/StatCard';
@@ -136,27 +137,7 @@ export default function CalendarSync() {
         </div>
 
         <div className="space-y-4">
-          <section className="rounded-lg border border-border bg-card p-4">
-            <h2 className="flex items-center gap-2 text-[13px] font-medium text-foreground">
-              <CalendarPlus className="h-3.5 w-3.5 text-muted-foreground" /> Google Calendar
-            </h2>
-            <p className="mt-1 text-[11.5px] leading-relaxed text-muted-foreground">
-              Not connected yet. Choose how to connect it in the chat, your own account for the whole workspace or one
-              calendar per user, and this panel finishes setup.
-            </p>
-            <ul className="mt-3 space-y-1.5">
-              {[
-                'One all-day event per deadline, titled with the evidence or task.',
-                'Existing events are updated in place, never duplicated.',
-                'Removing a deadline here never deletes an event you own.',
-              ].map((line) => (
-                <li key={line} className="flex gap-2 text-[11px] leading-snug text-muted-foreground">
-                  <span className="mt-1 h-1 w-1 shrink-0 rounded-full bg-primary" />
-                  {line}
-                </li>
-              ))}
-            </ul>
-          </section>
+          <CalendarConnectionCard deadlines={deadlines} />
 
           <section className="rounded-lg border border-border bg-card p-4">
             <h2 className="flex items-center gap-2 text-[13px] font-medium text-foreground">
