@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { AlertTriangle, ChevronDown, ClipboardList, Link2, Scale } from 'lucide-react';
+import { AlertTriangle, ChevronDown, ClipboardList, Link2, ListTodo, Scale } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
+import { useToast } from '@/components/ui/use-toast';
 import PageHeader from '@/components/PageHeader';
 import StatCard from '@/components/StatCard';
 import StatusPill from '@/components/StatusPill';
@@ -23,6 +24,8 @@ export default function EvidenceCoverage() {
   const [tab, setTab] = useState('regulatory');
   const [filter, setFilter] = useState('all');
   const [expanded, setExpanded] = useState(null);
+  const [syncing, setSyncing] = useState(false);
+  const { toast } = useToast();
 
   const load = useCallback(async () => {
     const [requirements, questions, questionnaires, evidence, policies, bindings] = await Promise.all([
@@ -48,6 +51,42 @@ export default function EvidenceCoverage() {
   const visible = filter === 'all' ? rows : rows.filter((r) => r.status === filter);
   const countOf = (key) => (key === 'all' ? rows.length : rows.filter((r) => r.status === key).length);
 
+  const syncMissing = async () => {
+    const missing = rows.filter((r) => r.status === 'missing');
+    if (!missing.length) return;
+    setSyncing(true);
+    try {
+      const res = await base44.functions.invoke('syncMissingEvidenceToTasks', {
+        items: missing.map((r) => ({
+          title: `Evidence needed: ${r.title}`,
+          notes: [
+            r.reference,
+            r.context,
+            r.kind === 'regulatory' ? 'Regulatory requirement' : 'Questionnaire question',
+            'Flagged as missing in Venus Shield evidence coverage.',
+          ]
+            .filter(Boolean)
+            .join('\n'),
+        })),
+      });
+      const { created = 0, skipped = 0, failed = 0 } = res.data || {};
+      toast({
+        title: 'Synced to Google Tasks',
+        description: `${created} task(s) created${skipped ? `, ${skipped} already existed` : ''}${
+          failed ? `, ${failed} could not be created` : ''
+        }.`,
+      });
+    } catch (error) {
+      toast({
+        title: 'Sync failed',
+        description: error?.response?.data?.error || 'Google Tasks could not be reached.',
+        variant: 'destructive',
+      });
+    } finally {
+      setSyncing(false);
+    }
+  };
+
   if (!data) return <div className="py-20 text-center text-[12px] text-muted-foreground">Tracing evidence coverage…</div>;
 
   return (
@@ -56,6 +95,16 @@ export default function EvidenceCoverage() {
         eyebrow="Traceability · requirements → evidence → policy → agent"
         title="Evidence coverage"
         description="Every regulatory requirement and questionnaire question with the evidence that supports it, the policy that governs it and the agents it applies to. Missing, outdated and unverified coverage is flagged, never smoothed over."
+        actions={
+          <button
+            onClick={syncMissing}
+            disabled={syncing || summary.missing === 0}
+            className="inline-flex items-center gap-2 rounded-[3px] bg-primary px-3.5 py-2 text-[12.5px] font-medium text-primary-foreground hover:bg-primary/90 disabled:opacity-50"
+          >
+            <ListTodo className="h-3.5 w-3.5" />
+            {syncing ? 'Syncing…' : `Sync ${summary.missing} missing to Google Tasks`}
+          </button>
+        }
       />
 
       <div className="mb-5 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
