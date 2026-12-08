@@ -9,6 +9,7 @@ import EmptyState from '@/components/EmptyState';
 import AddAnswerDialog from '@/components/answers/AddAnswerDialog';
 import { CATEGORY_LABEL, CATEGORY_TONE } from '@/lib/constants';
 import { fmtDate, isoDate } from '@/lib/format';
+import { listAll } from '@/lib/listAll';
 
 const SOURCE_LABEL = {
   seed_public: 'public questionnaires',
@@ -28,7 +29,7 @@ export default function AnswerLibrary() {
   const [loading, setLoading] = useState(true);
 
   const load = useCallback(async () => {
-    const a = await base44.entities.Answer.list();
+    const a = await listAll(base44.entities.Answer);
     setAnswers(a);
     setLoading(false);
   }, []);

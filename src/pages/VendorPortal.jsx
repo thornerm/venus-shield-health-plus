@@ -5,6 +5,7 @@ import AssignedQuestionnaire from '@/components/vendor-portal/AssignedQuestionna
 import EvidenceCard from '@/components/vendor-portal/EvidenceCard';
 import UploadEvidenceDialog from '@/components/vendor-portal/UploadEvidenceDialog';
 import EngagementTracker from '@/components/vendor-portal/EngagementTracker';
+import { listAll } from '@/lib/listAll';
 
 export default function VendorPortal() {
   const [user, setUser] = useState(null);
@@ -19,8 +20,8 @@ export default function VendorPortal() {
     (async () => {
       const [me, vs, qs] = await Promise.all([
         base44.auth.me(),
-        base44.entities.Vendor.list(),
-        base44.entities.Questionnaire.list(),
+        listAll(base44.entities.Vendor),
+        listAll(base44.entities.Questionnaire),
       ]);
       const own = vs.find((v) => v.contact_email && v.contact_email.toLowerCase() === me.email.toLowerCase());
       setUser(me);

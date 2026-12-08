@@ -1,4 +1,5 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.54';
+import { listAll } from '../../shared/listAll.ts';
 
 const DAY = 86400000;
 const iso = (d) => d.toISOString().slice(0, 10);
@@ -14,8 +15,8 @@ export default async function (req) {
     const today = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
 
     const [bindings, agents] = await Promise.all([
-      base44.asServiceRole.entities.AgentPolicyBinding.list(),
-      base44.asServiceRole.entities.Agent.list(),
+      listAll(base44.asServiceRole.entities.AgentPolicyBinding),
+      listAll(base44.asServiceRole.entities.Agent),
     ]);
     const agentById = new Map(agents.map((a) => [a.id, a]));
 

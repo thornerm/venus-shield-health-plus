@@ -17,16 +17,30 @@ export default async function (req) {
     );
     if (!item) return Response.json({ error: 'Evidence item not found' }, { status: 404 });
 
-    const [agents, questionnaires] = await Promise.all([
-      base44.asServiceRole.entities.Agent.list(),
-      base44.asServiceRole.entities.Questionnaire.list(),
-    ]);
-    const agent = agents.find((a) => a.id === item.agent_id) || agents.find((a) => a.name === item.agent_name) || null;
-    const questionnaire =
-      questionnaires.find((q) => q.status === 'in_progress') ||
-      questionnaires.find((q) => q.status === 'intake') ||
-      questionnaires[0] ||
-      null;
+    const agentById = item.agent_id
+      ? await base44.asServiceRole.entities.Agent.get(item.agent_id).catch((e) =>
+          e.status === 404 ? null : Promise.reject(e)
+        )
+      : null;
+    const agentByName =
+      !agentById && item.agent_name
+        ? (await base44.asServiceRole.entities.Agent.filter({ name: item.agent_name }, { limit: 1 })).items[0] || null
+        : null;
+    const agent = agentById || agentByName;
+
+    const inProgress = await base44.asServiceRole.entities.Questionnaire.filter(
+      { status: 'in_progress' },
+      { limit: 1 }
+    );
+    let questionnaire = inProgress.items[0] || null;
+    if (!questionnaire) {
+      const intake = await base44.asServiceRole.entities.Questionnaire.filter({ status: 'intake' }, { limit: 1 });
+      questionnaire = intake.items[0] || null;
+    }
+    if (!questionnaire) {
+      const first = await base44.asServiceRole.entities.Questionnaire.list({ limit: 1 });
+      questionnaire = first.items[0] || null;
+    }
 
     const ownerName = agent?.owner_name || item.agent_name || 'Agent owner';
     const ownerEmail = agent?.owner_email || '';

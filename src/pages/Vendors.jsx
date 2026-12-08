@@ -7,6 +7,7 @@ import StatCard from '@/components/StatCard';
 import StatusPill from '@/components/StatusPill';
 import AddVendorDialog from '@/components/vendors/AddVendorDialog';
 import { downloadCsv, fmtDate, isoDate } from '@/lib/format';
+import { listAll } from '@/lib/listAll';
 
 const CATEGORY_LABEL = {
   llm_provider: 'LLM provider',
@@ -30,7 +31,7 @@ export default function Vendors() {
   const [loading, setLoading] = useState(true);
 
   const load = useCallback(async () => {
-    const [v, a] = await Promise.all([base44.entities.Vendor.list(), base44.entities.Agent.list()]);
+    const [v, a] = await Promise.all([listAll(base44.entities.Vendor), listAll(base44.entities.Agent)]);
     setVendors(v);
     setAgents(a);
     setLoading(false);

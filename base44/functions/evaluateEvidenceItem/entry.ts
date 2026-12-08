@@ -52,21 +52,30 @@ export default async function (req) {
     );
     if (!item) return Response.json({ error: 'Evidence item not found' }, { status: 404 });
 
-    const [questionnaires, vendors] = await Promise.all([
-      base44.asServiceRole.entities.Questionnaire.list(),
-      base44.asServiceRole.entities.Vendor.list(),
-    ]);
+    const inProgress = await base44.asServiceRole.entities.Questionnaire.filter(
+      { status: 'in_progress' },
+      { limit: 1 }
+    );
+    let questionnaire = inProgress.items[0] || null;
+    if (!questionnaire) {
+      const intake = await base44.asServiceRole.entities.Questionnaire.filter({ status: 'intake' }, { limit: 1 });
+      questionnaire = intake.items[0] || null;
+    }
+    if (!questionnaire) {
+      const first = await base44.asServiceRole.entities.Questionnaire.list({ limit: 1 });
+      questionnaire = first.items[0] || null;
+    }
 
-    const questionnaire =
-      questionnaires.find((q) => q.status === 'in_progress') ||
-      questionnaires.find((q) => q.status === 'intake') ||
-      questionnaires[0] ||
-      null;
-
-    const vendor =
-      vendors.find((v) => v.id === item.vendor_id) ||
-      vendors.find((v) => v.name === item.vendor_name) ||
-      null;
+    const vendorById = item.vendor_id
+      ? await base44.asServiceRole.entities.Vendor.get(item.vendor_id).catch((e) =>
+          e.status === 404 ? null : Promise.reject(e)
+        )
+      : null;
+    const vendorByName =
+      !vendorById && item.vendor_name
+        ? (await base44.asServiceRole.entities.Vendor.filter({ name: item.vendor_name }, { limit: 1 })).items[0] || null
+        : null;
+    const vendor = vendorById || vendorByName;
 
     const { missing, complete } = evaluateEvidence(item, questionnaire, vendor);
 

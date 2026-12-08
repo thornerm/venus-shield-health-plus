@@ -1,5 +1,6 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.54';
 import nodemailer from 'npm:nodemailer@6.9.16';
+import { listAll } from '../../shared/listAll.ts';
 
 const APP_URL = 'https://healthcare-us-module-copy-0e0e4837.base44.app';
 const REVIEW_CADENCE_DAYS = 365;
@@ -122,7 +123,7 @@ export default async function (req) {
 
     const body = await req.json().catch(() => ({}));
 
-    const policies = await base44.asServiceRole.entities.Policy.list();
+    const policies = await listAll(base44.asServiceRole.entities.Policy);
     const rows = collectRows(policies);
     if (rows.length === 0) {
       return Response.json({ sent: false, reason: 'no_policies_need_attention', checked: policies.length });

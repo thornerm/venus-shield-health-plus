@@ -28,7 +28,7 @@ export default async function (req) {
       : null;
     const vendorByName =
       !vendorById && item.vendor_name
-        ? (await base44.asServiceRole.entities.Vendor.filter({ name: item.vendor_name }))[0] || null
+        ? (await base44.asServiceRole.entities.Vendor.filter({ name: item.vendor_name }, { limit: 1 })).items[0] || null
         : null;
     const vendor = vendorById || vendorByName;
     const to = vendor?.contact_email || '';

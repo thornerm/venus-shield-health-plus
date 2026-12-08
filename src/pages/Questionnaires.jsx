@@ -6,6 +6,7 @@ import QuestionnaireList from '@/components/questionnaires/QuestionnaireList';
 import IntakeDialog from '@/components/questionnaires/IntakeDialog';
 import { recount } from '@/lib/questionnaire';
 import { pushToSheet } from '@/lib/sheetsSync';
+import { listAll } from '@/lib/listAll';
 
 export default function Questionnaires() {
   const { toast } = useToast();
@@ -17,7 +18,10 @@ export default function Questionnaires() {
   const [loading, setLoading] = useState(true);
 
   const load = useCallback(async () => {
-    const [q, a] = await Promise.all([base44.entities.Questionnaire.list(), base44.entities.Answer.list()]);
+    const [q, a] = await Promise.all([
+      listAll(base44.entities.Questionnaire),
+      listAll(base44.entities.Answer),
+    ]);
     setQuestionnaires(q.slice().sort((x, y) => new Date(y.received_date || 0) - new Date(x.received_date || 0)));
     setAnswers(a);
     setLoading(false);
