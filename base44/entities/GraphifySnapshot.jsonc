@@ -1,0 +1,118 @@
+{
+  "name": "GraphifySnapshot",
+  "type": "object",
+  "title": "Graphify Snapshot",
+  "description": "An imported Graphify code graph (graphify-out/graph.json) used as the network topology for the agentic threat map.",
+  "properties": {
+    "label": {
+      "type": "string",
+      "title": "Label"
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "cli",
+        "console"
+      ],
+      "title": "Source",
+      "default": "cli"
+    },
+    "imported_by": {
+      "type": "string",
+      "title": "Imported By"
+    },
+    "imported_at": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Imported At"
+    },
+    "node_count": {
+      "type": "integer",
+      "title": "Nodes",
+      "default": 0
+    },
+    "link_count": {
+      "type": "integer",
+      "title": "Edges",
+      "default": 0
+    },
+    "truncated": {
+      "type": "boolean",
+      "title": "Truncated",
+      "default": false
+    },
+    "nodes": {
+      "type": "array",
+      "title": "Nodes",
+      "default": [],
+      "items": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    },
+    "links": {
+      "type": "array",
+      "title": "Links",
+      "default": [],
+      "items": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    }
+  },
+  "required": [
+    "label"
+  ],
+  "rls": {
+    "create": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "user"
+          }
+        }
+      ]
+    },
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "created_by_id": "{{user.id}}"
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "created_by_id": "{{user.id}}"
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "created_by_id": "{{user.id}}"
+        }
+      ]
+    }
+  }
+}
