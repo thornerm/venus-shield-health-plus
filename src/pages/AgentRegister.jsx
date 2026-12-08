@@ -11,6 +11,7 @@ import AddAgentDialog from '@/components/register/AddAgentDialog';
 import StatusPill from '@/components/StatusPill';
 import { computeFlags, RULES } from '@/lib/rules';
 import { daysSince, isoDate, downloadCsv } from '@/lib/format';
+import { listAll } from '@/lib/listAll';
 
 const FILTERS = [
   { key: 'all', label: 'All agents' },
@@ -38,12 +39,12 @@ export default function AgentRegister() {
 
   const load = useCallback(async () => {
     const [a, c, p, b, v, e] = await Promise.all([
-      base44.entities.Agent.list(),
-      base44.entities.Connector.list(),
-      base44.entities.Policy.list(),
-      base44.entities.AgentPolicyBinding.list(),
-      base44.entities.Vendor.list(),
-      base44.entities.EvidenceItem.list(),
+      listAll(base44.entities.Agent),
+      listAll(base44.entities.Connector),
+      listAll(base44.entities.Policy),
+      listAll(base44.entities.AgentPolicyBinding),
+      listAll(base44.entities.Vendor),
+      listAll(base44.entities.EvidenceItem),
     ]);
     setAgents(a);
     setConnectors(c);

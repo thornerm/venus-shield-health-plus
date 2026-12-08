@@ -10,6 +10,7 @@ import StatusPill from '@/components/StatusPill';
 import { buildPackRows, summarizePack, REQUIREMENTS } from '@/lib/packs';
 import { fmtDate, daysSince, downloadFile } from '@/lib/format';
 import { exportPackPdf } from '@/lib/pdf';
+import { listAll } from '@/lib/listAll';
 
 const bump = (version) => `v${Number((version || 'v4').replace('v', '')) + 1}`;
 
@@ -29,13 +30,13 @@ export default function EvidencePacks() {
 
   const load = useCallback(async () => {
     const [p, a, b, pol, e, q, v] = await Promise.all([
-      base44.entities.EvidencePack.list(),
-      base44.entities.Agent.list(),
-      base44.entities.AgentPolicyBinding.list(),
-      base44.entities.Policy.list(),
-      base44.entities.EvidenceItem.list(),
-      base44.entities.Questionnaire.list(),
-      base44.entities.Vendor.list(),
+      listAll(base44.entities.EvidencePack),
+      listAll(base44.entities.Agent),
+      listAll(base44.entities.AgentPolicyBinding),
+      listAll(base44.entities.Policy),
+      listAll(base44.entities.EvidenceItem),
+      listAll(base44.entities.Questionnaire),
+      listAll(base44.entities.Vendor),
     ]);
     setPacks(p);
     setAgents(a);

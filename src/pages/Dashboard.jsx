@@ -13,6 +13,7 @@ import GovernanceOverview from '@/components/dashboard/GovernanceOverview';
 import { computeFlags } from '@/lib/rules';
 import { buildPackRows, summarizePack } from '@/lib/packs';
 import { daysUntil } from '@/lib/format';
+import { listAll } from '@/lib/listAll';
 
 export default function Dashboard() {
   const isAdmin = useAuth().user?.role === 'admin';
@@ -25,19 +26,19 @@ export default function Dashboard() {
   const load = useCallback(async () => {
     const [agents, connectors, policies, bindings, vendors, evidence, questionnaires, items, packs, shares, regulatory, sprints, intakes] =
       await Promise.all([
-        base44.entities.Agent.list(),
-        base44.entities.Connector.list(),
-        base44.entities.Policy.list(),
-        base44.entities.AgentPolicyBinding.list(),
-        base44.entities.Vendor.list(),
-        base44.entities.EvidenceItem.list(),
-        base44.entities.Questionnaire.list(),
-        base44.entities.QuestionItem.list(),
-        base44.entities.EvidencePack.list(),
-        base44.entities.TrustPageShare.list(),
-        base44.entities.RegulatoryItem.list(),
-        base44.entities.SprintMetric.list(),
-        base44.entities.DealIntake.list(),
+        listAll(base44.entities.Agent),
+        listAll(base44.entities.Connector),
+        listAll(base44.entities.Policy),
+        listAll(base44.entities.AgentPolicyBinding),
+        listAll(base44.entities.Vendor),
+        listAll(base44.entities.EvidenceItem),
+        listAll(base44.entities.Questionnaire),
+        listAll(base44.entities.QuestionItem),
+        listAll(base44.entities.EvidencePack),
+        listAll(base44.entities.TrustPageShare),
+        listAll(base44.entities.RegulatoryItem),
+        listAll(base44.entities.SprintMetric),
+        listAll(base44.entities.DealIntake),
       ]);
     setData({ agents, connectors, policies, bindings, vendors, evidence, questionnaires, items, packs, shares, regulatory, sprints, intakes });
     setLoading(false);
