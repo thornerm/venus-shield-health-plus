@@ -1,7 +1,7 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.54';
 
 // App-user connector: every teammate connects their own Google Calendar.
-const CONNECTOR_ID = '';
+const CONNECTOR_ID = '6b1842845bd854cf4d906c6b';
 const CAL_BASE = 'https://www.googleapis.com/calendar/v3/calendars/primary';
 const MAX_DEADLINES = 200;
 const DAY = /^\d{4}-\d{2}-\d{2}$/;

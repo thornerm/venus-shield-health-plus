@@ -3,7 +3,7 @@ import { CalendarCheck, CalendarPlus, Loader2, Unplug } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import { Button } from '@/components/ui/button';
 
-const CONNECTOR_ID = '';
+const CONNECTOR_ID = '6b1842845bd854cf4d906c6b';
 
 export default function CalendarConnectionCard({ deadlines = [] }) {
   const [state, setState] = useState({ loading: true, connected: false, calendar: null, setupPending: false });
