@@ -54,6 +54,7 @@ export default function TrustPages() {
       view_count: 0,
       never_phi: true,
     });
+    base44.analytics.track({ eventName: 'trust_page_shared' });
     await load();
     setSelectedId(created.id);
     setBusy(false);

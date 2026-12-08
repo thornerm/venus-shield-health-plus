@@ -67,6 +67,9 @@ export default function EvidenceChat({
     setInput('');
     setMessages((prev) => [...prev, { role: 'user', content: value }]);
     await base44.agents.addMessage(conversation, { role: 'user', content: value });
+    if (agent === 'readiness_advisor') {
+      base44.analytics.track({ eventName: 'readiness_advisor_message_sent' });
+    }
     setSending(false);
   };
 
