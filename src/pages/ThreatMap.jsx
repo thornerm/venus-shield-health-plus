@@ -7,7 +7,9 @@ import ThreatCanvas from '@/components/threat/ThreatCanvas';
 import ThreatDetail from '@/components/threat/ThreatDetail';
 import GraphifyPanel from '@/components/threat/GraphifyPanel';
 import ThreatLegend from '@/components/threat/ThreatLegend';
+import RemediationPanel from '@/components/threat/RemediationPanel';
 import { buildThreatModel, matchSystemsToGraph } from '@/lib/threatMap';
+import { listAll } from '@/lib/listAll';
 
 const TABS = [
   { key: 'network', label: 'Agent network', icon: Radar },
@@ -20,6 +22,8 @@ export default function ThreatMap() {
   const [bindings, setBindings] = useState([]);
   const [keys, setKeys] = useState([]);
   const [snapshot, setSnapshot] = useState(null);
+  const [tasks, setTasks] = useState([]);
+  const [evidence, setEvidence] = useState([]);
   const [loaded, setLoaded] = useState(false);
   const [tab, setTab] = useState('network');
   const [selection, setSelection] = useState(null);
@@ -45,6 +49,19 @@ export default function ThreatMap() {
     load().catch(() => setLoaded(true));
   }, [load]);
 
+  const loadRemediation = useCallback(async () => {
+    const [taskRows, evidenceRows] = await Promise.all([
+      listAll(base44.entities.RenewalTask),
+      listAll(base44.entities.EvidenceItem),
+    ]);
+    setTasks(taskRows);
+    setEvidence(evidenceRows);
+  }, []);
+
+  useEffect(() => {
+    loadRemediation().catch(() => {});
+  }, [loadRemediation]);
+
   const model = useMemo(() => buildThreatModel({ agents, actions, bindings, keys }), [agents, actions, bindings, keys]);
 
   const graph = useMemo(
@@ -68,6 +85,45 @@ export default function ThreatMap() {
 
   const selectedSystem = selection?.kind === 'system' ? model.systems.find((s) => s.id === selection.id) : null;
   const selectedNode = selection?.kind === 'node' ? graph?.nodes.find((n) => n.id === selection.id) : null;
+
+  const remediationTarget = selectedSystem || (selectedNode ? threatByNode.get(selectedNode.id) || null : null);
+
+  // Policies bound to the agents reaching this node, with the gap ones first.
+  const policyOptions = useMemo(() => {
+    if (!remediationTarget) return [];
+    const names = new Set(remediationTarget.agents || []);
+    const seen = new Map();
+    bindings.forEach((binding) => {
+      if (!names.has(binding.agent_name)) return;
+      const key = binding.policy_id || binding.policy_code || binding.id;
+      if (seen.has(key)) return;
+      seen.set(key, {
+        id: key,
+        policy_id: binding.policy_id || '',
+        code: binding.policy_code || '',
+        title: binding.policy_title || binding.policy_code || 'Policy',
+        status: binding.status,
+      });
+    });
+    return [...seen.values()].sort((a, b) => (a.status === 'gap' ? -1 : 0) - (b.status === 'gap' ? -1 : 0));
+  }, [bindings, remediationTarget]);
+
+  const evidenceOptions = useMemo(() => {
+    if (!remediationTarget) return [];
+    const names = new Set(remediationTarget.agents || []);
+    const policyIds = new Set(policyOptions.map((policy) => policy.policy_id).filter(Boolean));
+    return evidence.filter(
+      (item) => names.has(item.agent_name) || (item.policy_id && policyIds.has(item.policy_id))
+    );
+  }, [evidence, remediationTarget, policyOptions]);
+
+  const activeTask = useMemo(() => {
+    if (!remediationTarget) return null;
+    const forSystem = tasks.filter(
+      (task) => task.system_name === remediationTarget.name || task.threat_node_id === remediationTarget.id
+    );
+    return forSystem.find((task) => task.status !== 'done') || forSystem[0] || null;
+  }, [tasks, remediationTarget]);
 
   if (!loaded) {
     return <div className="py-20 text-center text-[12px] text-muted-foreground">Mapping the agent network…</div>;
@@ -148,6 +204,16 @@ export default function ThreatMap() {
 
         <div className="space-y-4">
           <ThreatDetail system={selectedSystem} node={selectedNode} nodeThreat={selectedNode ? threatByNode.get(selectedNode.id) : null} />
+
+          {remediationTarget && (
+            <RemediationPanel
+              system={remediationTarget}
+              task={activeTask}
+              policies={policyOptions}
+              evidence={evidenceOptions}
+              onChanged={loadRemediation}
+            />
+          )}
 
           {tab === 'graph' && graph && (
             <div className="rounded-lg border border-border bg-card p-4">

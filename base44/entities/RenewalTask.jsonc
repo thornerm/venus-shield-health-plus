@@ -36,6 +36,12 @@
       ],
       "default": "open"
     },
+    "progress": {
+      "type": "number",
+      "title": "Progress",
+      "description": "Percent of the remediation completed, 0-100.",
+      "default": 0
+    },
     "binding_id": {
       "type": "string"
     },
@@ -47,6 +53,30 @@
     },
     "policy_code": {
       "type": "string"
+    },
+    "policy_id": {
+      "type": "string"
+    },
+    "policy_title": {
+      "type": "string"
+    },
+    "evidence_item_id": {
+      "type": "string"
+    },
+    "evidence_title": {
+      "type": "string"
+    },
+    "system_name": {
+      "type": "string",
+      "title": "Threat map system"
+    },
+    "threat_node_id": {
+      "type": "string"
+    },
+    "risk_score": {
+      "type": "number",
+      "title": "Threat score at assignment",
+      "default": 0
     },
     "escalated_date": {
       "type": "string",
