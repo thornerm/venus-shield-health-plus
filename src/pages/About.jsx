@@ -1,4 +1,6 @@
+import { Link } from 'react-router-dom';
 import PublicShell from '@/components/PublicShell';
+import { Button } from '@/components/ui/button';
 
 export default function About() {
   return (
@@ -29,6 +31,9 @@ export default function About() {
           reach clinicians sooner.
         </p>
       </div>
+      <Button asChild size="sm" className="mt-8 rounded-[3px] text-[12.5px] font-medium">
+        <Link to="/contact">Book an evidence review</Link>
+      </Button>
     </PublicShell>
   );
 }
