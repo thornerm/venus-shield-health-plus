@@ -12,6 +12,7 @@ import DealIntake from '@/pages/DealIntake';
 import AgentRegister from '@/pages/AgentRegister';
 import PolicyLibrary from '@/pages/PolicyLibrary';
 import EvidencePacks from '@/pages/EvidencePacks';
+import EvidenceCoverage from '@/pages/EvidenceCoverage';
 import EvidenceGuide from '@/pages/EvidenceGuide';
 import PolicyGuide from '@/pages/PolicyGuide';
 import ReadinessAdvisor from '@/pages/ReadinessAdvisor';
@@ -83,6 +84,7 @@ const AuthenticatedApp = () => {
         <Route path="/register" element={<AgentRegister />} />
         <Route path="/policies" element={<PolicyLibrary />} />
         <Route path="/evidence" element={<EvidencePacks />} />
+        <Route path="/evidence-coverage" element={<EvidenceCoverage />} />
         <Route path="/audit-trail" element={<AuditTrail />} />
         <Route path="/runtime-governance" element={<RuntimeGovernance />} />
         <Route path="/sheets-sync" element={<SheetsSync />} />
