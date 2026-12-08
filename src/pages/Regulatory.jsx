@@ -1,11 +1,10 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { ExternalLink, Scale, RefreshCw, Plug } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import { useToast } from '@/components/ui/use-toast';
 import PageHeader from '@/components/PageHeader';
 import StatusPill from '@/components/StatusPill';
 import { fmtDate, isoDate } from '@/lib/format';
-import { listAll } from '@/lib/listAll';
 
 const FEASIBILITY = [
   {
@@ -59,6 +58,8 @@ const STATUS_TONE = { Available: 'ok', Partial: 'warning', 'Not available': 'cri
 
 const TRACKER_URL = 'https://docs.google.com/spreadsheets/d/10nzcpdClaeyrgijJDDfjY-zQQMM0VY_a-rCgzrT3I9w/edit?usp=sharing';
 
+const PAGE = 25;
+
 const ASSUMPTIONS = [
   'The linked Google Sheet control catalog governs regulatory status; the earlier PRD tracker is no longer the baseline. Rows marked as changed carry the catalog statement that Colorado SB 24-205 was repealed on 14 May 2026 and replaced by SB 26-189, effective 1 January 2027.',
   'Primary-source verification is recorded per row with a check date. Recording a check is an operator assertion; outside healthcare counsel confirms deliverable wording.',
@@ -73,25 +74,40 @@ const ASSUMPTIONS = [
 export default function Regulatory() {
   const { toast } = useToast();
   const [items, setItems] = useState([]);
+  const [cursor, setCursor] = useState(null);
+  const [hasMore, setHasMore] = useState(false);
+  const [loadingMore, setLoadingMore] = useState(false);
+  const [counts, setCounts] = useState({ changed: 0, proposed: 0, checked: 0 });
   const [expanded, setExpanded] = useState(null);
   const [busy, setBusy] = useState(false);
   const [loading, setLoading] = useState(true);
 
   const load = useCallback(async () => {
-    setItems(await listAll(base44.entities.RegulatoryItem, { sort: 'regulation' }));
+    const [page, changed, proposed, checked] = await Promise.all([
+      base44.entities.RegulatoryItem.filter({}, { sort: 'regulation', limit: PAGE }),
+      base44.entities.RegulatoryItem.count({ baseline_changed: true }),
+      base44.entities.RegulatoryItem.count({ current_status: { $regex: 'proposed', $options: 'i' } }),
+      base44.entities.RegulatoryItem.count({ date_checked: { $ne: null } }),
+    ]);
+    setItems(page.items || []);
+    setCursor(page.next_cursor || null);
+    setHasMore(Boolean(page.has_more));
+    setCounts({ changed, proposed, checked });
     setLoading(false);
   }, []);
+
+  const loadMore = async () => {
+    setLoadingMore(true);
+    const page = await base44.entities.RegulatoryItem.filter({}, { sort: 'regulation', limit: PAGE, cursor });
+    setItems((prev) => [...prev, ...(page.items || [])]);
+    setCursor(page.next_cursor || null);
+    setHasMore(Boolean(page.has_more));
+    setLoadingMore(false);
+  };
 
   useEffect(() => {
     load().catch(() => setLoading(false));
   }, [load]);
-
-  const stats = useMemo(() => ({
-    total: items.length,
-    changed: items.filter((i) => i.baseline_changed).length,
-    proposed: items.filter((i) => i.current_status.toLowerCase().includes('proposed')).length,
-    checked: items.filter((i) => i.date_checked).length,
-  }), [items]);
 
   const recordCheck = async (item) => {
     setBusy(true);
@@ -122,9 +138,9 @@ export default function Regulatory() {
       />
 
       <div className="mb-5 flex flex-wrap gap-2">
-        <StatusPill tone="warning">{stats.changed} baseline change(s)</StatusPill>
-        <StatusPill tone="info">{stats.proposed} proposal(s) — no claim</StatusPill>
-        <StatusPill tone="neutral">{stats.checked} rows with a recorded check</StatusPill>
+        <StatusPill tone="warning">{counts.changed} baseline change(s)</StatusPill>
+        <StatusPill tone="info">{counts.proposed} proposal(s) — no claim</StatusPill>
+        <StatusPill tone="neutral">{counts.checked} rows with a recorded check</StatusPill>
         <StatusPill tone="accent">outside counsel review required before delivery</StatusPill>
       </div>
 
@@ -178,6 +194,13 @@ export default function Regulatory() {
             </tbody>
           </table>
         </div>
+        {hasMore && (
+          <div className="border-t border-border px-4 py-2">
+            <button onClick={loadMore} disabled={loadingMore} className="text-[11px] text-primary hover:underline disabled:opacity-50">
+              {loadingMore ? 'Loading…' : 'Load more rows'}
+            </button>
+          </div>
+        )}
         {expanded && (
           <div className="border-t border-border bg-muted px-4 py-3">
             {(() => {

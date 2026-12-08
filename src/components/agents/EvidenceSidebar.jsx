@@ -9,15 +9,16 @@ const REVIEW = {
   verified: { label: 'Verified', tone: 'ok' },
 };
 
-export default function EvidenceSidebar({ items, loading }) {
+export default function EvidenceSidebar({ items, total, loading, hasMore, loadingMore, onLoadMore }) {
   const open = items.filter((i) => i.review_status !== 'verified');
+  const openCount = total ?? open.length;
 
   return (
     <aside className="space-y-3">
       <section className="rounded-lg border border-border bg-card">
         <div className="flex items-center justify-between border-b border-border px-4 py-3">
           <h2 className="text-[13px] font-medium text-foreground">Your open submissions</h2>
-          <span className="font-mono text-[11px] text-muted-foreground">{open.length}</span>
+          <span className="font-mono text-[11px] text-muted-foreground">{openCount}</span>
         </div>
 
         {loading ? (
@@ -56,6 +57,14 @@ export default function EvidenceSidebar({ items, loading }) {
                 </div>
               );
             })}
+          </div>
+        )}
+
+        {hasMore && (
+          <div className="border-t border-border px-4 py-2">
+            <button onClick={onLoadMore} disabled={loadingMore} className="text-[11px] text-primary hover:underline disabled:opacity-50">
+              {loadingMore ? 'Loading…' : `Show ${Math.max(openCount - items.length, 0)} more`}
+            </button>
           </div>
         )}
       </section>

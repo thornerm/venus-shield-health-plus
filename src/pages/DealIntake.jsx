@@ -7,7 +7,6 @@ import PageHeader from '@/components/PageHeader';
 import StatusPill from '@/components/StatusPill';
 import { fmtDate, fmtDateTime, isoDate } from '@/lib/format';
 import { pushToSheet } from '@/lib/sheetsSync';
-import { listAll } from '@/lib/listAll';
 
 const input = 'w-full rounded-[3px] border border-border bg-white px-2.5 py-1.5 text-[12.5px] text-foreground outline-none focus:border-primary focus:ring-2 focus:ring-primary/15';
 const label = 'mb-1 block text-[10px] font-medium uppercase tracking-[0.1em] text-muted-foreground';
@@ -24,6 +23,8 @@ const EMPTY = {
   signature_name: '', signature_title: '', acknowledge: false,
 };
 
+const PAGE = 20;
+
 const CHECKLIST = [
   { n: 1, title: 'BAA + SOW signed inline', detail: 'Signature is recorded with name, title and timestamp.', to: null },
   { n: 2, title: 'Read-only connector setup', detail: 'Under 15 minutes by OAuth or scoped API key; scopes shown before connecting.', to: '/register' },
@@ -37,13 +38,28 @@ export default function DealIntake() {
   const { toast } = useToast();
   const [form, setForm] = useState(EMPTY);
   const [intakes, setIntakes] = useState([]);
+  const [cursor, setCursor] = useState(null);
+  const [hasMore, setHasMore] = useState(false);
+  const [loadingMore, setLoadingMore] = useState(false);
   const [busy, setBusy] = useState(false);
   const [loading, setLoading] = useState(true);
 
   const load = useCallback(async () => {
-    setIntakes(await listAll(base44.entities.DealIntake, { sort: '-created_date' }));
+    const page = await base44.entities.DealIntake.filter({}, { sort: '-created_date', limit: PAGE });
+    setIntakes(page.items || []);
+    setCursor(page.next_cursor || null);
+    setHasMore(Boolean(page.has_more));
     setLoading(false);
   }, []);
+
+  const loadMore = async () => {
+    setLoadingMore(true);
+    const page = await base44.entities.DealIntake.filter({}, { sort: '-created_date', limit: PAGE, cursor });
+    setIntakes((prev) => [...prev, ...(page.items || [])]);
+    setCursor(page.next_cursor || null);
+    setHasMore(Boolean(page.has_more));
+    setLoadingMore(false);
+  };
 
   useEffect(() => {
     load().catch(() => setLoading(false));
@@ -247,6 +263,13 @@ export default function DealIntake() {
                 <li className="px-4 py-6 text-center text-[12px] text-muted-foreground">No intakes signed yet.</li>
               )}
             </ul>
+            {hasMore && (
+              <div className="border-t border-border px-4 py-2">
+                <button onClick={loadMore} disabled={loadingMore} className="text-[11px] text-primary hover:underline disabled:opacity-50">
+                  {loadingMore ? 'Loading…' : 'Load more intakes'}
+                </button>
+              </div>
+            )}
           </section>
         </div>
       </div>

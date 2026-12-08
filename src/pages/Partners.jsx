@@ -1,11 +1,13 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Building2, Check, Eye, Lock, MessageSquare, Users, ArrowRightLeft } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import { useToast } from '@/components/ui/use-toast';
 import PageHeader from '@/components/PageHeader';
 import StatCard from '@/components/StatCard';
 import StatusPill from '@/components/StatusPill';
-import { fmtDate, daysUntil, isoDate } from '@/lib/format';
+import { fmtDate, daysUntil, isoDate, addDays } from '@/lib/format';
+
+const PAGE = 20;
 
 const PLAN_LABEL = {
   deal_readiness_sprint: 'Deal-Readiness Sprint',
@@ -27,29 +29,47 @@ export default function Partners() {
   const { toast } = useToast();
   const [workspaces, setWorkspaces] = useState([]);
   const [activeId, setActiveId] = useState(null);
+  const [cursor, setCursor] = useState(null);
+  const [hasMore, setHasMore] = useState(false);
+  const [loadingMore, setLoadingMore] = useState(false);
+  const [stats, setStats] = useState({ clients: 0, agents: 0, flags: 0, due: 0 });
   const [loading, setLoading] = useState(true);
 
   const load = useCallback(async () => {
-    const w = await base44.entities.ClientWorkspace.list();
+    const [page, byPlan, due] = await Promise.all([
+      base44.entities.ClientWorkspace.list({ sort: '-created_date', limit: PAGE }),
+      base44.entities.ClientWorkspace.aggregate({ query: {}, groupBy: 'plan', sum: ['agents_count', 'open_flags'] }),
+      base44.entities.ClientWorkspace.count({ questionnaire_due: { $gte: isoDate(), $lte: addDays(7) } }),
+    ]);
+    const rows = byPlan.rows || [];
+    const w = page.items || [];
     setWorkspaces(w);
+    setCursor(page.next_cursor || null);
+    setHasMore(Boolean(page.has_more));
+    setStats({
+      clients: rows.reduce((s, r) => s + (r.count || 0), 0),
+      agents: rows.reduce((s, r) => s + (r.sum_agents_count || 0), 0),
+      flags: rows.reduce((s, r) => s + (r.sum_open_flags || 0), 0),
+      due: due || 0,
+    });
     setActiveId((prev) => prev || w.find((x) => x.role === 'partner')?.id || w[0]?.id || null);
     setLoading(false);
   }, []);
+
+  const loadMore = async () => {
+    setLoadingMore(true);
+    const page = await base44.entities.ClientWorkspace.list({ sort: '-created_date', limit: PAGE, cursor });
+    setWorkspaces((prev) => [...prev, ...(page.items || [])]);
+    setCursor(page.next_cursor || null);
+    setHasMore(Boolean(page.has_more));
+    setLoadingMore(false);
+  };
 
   useEffect(() => {
     load().catch(() => setLoading(false));
   }, [load]);
 
   const active = workspaces.find((w) => w.id === activeId);
-  const stats = useMemo(
-    () => ({
-      clients: workspaces.length,
-      agents: workspaces.reduce((s, w) => s + (w.agents_count || 0), 0),
-      flags: workspaces.reduce((s, w) => s + (w.open_flags || 0), 0),
-      due: workspaces.filter((w) => w.questionnaire_due && daysUntil(w.questionnaire_due) >= 0 && daysUntil(w.questionnaire_due) <= 7).length,
-    }),
-    [workspaces]
-  );
 
   const switchTo = async (w) => {
     setActiveId(w.id);
@@ -119,6 +139,13 @@ export default function Partners() {
               );
             })}
           </ul>
+          {hasMore && (
+            <div className="border-t border-border px-4 py-2">
+              <button onClick={loadMore} disabled={loadingMore} className="text-[11px] text-primary hover:underline disabled:opacity-50">
+                {loadingMore ? 'Loading…' : 'Load more workspaces'}
+              </button>
+            </div>
+          )}
         </section>
 
         <div className="space-y-4">
