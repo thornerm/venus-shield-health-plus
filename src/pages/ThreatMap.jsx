@@ -21,6 +21,7 @@ export default function ThreatMap() {
   const [actions, setActions] = useState([]);
   const [bindings, setBindings] = useState([]);
   const [keys, setKeys] = useState([]);
+  const [policies, setPolicies] = useState([]);
   const [snapshot, setSnapshot] = useState(null);
   const [tasks, setTasks] = useState([]);
   const [evidence, setEvidence] = useState([]);
@@ -29,19 +30,21 @@ export default function ThreatMap() {
   const [selection, setSelection] = useState(null);
 
   const load = useCallback(async () => {
-    const [agentRows, actionRows, bindingRows, keyRows, snapshots] = await Promise.all([
+    const [agentRows, actionRows, bindingRows, keyRows, snapshots, policyRows] = await Promise.all([
       base44.entities.ShieldAgent.list(),
       base44.entities.ActionRecord.list(),
       base44.entities.AgentPolicyBinding.list(),
       // Runtime keys are admin-only; a non-admin simply sees the map without that signal.
       base44.entities.AgentApiKey.list().catch(() => []),
       base44.entities.GraphifySnapshot.filter({}, { sort: '-imported_at', limit: 1 }).then((page) => page.items),
+      base44.entities.Policy.list(),
     ]);
     setAgents(agentRows);
     setActions(actionRows);
     setBindings(bindingRows);
     setKeys(keyRows);
     setSnapshot(snapshots[0] || null);
+    setPolicies(policyRows);
     setLoaded(true);
   }, []);
 
@@ -88,16 +91,20 @@ export default function ThreatMap() {
 
   const remediationTarget = selectedSystem || (selectedNode ? threatByNode.get(selectedNode.id) || null : null);
 
-  // Policies bound to the agents reaching this node, with the gap ones first.
+  // Policies bound to the agents reaching this node first, then the rest of the policy library:
+  // a remediation can close any policy, so the picker is never left with nothing to choose.
   const policyOptions = useMemo(() => {
-    if (!remediationTarget) return [];
-    const names = new Set(remediationTarget.agents || []);
-    const seen = new Map();
+    const names = new Set(remediationTarget?.agents || []);
+    const linked = [];
+    const linkedIds = new Set();
+    const linkedCodes = new Set();
     bindings.forEach((binding) => {
       if (!names.has(binding.agent_name)) return;
       const key = binding.policy_id || binding.policy_code || binding.id;
-      if (seen.has(key)) return;
-      seen.set(key, {
+      if (linkedIds.has(key)) return;
+      linkedIds.add(key);
+      if (binding.policy_code) linkedCodes.add(binding.policy_code);
+      linked.push({
         id: key,
         policy_id: binding.policy_id || '',
         code: binding.policy_code || '',
@@ -105,17 +112,26 @@ export default function ThreatMap() {
         status: binding.status,
       });
     });
-    return [...seen.values()].sort((a, b) => (a.status === 'gap' ? -1 : 0) - (b.status === 'gap' ? -1 : 0));
-  }, [bindings, remediationTarget]);
+    linked.sort((a, b) => (a.status === 'gap' ? -1 : 0) - (b.status === 'gap' ? -1 : 0));
+    const rest = policies
+      .filter((policy) => !linkedIds.has(policy.id) && !linkedCodes.has(policy.code))
+      .map((policy) => ({
+        id: policy.id,
+        policy_id: policy.id,
+        code: policy.code || '',
+        title: policy.title || 'Policy',
+        status: policy.status,
+      }));
+    return [...linked, ...rest];
+  }, [bindings, policies, remediationTarget]);
 
+  // Evidence for the agents reaching this node first, then the rest of the inventory.
   const evidenceOptions = useMemo(() => {
-    if (!remediationTarget) return [];
-    const names = new Set(remediationTarget.agents || []);
-    const policyIds = new Set(policyOptions.map((policy) => policy.policy_id).filter(Boolean));
-    return evidence.filter(
-      (item) => names.has(item.agent_name) || (item.policy_id && policyIds.has(item.policy_id))
-    );
-  }, [evidence, remediationTarget, policyOptions]);
+    const names = new Set(remediationTarget?.agents || []);
+    const forAgents = evidence.filter((item) => item.agent_name && names.has(item.agent_name));
+    const listed = new Set(forAgents.map((item) => item.id));
+    return [...forAgents, ...evidence.filter((item) => !listed.has(item.id))];
+  }, [evidence, remediationTarget]);
 
   const activeTask = useMemo(() => {
     if (!remediationTarget) return null;
