@@ -1,0 +1,129 @@
+{
+  "name": "EvidenceTemplate",
+  "type": "object",
+  "title": "Evidence Template",
+  "description": "A reusable blueprint of the documentation items a vendor assessment needs, used to generate a standard evidence package in one step.",
+  "properties": {
+    "name": {
+      "type": "string",
+      "title": "Template name"
+    },
+    "description": {
+      "type": "string",
+      "title": "When to use it"
+    },
+    "assessment_type": {
+      "type": "string",
+      "enum": [
+        "new_vendor",
+        "annual_refresh",
+        "hospital_review",
+        "phi_workflow",
+        "other"
+      ],
+      "enumColors": [
+        "blue",
+        "purple",
+        "green",
+        "yellow",
+        "gray"
+      ],
+      "default": "new_vendor",
+      "title": "Assessment type"
+    },
+    "items": {
+      "type": "array",
+      "title": "Documentation items",
+      "default": [],
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "policy",
+              "attestation",
+              "config_export",
+              "screenshot",
+              "report",
+              "baa",
+              "risk_register"
+            ]
+          },
+          "requirement_refs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "source_system": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true,
+      "title": "Active"
+    }
+  },
+  "required": [
+    "name"
+  ],
+  "rls": {
+    "create": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "user"
+          }
+        }
+      ]
+    },
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

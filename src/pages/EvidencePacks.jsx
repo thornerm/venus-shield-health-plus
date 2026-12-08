@@ -2,6 +2,9 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { FileCheck2, FileDown, FileJson, RefreshCw, ShieldCheck, Upload } from 'lucide-react';
 import EvidenceInventoryTable from '@/components/evidence/EvidenceInventoryTable';
 import VendorEvidenceDialog from '@/components/evidence/VendorEvidenceDialog';
+import TemplateList from '@/components/evidence/TemplateList';
+import TemplateDialog from '@/components/evidence/TemplateDialog';
+import GeneratePackageDialog from '@/components/evidence/GeneratePackageDialog';
 import { base44 } from '@/api/base44Client';
 import { useToast } from '@/components/ui/use-toast';
 import PageHeader from '@/components/PageHeader';
@@ -27,10 +30,14 @@ export default function EvidencePacks() {
   const [selectedId, setSelectedId] = useState(null);
   const [busy, setBusy] = useState(false);
   const [dialogOpen, setDialogOpen] = useState(false);
+  const [templates, setTemplates] = useState([]);
+  const [templateDialogOpen, setTemplateDialogOpen] = useState(false);
+  const [editingTemplate, setEditingTemplate] = useState(null);
+  const [generatingTemplate, setGeneratingTemplate] = useState(null);
   const [loading, setLoading] = useState(true);
 
   const load = useCallback(async () => {
-    const [p, a, b, pol, e, q, v] = await Promise.all([
+    const [p, a, b, pol, e, q, v, tpl] = await Promise.all([
       listAll(base44.entities.EvidencePack),
       listAll(base44.entities.Agent),
       listAll(base44.entities.AgentPolicyBinding),
@@ -38,7 +45,9 @@ export default function EvidencePacks() {
       listAll(base44.entities.EvidenceItem),
       listAll(base44.entities.Questionnaire),
       listAll(base44.entities.Vendor),
+      listAll(base44.entities.EvidenceTemplate),
     ]);
+    setTemplates(tpl);
     setPacks(p);
     setAgents(a);
     setBindings(b);
@@ -98,6 +107,48 @@ export default function EvidencePacks() {
     toast({
       title: 'Evidence submitted',
       description: 'Checked against the active questionnaire. Incomplete items get a vendor reminder in 3 days; complete ones go to the agent owner for final verification.',
+    });
+  };
+
+  const saveTemplate = async (payload) => {
+    if (editingTemplate) {
+      await base44.entities.EvidenceTemplate.update(editingTemplate.id, payload);
+      toast({ title: 'Template updated', description: `${payload.items.length} documentation item(s) in ${payload.name}.` });
+    } else {
+      await base44.entities.EvidenceTemplate.create(payload);
+      toast({ title: 'Template created', description: `${payload.items.length} documentation item(s) ready to reuse.` });
+    }
+    await load();
+  };
+
+  const deleteTemplate = async (template) => {
+    await base44.entities.EvidenceTemplate.delete(template.id);
+    await load();
+    toast({ title: 'Template deleted', description: template.name });
+  };
+
+  const generateFromTemplate = async ({ template, vendor, agent }) => {
+    const items = (template.items || []).map((item) => ({
+      title: item.title,
+      type: item.type || 'report',
+      requirement_refs: item.requirement_refs || [],
+      source_system: item.source_system || '',
+      agent_id: agent?.id || '',
+      agent_name: agent?.name || '',
+      vendor_id: vendor.id,
+      vendor_name: vendor.name,
+      submitter_type: 'vendor',
+      status: 'missing',
+      review_status: 'pending_check',
+      missing_requirements: item.requirement_refs || [],
+      notes: `Requested with the ${template.name} template`,
+    }));
+    await base44.entities.EvidenceItem.bulkCreate(items);
+    base44.analytics.track({ eventName: 'evidence_package_generated' });
+    await load();
+    toast({
+      title: `${template.name} package created`,
+      description: `${items.length} documentation item(s) requested from ${vendor.name}.`,
     });
   };
 
@@ -208,6 +259,20 @@ export default function EvidencePacks() {
         </div>
       </div>
 
+      <TemplateList
+        templates={templates}
+        onNew={() => {
+          setEditingTemplate(null);
+          setTemplateDialogOpen(true);
+        }}
+        onEdit={(template) => {
+          setEditingTemplate(template);
+          setTemplateDialogOpen(true);
+        }}
+        onGenerate={setGeneratingTemplate}
+        onDelete={deleteTemplate}
+      />
+
       <section className="mt-5 rounded-lg border border-border bg-card">
         <div className="flex items-center justify-between border-b border-border px-4 py-3">
           <h2 className="flex items-center gap-2 text-[13px] font-medium text-foreground">
@@ -230,6 +295,24 @@ export default function EvidencePacks() {
         agents={agents}
         questionnaire={activeQuestionnaire}
         onSubmit={submitVendorEvidence}
+      />
+
+      <TemplateDialog
+        open={templateDialogOpen}
+        onOpenChange={setTemplateDialogOpen}
+        template={editingTemplate}
+        onSubmit={saveTemplate}
+      />
+
+      <GeneratePackageDialog
+        open={Boolean(generatingTemplate)}
+        onOpenChange={(next) => {
+          if (!next) setGeneratingTemplate(null);
+        }}
+        template={generatingTemplate}
+        vendors={vendors}
+        agents={agents}
+        onSubmit={generateFromTemplate}
       />
     </div>
   );
