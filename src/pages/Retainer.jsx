@@ -6,6 +6,7 @@ import PageHeader from '@/components/PageHeader';
 import StatCard from '@/components/StatCard';
 import StatusPill from '@/components/StatusPill';
 import { daysSince, fmtDate, isoDate, daysUntil } from '@/lib/format';
+import { listAll } from '@/lib/listAll';
 
 export default function Retainer() {
   const { toast } = useToast();
@@ -18,10 +19,10 @@ export default function Retainer() {
 
   const load = useCallback(async () => {
     const [a, att, q, r] = await Promise.all([
-      base44.entities.Agent.list(),
-      base44.entities.Attestation.list(),
-      base44.entities.Questionnaire.list(),
-      base44.entities.RegulatoryItem.list(),
+      listAll(base44.entities.Agent),
+      listAll(base44.entities.Attestation),
+      listAll(base44.entities.Questionnaire),
+      listAll(base44.entities.RegulatoryItem),
     ]);
     setAgents(a);
     setAttestations(att.slice().sort((x, y) => new Date(y.attestation_date) - new Date(x.attestation_date)));

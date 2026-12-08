@@ -7,6 +7,7 @@ import { base44 } from '@/api/base44Client';
 import PageHeader from '@/components/PageHeader';
 import StatusPill from '@/components/StatusPill';
 import { fmtDate } from '@/lib/format';
+import { listAll } from '@/lib/listAll';
 
 const TARGETS = { days: 15, agents: 5, unblocked: 60, hours: 35 };
 
@@ -43,9 +44,9 @@ export default function Kpis() {
 
   const load = useCallback(async () => {
     const [s, o, q] = await Promise.all([
-      base44.entities.SprintMetric.list(),
-      base44.entities.DealOutcome.list(),
-      base44.entities.Questionnaire.list(),
+      listAll(base44.entities.SprintMetric),
+      listAll(base44.entities.DealOutcome),
+      listAll(base44.entities.Questionnaire),
     ]);
     setSprints(s.sort((a, b) => new Date(a.kickoff_date) - new Date(b.kickoff_date)));
     setOutcomes(o);

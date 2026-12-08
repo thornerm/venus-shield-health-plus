@@ -5,6 +5,7 @@ import { base44 } from '@/api/base44Client';
 import StatusPill from '@/components/StatusPill';
 import { fmtDate, daysUntil, fmtDateTime } from '@/lib/format';
 import { PLATFORM_LABEL } from '@/lib/constants';
+import { listAll } from '@/lib/listAll';
 
 export default function TrustView() {
   const { token } = useParams();
@@ -19,9 +20,9 @@ export default function TrustView() {
     (async () => {
       const [s, a, p, att] = await Promise.all([
         base44.entities.TrustPageShare.filter({ token }),
-        base44.entities.Agent.list(),
-        base44.entities.Policy.list(),
-        base44.entities.Attestation.list(),
+        listAll(base44.entities.Agent),
+        listAll(base44.entities.Policy),
+        listAll(base44.entities.Attestation),
       ]);
       if (cancelled) return;
       const record = s[0] || null;

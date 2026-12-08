@@ -6,6 +6,7 @@ import PageHeader from '@/components/PageHeader';
 import NotificationList from '@/components/alerts/NotificationList';
 import RenewalTaskList from '@/components/alerts/RenewalTaskList';
 import { addDays, daysUntil, isoDate } from '@/lib/format';
+import { listAll } from '@/lib/listAll';
 
 function extendOneYear(dateString) {
   const base = dateString ? new Date(`${dateString.slice(0, 10)}T00:00:00Z`) : new Date();
@@ -22,9 +23,9 @@ export default function RenewalAlerts() {
 
   const load = useCallback(async () => {
     const [n, t, b] = await Promise.all([
-      base44.entities.Notification.list(),
-      base44.entities.RenewalTask.list(),
-      base44.entities.AgentPolicyBinding.list(),
+      listAll(base44.entities.Notification),
+      listAll(base44.entities.RenewalTask),
+      listAll(base44.entities.AgentPolicyBinding),
     ]);
     setNotifications(n.slice().sort((x, y) => new Date(y.created_date) - new Date(x.created_date)));
     setTasks(t.slice().sort((x, y) => (x.status === 'done' ? 1 : 0) - (y.status === 'done' ? 1 : 0)));

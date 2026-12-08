@@ -10,6 +10,7 @@ import { CATEGORY_LABEL, CATEGORY_TONE } from '@/lib/constants';
 import { daysUntil, downloadCsv, fmtDate, isoDate } from '@/lib/format';
 import { recount, exportRows } from '@/lib/questionnaire';
 import { pushToSheet } from '@/lib/sheetsSync';
+import { listAll } from '@/lib/listAll';
 
 const TABS = [
   { key: 'all', label: 'All' },
@@ -35,10 +36,10 @@ export default function QuestionnaireDetail() {
 
   const load = useCallback(async () => {
     const [q, i, a, e] = await Promise.all([
-      base44.entities.Questionnaire.list(),
+      listAll(base44.entities.Questionnaire),
       base44.entities.QuestionItem.filter({ questionnaire_id: id }),
-      base44.entities.Answer.list(),
-      base44.entities.EvidenceItem.list(),
+      listAll(base44.entities.Answer),
+      listAll(base44.entities.EvidenceItem),
     ]);
     setQuestionnaire(q.find((x) => x.id === id) || null);
     setItems(i);

@@ -8,6 +8,7 @@ import StatCard from '@/components/StatCard';
 import StatusPill from '@/components/StatusPill';
 import TrustShareDialog from '@/components/trust/TrustShareDialog';
 import { fmtDate, fmtDateTime, daysUntil } from '@/lib/format';
+import { listAll } from '@/lib/listAll';
 
 export default function TrustPages() {
   const { toast } = useToast();
@@ -21,9 +22,9 @@ export default function TrustPages() {
 
   const load = useCallback(async () => {
     const [s, l, a] = await Promise.all([
-      base44.entities.TrustPageShare.list(),
-      base44.entities.AccessLogEntry.list(),
-      base44.entities.Agent.list(),
+      listAll(base44.entities.TrustPageShare),
+      listAll(base44.entities.AccessLogEntry),
+      listAll(base44.entities.Agent),
     ]);
     setShares(s);
     setLogs(l);

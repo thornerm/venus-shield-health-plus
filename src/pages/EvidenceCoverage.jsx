@@ -8,6 +8,7 @@ import StatusPill from '@/components/StatusPill';
 import CoverageDetail from '@/components/coverage/CoverageDetail';
 import { buildQuestionCoverage, buildRegulationCoverage, summarizeCoverage, COVERAGE_LABEL, COVERAGE_TONE } from '@/lib/evidenceCoverage';
 import { fmtDate } from '@/lib/format';
+import { listAll } from '@/lib/listAll';
 
 const EMPTY = { requirements: [], questions: [], questionnaires: [], evidence: [], policies: [], bindings: [] };
 
@@ -29,12 +30,12 @@ export default function EvidenceCoverage() {
 
   const load = useCallback(async () => {
     const [requirements, questions, questionnaires, evidence, policies, bindings] = await Promise.all([
-      base44.entities.RegulatoryItem.list(),
-      base44.entities.QuestionItem.list(),
-      base44.entities.Questionnaire.list(),
-      base44.entities.EvidenceItem.list(),
-      base44.entities.Policy.list(),
-      base44.entities.AgentPolicyBinding.list(),
+      listAll(base44.entities.RegulatoryItem),
+      listAll(base44.entities.QuestionItem),
+      listAll(base44.entities.Questionnaire),
+      listAll(base44.entities.EvidenceItem),
+      listAll(base44.entities.Policy),
+      listAll(base44.entities.AgentPolicyBinding),
     ]);
     setData({ requirements, questions, questionnaires, evidence, policies, bindings });
   }, []);

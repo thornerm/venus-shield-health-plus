@@ -11,6 +11,7 @@ import RuntimePolicies from '@/components/policies/RuntimePolicies';
 import PolicyImportDialog from '@/components/policies/PolicyImportDialog';
 import { POLICY_STATUS_LABEL } from '@/lib/constants';
 import { fmtDate, isoDate, downloadDoc, downloadCsv } from '@/lib/format';
+import { listAll } from '@/lib/listAll';
 
 const bump = (version) => {
   const match = /v(\d+)\.(\d+)/.exec(version || 'v0.1');
@@ -31,10 +32,10 @@ export default function PolicyLibrary() {
 
   const load = useCallback(async () => {
     const [p, v, b, a] = await Promise.all([
-      base44.entities.Policy.list(),
-      base44.entities.PolicyVersion.list(),
-      base44.entities.AgentPolicyBinding.list(),
-      base44.entities.Agent.list(),
+      listAll(base44.entities.Policy),
+      listAll(base44.entities.PolicyVersion),
+      listAll(base44.entities.AgentPolicyBinding),
+      listAll(base44.entities.Agent),
     ]);
     setPolicies(p.sort((x, y) => x.code.localeCompare(y.code)));
     setVersions(v);
