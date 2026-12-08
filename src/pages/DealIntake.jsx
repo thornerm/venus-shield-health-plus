@@ -74,7 +74,10 @@ export default function DealIntake() {
     pushToSheet('deal', created.id);
     if (typeof window !== 'undefined' && window.gtag) {
       window.gtag('event', 'conversion', {
-        send_to: 'AW-18582465260/rgcFCKPm37odEOzV55xF',
+        send_to: 'AW-18623333163/wFWtCNfZjcgdEKuGprBF',
+        value: Number(created.deal_value) || 0,
+        currency: 'USD',
+        transaction_id: created.id,
       });
     }
     await load();

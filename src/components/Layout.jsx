@@ -25,11 +25,11 @@ if (typeof document !== 'undefined' && !window.__gads_loaded) {
     }
   };
   const s = document.createElement('script');
-  s.src = 'https://www.googletagmanager.com/gtag/js?id=AW-18582465260';
+  s.src = 'https://www.googletagmanager.com/gtag/js?id=AW-18623333163';
   s.async = true;
   document.head.appendChild(s);
   window.gtag('js', new Date());
-  window.gtag('config', 'AW-18582465260', { send_page_view: false });
+  window.gtag('config', 'AW-18623333163', { send_page_view: false });
 }
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import {
@@ -193,7 +193,7 @@ export default function Layout() {
     const createdAtMs = Date.parse(createdDateUtc);
     const isNewSignup = Number.isFinite(createdAtMs) &&
       Date.now() - createdAtMs < 24 * 60 * 60 * 1000;
-    const key = '_aw_signup_fired_AW-18582465260/98BzCK_m37odEOzV55xF_' + user.id;
+    const key = '_aw_signup_fired_AW-18623333163/SK-HCPetisgdEKuGprBF_' + user.id;
     if (!isNewSignup || localStorage.getItem(key)) return;
     let tries = 0;
     const fire = () => {
@@ -201,7 +201,7 @@ export default function Layout() {
       if (localStorage.getItem(key)) return;
       localStorage.setItem(key, '1');
       window.gtag('event', 'conversion', {
-        send_to: 'AW-18582465260/98BzCK_m37odEOzV55xF',
+        send_to: 'AW-18623333163/SK-HCPetisgdEKuGprBF',
         transaction_id: user.id,
       });
     };

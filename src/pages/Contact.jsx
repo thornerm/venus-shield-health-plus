@@ -29,6 +29,11 @@ export default function Contact() {
         status: 'new',
       });
       base44.analytics.track({ eventName: 'demo_request_submitted' });
+      if (typeof window !== 'undefined' && window.gtag) {
+        window.gtag('event', 'conversion', {
+          send_to: 'AW-18623333163/yDOoCLDZjcgdEKuGprBF',
+        });
+      }
       setSent(true);
       setForm(EMPTY);
     } catch (e) {
