@@ -159,6 +159,7 @@ export default function CalendarConnectionCard({ deadlines = [] }) {
 
       <ul className="mt-3 space-y-1.5 border-t border-border pt-3">
         {[
+          'A newly assigned remediation task is added the moment you assign it.',
           'One all-day event per deadline, titled with the evidence or task.',
           'Existing events are updated in place, never duplicated.',
           'Nothing is ever deleted from your calendar.',

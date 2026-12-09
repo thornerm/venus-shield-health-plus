@@ -31,7 +31,7 @@ export default async function (req) {
     if (!CONNECTOR_ID) return Response.json({ connected: false, setup_pending: true });
 
     const body = await req.json().catch(() => ({}));
-    const action = body.action === 'sync' ? 'sync' : 'status';
+    const action = ['sync', 'push_task'].includes(body.action) ? body.action : 'status';
 
     let accessToken;
     try {
@@ -52,23 +52,58 @@ export default async function (req) {
 
     if (action === 'status') return Response.json({ connected: true, calendar: calendarInfo });
 
-    const incoming = Array.isArray(body.deadlines) ? body.deadlines : [];
-    const deadlines = incoming
-      .filter(
-        (item) =>
-          item &&
-          typeof item.title === 'string' &&
-          item.title.trim() &&
-          typeof item.date === 'string' &&
-          DAY.test(item.date)
-      )
-      .slice(0, MAX_DEADLINES)
-      .map((item) => ({
-        key: String(item.key || item.title).slice(0, 200),
-        title: item.title.trim().slice(0, 240),
-        date: item.date,
-        detail: typeof item.detail === 'string' ? item.detail.slice(0, 900) : '',
-      }));
+    let deadlines;
+
+    if (action === 'push_task') {
+      // A single assigned remediation task: the record is read here, never taken
+      // from the caller, so the event always matches what was stored.
+      const taskId = typeof body.task_id === 'string' ? body.task_id.trim() : '';
+      if (!taskId) return Response.json({ connected: true, error: 'No task was named.' }, { status: 400 });
+
+      const task = await base44.asServiceRole.entities.RenewalTask
+        .get(taskId)
+        .catch((e) => (e.status === 404 ? null : Promise.reject(e)));
+      if (!task) return Response.json({ connected: true, error: 'That task could not be found.' }, { status: 404 });
+
+      const ownsTask =
+        user.role === 'admin' || task.created_by_id === user.id || task.assignee_email === user.email;
+      if (!ownsTask) return Response.json({ connected: true, error: 'That task is not yours.' }, { status: 403 });
+
+      if (task.status === 'done' || !task.due_date || !DAY.test(task.due_date)) {
+        return Response.json({ connected: true, skipped: true });
+      }
+
+      const detail = task.agent_name
+        ? `Threat remediation for ${task.agent_name}${task.policy_code ? ` · ${task.policy_code}` : ''}.`
+        : String(task.description || 'Threat remediation task.');
+
+      deadlines = [
+        {
+          key: `task-${task.id}`.slice(0, 200),
+          title: String(task.title || 'Threat remediation task').slice(0, 240),
+          date: task.due_date,
+          detail: detail.slice(0, 900),
+        },
+      ];
+    } else {
+      const incoming = Array.isArray(body.deadlines) ? body.deadlines : [];
+      deadlines = incoming
+        .filter(
+          (item) =>
+            item &&
+            typeof item.title === 'string' &&
+            item.title.trim() &&
+            typeof item.date === 'string' &&
+            DAY.test(item.date)
+        )
+        .slice(0, MAX_DEADLINES)
+        .map((item) => ({
+          key: String(item.key || item.title).slice(0, 200),
+          title: item.title.trim().slice(0, 240),
+          date: item.date,
+          detail: typeof item.detail === 'string' ? item.detail.slice(0, 900) : '',
+        }));
+    }
 
     if (!deadlines.length) {
       return Response.json({ connected: true, error: 'There are no dated deadlines to sync.' }, { status: 400 });

@@ -13,15 +13,39 @@ export default function RemediationPanel({ system, task, policies = [], evidence
   const [open, setOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [progress, setProgress] = useState(0);
+  const [calendarNote, setCalendarNote] = useState(null);
 
   useEffect(() => {
     setProgress(Number(task?.progress) || 0);
   }, [task?.id, task?.progress]);
 
+  // An assigned task lands on the assignee's own calendar straight away.
+  const pushToCalendar = async (taskId) => {
+    try {
+      const res = await base44.functions.invoke('calendarSync', { action: 'push_task', task_id: taskId });
+      const data = res.data || {};
+      if (data.skipped) return;
+      if (!data.connected) {
+        setCalendarNote({ tone: 'warn', text: 'Task assigned.', needsConnect: true });
+        return;
+      }
+      if (data.error) {
+        setCalendarNote({ tone: 'warn', text: data.error });
+        return;
+      }
+      if (data.created || data.updated) {
+        setCalendarNote({ tone: 'ok', text: 'Added to your Google Calendar.' });
+      }
+    } catch {
+      setCalendarNote({ tone: 'warn', text: 'Task assigned, but the calendar did not accept it.' });
+    }
+  };
+
   const create = async (form) => {
     setBusy(true);
+    setCalendarNote(null);
     try {
-      await base44.entities.RenewalTask.create({
+      const created = await base44.entities.RenewalTask.create({
         title: form.title.trim(),
         description: form.description,
         assignee_name: form.assignee_name.trim(),
@@ -41,6 +65,7 @@ export default function RemediationPanel({ system, task, policies = [], evidence
       });
       setOpen(false);
       await onChanged();
+      await pushToCalendar(created.id);
     } finally {
       setBusy(false);
     }
@@ -167,6 +192,21 @@ export default function RemediationPanel({ system, task, policies = [], evidence
             </Link>
           </div>
         </>
+      )}
+
+      {calendarNote && (
+        <p
+          className={`mt-3 rounded-[3px] px-2 py-1.5 text-[10.5px] leading-snug ${
+            calendarNote.tone === 'ok' ? 'bg-[#ECFDF3] text-[#067647]' : 'bg-[#FDF3E7] text-[#8A4B12]'
+          }`}
+        >
+          {calendarNote.text}
+          {calendarNote.needsConnect && (
+            <Link to="/calendar-sync" className="ml-1 underline">
+              Connect Google Calendar
+            </Link>
+          )}
+        </p>
       )}
 
       <AssignRemediationDialog
