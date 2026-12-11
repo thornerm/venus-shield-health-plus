@@ -197,7 +197,7 @@ export default function PolicyLibrary() {
                     <td className="px-4 py-3 text-[12px] text-muted-foreground">{p.approval_date ? fmtDate(p.approval_date) : '—'}</td>
                     <td className="px-4 py-3">
                       <span className="font-mono text-[11.5px] text-foreground">{bound}</span>
-                      {gaps > 0 && <span className="ml-1 font-mono text-[11px] text-[#B42318]">· {gaps} gap</span>}
+                      {gaps > 0 && <span className="ml-1 font-mono text-[11px] text-[hsl(var(--theme-destructive-text-1))]">· {gaps} gap</span>}
                     </td>
                     <td className="px-4 py-3 text-right text-[11.5px] text-muted-foreground">Open →</td>
                   </tr>
