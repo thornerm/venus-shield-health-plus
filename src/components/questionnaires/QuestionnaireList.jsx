@@ -80,8 +80,8 @@ export default function QuestionnaireList({ questionnaires, answerCount, onNew }
                       )}
                     </td>
                     <td className="px-4 py-3 font-mono text-[11.5px] text-foreground">{q.parsed_count}/{q.question_count}</td>
-                    <td className="px-4 py-3 font-mono text-[11.5px] text-[#067647]">{q.answered_count}</td>
-                    <td className="px-4 py-3 font-mono text-[11.5px] text-[#8A4B12]">{q.needs_evidence_count}</td>
+                    <td className="px-4 py-3 font-mono text-[11.5px] text-[hsl(var(--theme-primary-text-1))]">{q.answered_count}</td>
+                    <td className="px-4 py-3 font-mono text-[11.5px] text-[hsl(var(--theme-foreground-text-1))]">{q.needs_evidence_count}</td>
                     <td className="px-4 py-3 font-mono text-[11.5px] text-primary">{q.needs_input_count}</td>
                     {showDealColumn && (
                       <td className="px-4 py-3 font-mono text-[11.5px] text-foreground">
@@ -102,9 +102,9 @@ export default function QuestionnaireList({ questionnaires, answerCount, onNew }
         {!questionnaires.length && <p className="px-4 py-10 text-center text-[12px] text-muted-foreground">No questionnaires yet.</p>}
       </div>
 
-      <div className="mt-5 flex items-start gap-2.5 rounded-lg border border-[#F2D9BE] bg-[#FDF8F1] px-4 py-3">
-        <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#8A4B12]" />
-        <p className="text-[11.5px] leading-relaxed text-[#8A4B12]">
+      <div className="mt-5 flex items-start gap-2.5 rounded-lg border border-[hsl(var(--theme-ring-border-1))] bg-[hsl(var(--theme-muted-background-2))] px-4 py-3">
+        <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[hsl(var(--theme-foreground-text-1))]" />
+        <p className="text-[11.5px] leading-relaxed text-[hsl(var(--theme-foreground-text-1))]">
           LLM-assisted drafting is beta. Suggestions are library-first and never auto-filled: the human review gate is enforced in the
           Module, and no answer is exported until a named reviewer approves it.
         </p>
