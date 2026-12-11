@@ -27,7 +27,7 @@ export default function ReviewWindowCard({ questionnaire, pack, share, sprint })
                   <span className="font-body text-[12px] font-normal tracking-normal text-muted-foreground">days left</span>
                 </p>
               </div>
-              <div className="rounded-[3px] bg-[#FDF3E7] px-2 py-1 text-[10px] font-medium uppercase tracking-[0.1em] text-[#8A4B12] ring-1 ring-[#F2D9BE]">
+              <div className="rounded-[3px] bg-[hsl(var(--theme-background-background-1))] px-2 py-1 text-[10px] font-medium uppercase tracking-[0.1em] text-[hsl(var(--theme-foreground-text-1))] ring-1 ring-[hsl(var(--theme-ring-ring-1))]">
                 Due {fmtDate(questionnaire.due_date)}
               </div>
             </div>
@@ -59,7 +59,7 @@ export default function ReviewWindowCard({ questionnaire, pack, share, sprint })
             <span className="flex items-center gap-2 text-[12px] text-foreground">
               <FileCheck2 className="h-3.5 w-3.5 text-muted-foreground" /> Evidence pack
             </span>
-            <span className="font-mono text-[11px] text-[#067647]">
+            <span className="font-mono text-[11px] text-[hsl(var(--theme-primary-text-1))]">
               {pack ? `${pack.version} · ${pack.coverage_percent}%` : 'not generated'}
             </span>
           </div>
