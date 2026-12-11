@@ -117,7 +117,7 @@ export default function Retainer() {
                   return (
                     <tr key={a.id}>
                       <td className="px-4 py-2.5 font-mono text-[11.5px] text-foreground">{a.name}</td>
-                      <td className="px-4 py-2.5 text-[11.5px] text-muted-foreground">{a.owner_name || <span className="text-[#B42318]">unassigned</span>}</td>
+                      <td className="px-4 py-2.5 text-[11.5px] text-muted-foreground">{a.owner_name || <span className="text-[hsl(var(--theme-destructive-text-1))]">unassigned</span>}</td>
                       <td className="px-4 py-2.5 text-[11.5px] text-muted-foreground">{a.last_attested_date ? fmtDate(a.last_attested_date) : 'never'}</td>
                       <td className="px-4 py-2.5">
                         <StatusPill tone="warning">{days === null ? 'no record' : `${days - 90}d`}</StatusPill>
@@ -129,7 +129,7 @@ export default function Retainer() {
             </table>
           </div>
           {!due.length && (
-            <p className="flex items-center gap-2 px-4 py-5 text-[12px] text-[#067647]">
+            <p className="flex items-center gap-2 px-4 py-5 text-[12px] text-[hsl(var(--theme-primary-text-1))]">
               <Check className="h-3.5 w-3.5" /> Every agent is attested inside the 90-day window.
             </p>
           )}
