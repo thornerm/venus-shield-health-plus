@@ -65,7 +65,7 @@ export default function TemplateList({ templates, onNew, onEdit, onGenerate, onD
                           setConfirmId(null);
                           onDelete(template);
                         }}
-                        className="rounded-[3px] border border-[#F2C7C2] bg-[#FDF0EE] px-2 py-1.5 text-[11.5px] font-medium text-[#912018]"
+                        className="rounded-[3px] border border-[hsl(var(--theme-border-border-1))] bg-[hsl(var(--theme-secondary-background-2))] px-2 py-1.5 text-[11.5px] font-medium text-[hsl(var(--theme-destructive-foreground-text-1))]"
                       >
                         Delete?
                       </button>

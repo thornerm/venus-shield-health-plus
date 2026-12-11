@@ -101,7 +101,7 @@ export default function GraphifyPanel({ snapshot, onImported, onCleared }) {
             <button
               onClick={handleClear}
               disabled={busy}
-              className="inline-flex items-center gap-1.5 rounded-[3px] border border-border bg-card px-2.5 py-1 text-[11px] text-muted-foreground hover:text-[#B42318] disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-[3px] border border-border bg-card px-2.5 py-1 text-[11px] text-muted-foreground hover:text-[hsl(var(--theme-destructive-text-1))] disabled:opacity-50"
             >
               <Trash2 className="h-3 w-3" /> Remove
             </button>

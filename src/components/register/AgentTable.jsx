@@ -40,7 +40,7 @@ export default function AgentTable({ agents, bindings, flags, onSelect }) {
               >
                 <td className="px-4 py-2.5">
                   <div className="flex items-center gap-2">
-                    {critical && <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#B42318]" />}
+                    {critical && <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[hsl(var(--theme-destructive-background-1))]" />}
                     <span className="font-mono text-[12px] text-foreground">{agent.name}</span>
                   </div>
                   <div className="mt-0.5 flex flex-wrap items-center gap-1.5">
@@ -53,7 +53,7 @@ export default function AgentTable({ agents, bindings, flags, onSelect }) {
                   {agent.owner_name ? (
                     <span className="text-[12px] text-foreground">{agent.owner_name}</span>
                   ) : (
-                    <span className="inline-flex items-center gap-1 text-[11.5px] text-[#B42318]">
+                    <span className="inline-flex items-center gap-1 text-[11.5px] text-[hsl(var(--theme-destructive-text-1))]">
                       <AlertTriangle className="h-3 w-3" /> Unassigned
                     </span>
                   )}
@@ -66,7 +66,7 @@ export default function AgentTable({ agents, bindings, flags, onSelect }) {
                 </td>
                 <td className="px-3 py-2.5">
                   {oversight ? (
-                    <span className="inline-flex items-center gap-1 text-[11.5px] text-[#067647]"><Check className="h-3 w-3" /> Bound</span>
+                    <span className="inline-flex items-center gap-1 text-[11.5px] text-[hsl(var(--theme-primary-text-1))]"><Check className="h-3 w-3" /> Bound</span>
                   ) : agent.phi_capable ? (
                     <StatusPill tone="critical">No oversight policy</StatusPill>
                   ) : (
@@ -75,7 +75,7 @@ export default function AgentTable({ agents, bindings, flags, onSelect }) {
                 </td>
                 <td className="px-3 py-2.5">
                   <span className="font-mono text-[11.5px] text-foreground">{bound}</span>
-                  {gaps > 0 && <span className="ml-1 font-mono text-[11px] text-[#B42318]">· {gaps} gap</span>}
+                  {gaps > 0 && <span className="ml-1 font-mono text-[11px] text-[hsl(var(--theme-destructive-text-1))]">· {gaps} gap</span>}
                 </td>
                 <td className="px-3 py-2.5">
                   <span className={`font-mono text-[11.5px] ${staleAttestation ? 'text-[#B42318]' : 'text-foreground'}`}>

@@ -79,7 +79,7 @@ export default function PolicyDialog({ policy, versions, bindings, open, onOpenC
               </button>
             </div>
             {dirty && (
-              <p className="mt-1.5 text-[10.5px] text-[#8A4B12]">Unsaved edits — saving creates a new immutable version and returns the policy to review.</p>
+              <p className="mt-1.5 text-[10.5px] text-[hsl(var(--theme-foreground-text-1))]">Unsaved edits — saving creates a new immutable version and returns the policy to review.</p>
             )}
           </div>
 
@@ -120,7 +120,7 @@ export default function PolicyDialog({ policy, versions, bindings, open, onOpenC
               </p>
               <ul className="mt-1.5 space-y-1">
                 {gapAgents.slice(0, 4).map((b) => (
-                  <li key={b.id} className="text-[11px] text-[#B42318]">{b.agent_name} — gap</li>
+                  <li key={b.id} className="text-[11px] text-[hsl(var(--theme-destructive-text-1))]">{b.agent_name} — gap</li>
                 ))}
               </ul>
               <p className="mt-1.5 text-[10.5px] leading-snug text-muted-foreground">

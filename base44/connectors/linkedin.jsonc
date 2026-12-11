@@ -1,0 +1,10 @@
+{
+  "type": "linkedin",
+  "scopes": [
+    "openid",
+    "profile",
+    "w_organization_social",
+    "r_organization_admin",
+    "email"
+  ]
+}

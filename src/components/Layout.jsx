@@ -298,7 +298,7 @@ export default function Layout() {
               <span className="text-[12px] text-muted-foreground">Meridian Health AI</span>
             </div>
             <div className="flex items-center gap-3">
-              <span className="rounded-[3px] bg-[#FDF3E7] px-2 py-1 text-[11px] font-medium text-[#8A4B12] ring-1 ring-[#F2D9BE]">
+              <span className="rounded-[3px] bg-[hsl(var(--theme-background-background-1))] px-2 py-1 text-[11px] font-medium text-[hsl(var(--theme-foreground-text-1))] ring-1 ring-[hsl(var(--theme-ring-ring-1))]">
                 Bayview Health review · open
               </span>
               <span className="rounded-[3px] px-2 py-1 text-[11px] font-medium text-muted-foreground ring-1 ring-border">
