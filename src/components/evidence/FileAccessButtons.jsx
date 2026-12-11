@@ -13,7 +13,7 @@ export default function FileAccessButtons({ item, role, source }) {
     try {
       await accessEvidenceFile(item, action, { role, source });
     } catch (e) {
-      toast({ title: 'Could not open file', description: 'The access could not be logged or the file is unavailable.', variant: 'destructive' });
+      toast({ title: 'Could not open file', description: e?.message || 'The access could not be logged or the file is unavailable.', variant: 'destructive' });
     }
     setBusy(false);
   };

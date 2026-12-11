@@ -1,8 +1,9 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.54';
 
-// The token is the only credential on this public page, so short guessable tokens are refused here
-// rather than relying on the share dialog's client-side check.
-const MIN_TOKEN_LENGTH = 16;
+// The token is the only credential on this public page, so only tokens from the app's
+// cryptographic generator are accepted. A hand-picked or guessable token is refused here,
+// not just in the share dialog.
+const TOKEN_PATTERN = /^ts_[0-9a-f]{32}$/;
 
 // Public, token-based trust page lookup. The share token is the credential, so the
 // sign-in check is deliberately skipped; only the fields the public page renders are returned.
@@ -12,8 +13,8 @@ export default async function (req) {
     if (typeof token !== 'string' || !token.trim()) {
       return Response.json({ error: 'token is required' }, { status: 400 });
     }
-    const value = token.trim().slice(0, 64);
-    if (value.length < MIN_TOKEN_LENGTH) return Response.json({ share: null });
+    const value = token.trim().toLowerCase().slice(0, 64);
+    if (!TOKEN_PATTERN.test(value)) return Response.json({ share: null });
 
     const base44 = createClientFromRequest(req);
     const admin = base44.asServiceRole;
