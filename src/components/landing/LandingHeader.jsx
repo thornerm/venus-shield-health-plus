@@ -9,12 +9,20 @@ export default function LandingHeader() {
         <Link to="/" aria-label="Venus Shield + Health home">
           <VenusLogo onDark size="sm" />
         </Link>
-        <Link
-          to="/contact"
-          className="rounded-[3px] bg-gold px-3.5 py-1.5 text-[12px] font-medium text-gold-foreground hover:bg-gold/90"
-        >
-          Start your readiness sprint
-        </Link>
+        <div className="flex items-center gap-2">
+          <Link
+            to="/signup"
+            className="rounded-[3px] border border-white/25 px-3.5 py-1.5 text-[12px] font-medium text-white transition-colors hover:bg-white/10"
+          >
+            Create account
+          </Link>
+          <Link
+            to="/contact"
+            className="rounded-[3px] bg-gold px-3.5 py-1.5 text-[12px] font-medium text-gold-foreground hover:bg-gold/90"
+          >
+            Start your readiness sprint
+          </Link>
+        </div>
       </div>
     </header>
   );

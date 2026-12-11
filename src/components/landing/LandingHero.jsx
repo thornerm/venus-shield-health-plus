@@ -39,15 +39,23 @@ export default function LandingHero() {
             versioned record, and a trust page that shows you when it was read.
           </p>
 
-          <div className="mt-7 flex flex-wrap items-center gap-x-4 gap-y-2">
+          <div className="mt-7 flex flex-wrap items-center gap-2.5">
             <Link
               to="/contact"
               className="inline-flex items-center gap-1.5 rounded-[3px] bg-gold px-5 py-2.5 text-[13px] font-semibold text-gold-foreground hover:bg-gold/90"
             >
               {CTA} <ArrowRight className="h-3.5 w-3.5" />
             </Link>
-            <span className="text-[11.5px] text-white/55">30-minute review · no PHI needed to start</span>
+            <Link
+              to="/signup"
+              className="inline-flex items-center rounded-[3px] border border-white/25 px-4 py-2.5 text-[13px] font-medium text-white transition-colors hover:bg-white/10"
+            >
+              Create account
+            </Link>
           </div>
+          <p className="mt-2.5 text-[11.5px] text-white/55">
+            30-minute review · no PHI needed to start · create an account any time
+          </p>
 
           <dl className="mt-9 grid max-w-lg grid-cols-3 gap-4 border-t border-white/10 pt-5">
             {STATS.map((stat) => (
