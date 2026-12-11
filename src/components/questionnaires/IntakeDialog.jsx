@@ -125,7 +125,7 @@ export default function IntakeDialog({ open, onOpenChange, answers, onImport, bu
               </span>
             </div>
             {fileError && (
-              <p className="mt-2 flex items-start gap-1.5 text-[11px] leading-snug text-[#8A4B12]">
+              <p className="mt-2 flex items-start gap-1.5 text-[11px] leading-snug text-[hsl(var(--theme-foreground-text-1))]">
                 <AlertCircle className="mt-0.5 h-3 w-3 shrink-0" /> {fileError}
               </p>
             )}
