@@ -52,6 +52,7 @@ export default function Dashboard() {
   const critical = flags.filter((f) => f.severity === 'critical');
   const oversightGaps = flags.filter((f) => f.rule === 'R-01');
   const activeAgents = data.agents.filter((a) => a.status !== 'retired');
+  const phiAgents = activeAgents.filter((a) => a.phi_capable).length;
   const unowned = activeAgents.filter((a) => a.unowned_since || !a.owner_name).length;
   const selfAttested = activeAgents.filter((a) => a.self_attested).length;
 
@@ -136,10 +137,25 @@ export default function Dashboard() {
             Resolve flags <ArrowRight className="h-3 w-3" />
           </Link>
         </div>
+      ) : phiAgents === 0 ? (
+        <div className="mb-6 flex items-start gap-3 rounded-lg border border-border bg-card px-4 py-3">
+          <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
+          <div>
+            <p className="text-[12.5px] text-foreground">
+              No PHI-capable agents registered yet, so no oversight policies are required.
+            </p>
+            <p className="mt-0.5 text-[11.5px] leading-relaxed text-muted-foreground">
+              Oversight coverage is unchecked, not confirmed. It is evaluated once an agent is added with the PHI-capable
+              flag.
+            </p>
+          </div>
+        </div>
       ) : (
         <div className="mb-6 flex items-center gap-3 rounded-lg border border-[#ABEFC6] bg-[#F3FCF7] px-4 py-3">
           <ShieldAlert className="h-4 w-4 text-[#067647]" />
-          <p className="text-[12.5px] text-[#05603A]">Every PHI-capable agent has a bound human-oversight policy.</p>
+          <p className="text-[12.5px] text-[#05603A]">
+            {phiAgents} PHI-capable agent{phiAgents === 1 ? '' : 's'} registered, each with a bound human-oversight policy.
+          </p>
         </div>
       )}
 
@@ -154,7 +170,14 @@ export default function Dashboard() {
 
       <div className="mb-6 grid grid-cols-1 gap-4 lg:grid-cols-3">
         <div className="lg:col-span-2">
-          <RedFlagQueue flags={flags} />
+          <RedFlagQueue
+            flags={flags}
+            emptyMessage={
+              activeAgents.length === 0
+                ? 'No agents registered yet, so nothing has been checked. Flags appear once an agent is added.'
+                : `No open flags: rules R-01 to R-12 found no gaps across ${activeAgents.length} registered agent${activeAgents.length === 1 ? '' : 's'}.`
+            }
+          />
         </div>
         <ReviewWindowCard questionnaire={liveQuestionnaire} pack={currentPack} share={activeShare} sprint={liveSprint} />
       </div>
