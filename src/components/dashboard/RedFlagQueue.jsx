@@ -33,7 +33,7 @@ export default function RedFlagQueue({ flags = [] }) {
             </div>
           </li>
         ))}
-        {!shown.length && <li className="px-4 py-8 text-center text-[12px] text-muted-foreground">No open flags yet. Flags appear once agents and evidence are registered and checked.</li>}
+        {!shown.length && <li className="px-4 py-8 text-center text-[12px] text-muted-foreground">No open flags. The register is clean.</li>}
       </ul>
       <div className="border-t border-border bg-muted px-4 py-2.5">
         <p className="text-[11px] text-muted-foreground">

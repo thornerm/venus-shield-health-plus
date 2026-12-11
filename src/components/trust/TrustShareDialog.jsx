@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { addDays, isoDate } from '@/lib/format';
-import { newTrustToken, isTrustToken } from '@/lib/trustToken';
+import { newTrustToken, MIN_TRUST_TOKEN_LENGTH } from '@/lib/trustToken';
 
 const input = 'w-full rounded-[3px] border border-border bg-white px-2.5 py-1.5 text-[12.5px] text-foreground outline-none focus:border-primary focus:ring-2 focus:ring-primary/15';
 const label = 'mb-1 block text-[10px] font-medium uppercase tracking-[0.1em] text-muted-foreground';
@@ -15,7 +15,7 @@ export default function TrustShareDialog({ open, onOpenChange, onCreate, busy })
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
 
-  const tokenValid = isTrustToken(token);
+  const tokenInvalid = token.length < MIN_TRUST_TOKEN_LENGTH;
   const expiresInvalid = !expiresDate || expiresDate < isoDate();
 
   // Every open starts from a clean, valid form so a failed attempt never blocks a retry.
@@ -63,18 +63,14 @@ export default function TrustShareDialog({ open, onOpenChange, onCreate, busy })
           </div>
           <div>
             <label className={label}>Token</label>
-            <div className="flex items-center gap-2">
-              <input value={token} readOnly className={`${input} font-mono text-[11.5px]`} />
-              <button
-                type="button"
-                onClick={() => setToken(newTrustToken())}
-                className="shrink-0 rounded-[3px] border border-border px-2 py-1.5 text-[11px] text-foreground hover:bg-muted"
-              >
-                Regenerate
-              </button>
-            </div>
+            <input
+              value={token}
+              onChange={(e) => setToken(e.target.value.toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 40))}
+              placeholder="bayview-review-2027"
+              className={input}
+            />
             <p className="mt-1 text-[10.5px] text-muted-foreground">
-              Generated for you, so it cannot be guessed: the public link is /trust/&lt;token&gt;.
+              {tokenInvalid ? `Use at least ${MIN_TRUST_TOKEN_LENGTH} characters (letters, numbers, dashes).` : 'Prefilled and editable: the public link is /trust/<token>. Letters, numbers, dashes and underscores.'}
             </p>
           </div>
           <div>
@@ -93,7 +89,7 @@ export default function TrustShareDialog({ open, onOpenChange, onCreate, busy })
           {error && <p className="mr-auto text-[11px] leading-snug text-[#B42318]">{error}</p>}
           <button onClick={() => onOpenChange(false)} className="rounded-[3px] px-3 py-1.5 text-[12px] text-muted-foreground">Cancel</button>
           <button
-            disabled={busy || submitting || !labelValue.trim() || !tokenValid || expiresInvalid}
+            disabled={busy || submitting || !labelValue.trim() || tokenInvalid || expiresInvalid}
             onClick={submit}
             className="rounded-[3px] bg-primary px-3.5 py-1.5 text-[12px] font-medium text-primary-foreground disabled:opacity-40"
           >

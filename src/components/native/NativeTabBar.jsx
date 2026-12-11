@@ -4,7 +4,7 @@ import { LayoutDashboard, Bot, FileText, FileCheck2, ClipboardList } from 'lucid
 import { cn } from '@/lib/utils';
 
 const TABS = [
-  { root: '/dashboard', label: 'Overview', icon: LayoutDashboard },
+  { root: '/', label: 'Overview', icon: LayoutDashboard },
   { root: '/register', label: 'Register', icon: Bot },
   { root: '/policies', label: 'Policies', icon: FileText },
   { root: '/evidence', label: 'Evidence', icon: FileCheck2 },
@@ -17,7 +17,7 @@ export default function NativeTabBar() {
   // Each tab remembers where it was left, so switching back restores that screen.
   const lastPath = useRef({});
 
-  const activeRoot = TABS.find((t) => (t.root === '/dashboard' ? pathname === '/dashboard' : pathname.startsWith(t.root)))?.root;
+  const activeRoot = TABS.find((t) => (t.root === '/' ? pathname === '/' : pathname.startsWith(t.root)))?.root;
 
   useEffect(() => {
     if (activeRoot) lastPath.current[activeRoot] = pathname;

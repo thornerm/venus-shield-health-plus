@@ -73,7 +73,7 @@ const NAV = [
   {
     label: 'Workspace',
     items: [
-      { to: '/dashboard', label: 'Overview', icon: LayoutDashboard },
+      { to: '/', label: 'Overview', icon: LayoutDashboard },
       { to: '/intake', label: 'Deal intake', icon: FileSignature },
       { to: '/register', label: 'Agent register', icon: Bot },
       { to: '/policies', label: 'Policy library', icon: FileText },
@@ -116,7 +116,7 @@ const NAV = [
 ];
 
 const TITLES = {
-  '/dashboard': 'Overview',
+  '/': 'Overview',
   '/intake': 'Deal intake',
   '/register': 'Agent register',
   '/policies': 'Policy library',
@@ -163,7 +163,7 @@ function NavBody({ onNavigate }) {
               <NavLink
                 key={to}
                 to={to}
-                end={to === '/dashboard'}
+                end={to === '/'}
                 onClick={onNavigate}
                 className={({ isActive }) =>
                   cn(

@@ -6,31 +6,15 @@ export function VenusMark({ className }) {
   return <img src={VENUS_LOGO} alt="Venus Shield + Health" className={cn('shrink-0 object-contain', className)} />;
 }
 
-export default function VenusLogo({ onDark = false, size = 'md', className }) {
-  const compact = size === 'sm';
+export default function VenusLogo({ onDark = false, className }) {
   return (
-    <div className={cn('flex min-w-0 items-center', compact ? 'gap-2' : 'gap-3', className)}>
-      <div
-        className={cn(
-          'flex shrink-0 items-center justify-center rounded-[4px] bg-white',
-          compact ? 'h-7 w-7 p-0.5' : 'h-10 w-10 p-1'
-        )}
-      >
+    <div className={cn('flex min-w-0 items-center gap-3', className)}>
+      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[4px] bg-white p-1">
         <VenusMark className="h-full w-full" />
       </div>
       <div className="min-w-0 leading-tight">
-        <p className={cn('font-bold tracking-[0.02em]', compact ? 'text-[13px]' : 'text-[15px]', onDark ? 'text-white' : 'text-foreground')}>
-          VENUS SHIELD
-        </p>
-        <p
-          className={cn(
-            'font-semibold uppercase',
-            compact ? 'text-[8px] tracking-[0.16em]' : 'text-[9px] tracking-[0.18em]',
-            onDark ? 'text-sidebar-primary' : 'text-primary'
-          )}
-        >
-          + Health · by Venus AI Pros
-        </p>
+        <p className={cn('text-[15px] font-bold tracking-[0.02em]', onDark ? 'text-white' : 'text-foreground')}>VENUS SHIELD</p>
+        <p className={cn('text-[9px] font-semibold uppercase tracking-[0.18em]', onDark ? 'text-sidebar-primary' : 'text-primary')}>+ Health · by Venus AI Pros</p>
       </div>
     </div>
   );

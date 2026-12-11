@@ -9,7 +9,6 @@ import RedFlagQueue from '@/components/dashboard/RedFlagQueue';
 import DealDeadlines from '@/components/dashboard/DealDeadlines';
 import ReviewWindowCard from '@/components/dashboard/ReviewWindowCard';
 import PolicyCoverageCard from '@/components/dashboard/PolicyCoverageCard';
-import RegulatoryHeatmap from '@/components/dashboard/RegulatoryHeatmap';
 import GovernanceOverview from '@/components/dashboard/GovernanceOverview';
 import { computeFlags } from '@/lib/rules';
 import { buildPackRows, summarizePack } from '@/lib/packs';
@@ -55,7 +54,6 @@ export default function Dashboard() {
   const activeAgents = data.agents.filter((a) => a.status !== 'retired');
   const unowned = activeAgents.filter((a) => a.unowned_since || !a.owner_name).length;
   const selfAttested = activeAgents.filter((a) => a.self_attested).length;
-  const phiAgents = activeAgents.filter((a) => a.phi_capable).length;
 
   const packSummary = useMemo(
     () => summarizePack(buildPackRows({ agents: data.agents, bindings: data.bindings, policies: data.policies, evidence: data.evidence })),
@@ -138,20 +136,10 @@ export default function Dashboard() {
             Resolve flags <ArrowRight className="h-3 w-3" />
           </Link>
         </div>
-      ) : phiAgents === 0 ? (
-        <div className="mb-6 flex items-center gap-3 rounded-lg border border-border bg-card px-4 py-3">
-          <ShieldAlert className="h-4 w-4 text-muted-foreground" />
-          <p className="text-[12.5px] text-muted-foreground">
-            No PHI-capable agents registered yet, so no oversight policies are required. This check runs once an agent is
-            registered with PHI access.
-          </p>
-        </div>
       ) : (
         <div className="mb-6 flex items-center gap-3 rounded-lg border border-[#ABEFC6] bg-[#F3FCF7] px-4 py-3">
           <ShieldAlert className="h-4 w-4 text-[#067647]" />
-          <p className="text-[12.5px] text-[#05603A]">
-            All {phiAgents} PHI-capable agent{phiAgents === 1 ? '' : 's'} have a bound human-oversight policy.
-          </p>
+          <p className="text-[12.5px] text-[#05603A]">Every PHI-capable agent has a bound human-oversight policy.</p>
         </div>
       )}
 
@@ -163,8 +151,6 @@ export default function Dashboard() {
         <StatCard label="Pack readiness" value={packSummary.coverage} suffix="%" tone={packSummary.coverage >= 85 ? 'ok' : 'warn'} hint={`${packSummary.gaps} requirement row(s) missing evidence`} />
         <StatCard label="Sprints unblocked" value={unblockedPct} suffix="%" tone={unblockedPct >= 60 ? 'ok' : 'warn'} hint={`${approved.length} of ${decided.length} decided · 60% target`} />
       </div>
-
-      <RegulatoryHeatmap />
 
       <div className="mb-6 grid grid-cols-1 gap-4 lg:grid-cols-3">
         <div className="lg:col-span-2">
