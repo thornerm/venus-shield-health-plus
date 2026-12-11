@@ -193,7 +193,7 @@ function SidebarFooter() {
   return (
     <div className="native-safe-bottom border-t border-white/[0.08] px-4 py-4">
       <div className="flex items-center gap-2.5 rounded-[3px] bg-white/[0.04] px-2.5 py-2">
-        <div className="flex h-7 w-7 items-center justify-center rounded-full bg-sidebar-primary/15 text-[11px] font-semibold text-sidebar-primary">
+        <div className="flex h-7 w-7 items-center justify-center rounded-full bg-sidebar-primary/15 text-[11px] font-semibold text-sidebar-primary hidden">
           DW
         </div>
         <div className="min-w-0 leading-tight">
