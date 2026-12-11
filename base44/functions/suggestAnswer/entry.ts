@@ -1,18 +1,9 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.54';
 
-// This endpoint is open to anyone, so the paid drafting call is capped per visitor and per day.
-const DAILY_PER_VISITOR = 20;
+// Signed-in callers only: the paid drafting call is capped per user and per day, keyed to the
+// authenticated account so it cannot be reset by changing address.
+const DAILY_PER_USER = 20;
 const DAILY_TOTAL = 200;
-
-async function visitorHash(req) {
-  const forwarded = req.headers.get('x-forwarded-for') || req.headers.get('x-real-ip') || '';
-  const ip = forwarded.split(',')[0].trim() || 'unknown';
-  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(ip));
-  return [...new Uint8Array(digest)]
-    .slice(0, 8)
-    .map((b) => b.toString(16).padStart(2, '0'))
-    .join('');
-}
 
 async function readCounter(base44, key, window) {
   const found = await base44.asServiceRole.entities.UsageCounter.filter({ key, window }, { limit: 1 });
@@ -20,9 +11,9 @@ async function readCounter(base44, key, window) {
   return list[0] || null;
 }
 
-async function takeBudget(base44, window, visitor) {
+async function takeBudget(base44, window, userKey) {
   const counters = [
-    { key: `suggestAnswer:visitor:${visitor}`, limit: DAILY_PER_VISITOR },
+    { key: `suggestAnswer:user:${userKey}`, limit: DAILY_PER_USER },
     { key: 'suggestAnswer:all', limit: DAILY_TOTAL },
   ];
   const existing = await Promise.all(counters.map((c) => readCounter(base44, c.key, window)));
@@ -42,6 +33,10 @@ async function takeBudget(base44, window, visitor) {
 // gate lives in the Module (a suggestion is never written to a QuestionItem).
 export default async function (req) {
   try {
+    const base44 = createClientFromRequest(req);
+    const user = await base44.auth.me().catch(() => null);
+    if (!user) return Response.json({ error: 'Unauthorized' }, { status: 401 });
+
     const body = await req.json().catch(() => ({}));
     const question = typeof body.question === 'string' ? body.question.trim().slice(0, 900) : '';
     const category = typeof body.category === 'string' ? body.category.slice(0, 40) : 'data_governance';
@@ -52,10 +47,8 @@ export default async function (req) {
 
     if (!question) return Response.json({ error: 'question is required' }, { status: 400 });
 
-    const base44 = createClientFromRequest(req);
-
     const window = new Date().toISOString().slice(0, 10);
-    const allowed = await takeBudget(base44, window, await visitorHash(req));
+    const allowed = await takeBudget(base44, window, user.id);
     if (!allowed) {
       return Response.json(
         { error: 'The daily AI drafting limit is used up. Library match and manual drafting still work.' },
