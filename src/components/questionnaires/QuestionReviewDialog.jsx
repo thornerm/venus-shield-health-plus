@@ -105,17 +105,17 @@ export default function QuestionReviewDialog({ item, questionnaire, answers, evi
             </div>
 
             {ai?.review_required && (
-              <div className="mb-2 flex items-start gap-2 rounded-[3px] border border-[hsl(var(--theme-ring-border-1))] bg-[hsl(var(--theme-muted-background-2))] px-2.5 py-2">
-                <ShieldAlert className="mt-0.5 h-3 w-3 shrink-0 text-[hsl(var(--theme-foreground-text-1))]" />
+              <div className="mb-2 flex items-start gap-2 rounded-[3px] border border-[#F2D9BE] bg-[#FDF8F1] px-2.5 py-2">
+                <ShieldAlert className="mt-0.5 h-3 w-3 shrink-0 text-[#8A4B12]" />
                 <div>
-                  <p className="text-[11px] font-medium text-[hsl(var(--theme-foreground-text-1))]">Suggestion only — human review required</p>
+                  <p className="text-[11px] font-medium text-[#8A4B12]">Suggestion only — human review required</p>
                   <p className="mt-0.5 text-[11px] leading-snug text-[#8A4B12]/85">{ai.rationale}</p>
                   {ai.evidence_note && <p className="mt-0.5 text-[10.5px] text-[#8A4B12]/80">Evidence: {ai.evidence_note}</p>}
                   <p className="mt-0.5 font-mono text-[10px] text-[#8A4B12]/70">{ai.model_route} · confidence {Math.round((ai.confidence || 0) * 100)}%</p>
                 </div>
               </div>
             )}
-            {ai?.error && <p className="mb-2 text-[11px] text-[hsl(var(--theme-destructive-text-1))]">{ai.error}</p>}
+            {ai?.error && <p className="mb-2 text-[11px] text-[#B42318]">{ai.error}</p>}
 
             {editing ? (
               <textarea

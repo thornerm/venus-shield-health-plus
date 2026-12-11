@@ -252,7 +252,7 @@ export default function EvidenceCoverage() {
       </div>
 
       <div className="mt-4 flex items-start gap-2 rounded-lg border border-border bg-card px-4 py-3">
-        <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[hsl(var(--theme-foreground-text-1))]" />
+        <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#8A4B12]" />
         <p className="text-[11px] leading-relaxed text-muted-foreground">
           Links are derived from each evidence item's requirement references, its policy, and bound agents. Evidence is current only
           when it is inside its validity window and has been verified; anything else is flagged here rather than counted as covered.

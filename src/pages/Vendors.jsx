@@ -131,17 +131,17 @@ export default function Vendors() {
       </div>
 
       {stats.missing > 0 && (
-        <div className="mb-5 flex flex-col gap-2 rounded-lg border border-[hsl(var(--theme-border-border-1))] bg-[hsl(var(--theme-accent-background-1))] px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mb-5 flex flex-col gap-2 rounded-lg border border-[#F2C7C2] bg-[#FDF3F2] px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-start gap-2.5">
-            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[hsl(var(--theme-destructive-text-1))]" />
-            <p className="text-[12px] leading-relaxed text-[hsl(var(--theme-destructive-foreground-text-1))]">
+            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#B42318]" />
+            <p className="text-[12px] leading-relaxed text-[#912018]">
               {stats.missing} vendor(s) with PHI exposure have no signed BAA. No non-BAA LLM API may sit on a PHI path — the
               committee will ask for the executed agreement, not a roadmap.
             </p>
           </div>
           <button
             onClick={() => document.getElementById('vendor-table')?.scrollIntoView({ behavior: 'smooth' })}
-            className="shrink-0 self-start rounded-[3px] bg-[hsl(var(--theme-destructive-background-1))] px-3 py-1.5 text-[12px] font-medium text-white sm:self-auto"
+            className="shrink-0 self-start rounded-[3px] bg-[#B42318] px-3 py-1.5 text-[12px] font-medium text-white sm:self-auto"
           >
             Review vendors
           </button>
@@ -202,7 +202,7 @@ export default function Vendors() {
                       {(v.linked_agent_names || []).length ? (v.linked_agent_names || []).slice(0, 2).join(', ') : '—'}
                       {(v.linked_agent_names || []).length > 2 && <span className="text-muted-foreground/70"> +{v.linked_agent_names.length - 2}</span>}
                     </td>
-                    <td className="px-4 py-3 text-[11.5px] text-muted-foreground">{v.owner_name || <span className="text-[hsl(var(--theme-destructive-text-1))]">unowned</span>}</td>
+                    <td className="px-4 py-3 text-[11.5px] text-muted-foreground">{v.owner_name || <span className="text-[#B42318]">unowned</span>}</td>
                     <td className="px-4 py-3">
                       <div className="flex items-center justify-end gap-3">
                         <button

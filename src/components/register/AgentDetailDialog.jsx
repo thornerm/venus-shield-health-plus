@@ -64,11 +64,11 @@ export default function AgentDetailDialog({ agent, bindings, policies, flags, op
           </div>
 
           {agentFlags.length > 0 && (
-            <div className="rounded-[3px] border border-[hsl(var(--theme-border-border-1))] bg-[hsl(var(--theme-accent-background-1))] px-3 py-2.5">
-              <p className="text-[11px] font-medium text-[hsl(var(--theme-destructive-foreground-text-1))]">Open flags</p>
+            <div className="rounded-[3px] border border-[#F2C7C2] bg-[#FDF3F2] px-3 py-2.5">
+              <p className="text-[11px] font-medium text-[#912018]">Open flags</p>
               <ul className="mt-1 space-y-1">
                 {agentFlags.map((f) => (
-                  <li key={f.key} className="text-[11.5px] leading-snug text-[hsl(var(--theme-destructive-text-1))]">
+                  <li key={f.key} className="text-[11.5px] leading-snug text-[#B42318]">
                     <span className="font-mono">{f.rule}</span> · {f.detail}
                   </li>
                 ))}

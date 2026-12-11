@@ -60,7 +60,7 @@ if (typeof document !== 'undefined' && !window.__gads_loaded) {
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import {
   LayoutDashboard, Bot, FileText, FileCheck2, ShieldCheck, ClipboardList,
-  UserCog, Library, Building2, RefreshCw, Scale, Gauge, Users, Menu, X, ShieldAlert, FileSignature, BellRing, MessageSquareText, History, Sheet, BarChart3, Link2, Radar, CalendarClock, ClipboardCheck, Megaphone,
+  UserCog, Library, Building2, RefreshCw, Scale, Gauge, Users, Menu, X, ShieldAlert, FileSignature, BellRing, MessageSquareText, History, Sheet, BarChart3, Link2, Radar, CalendarClock, ClipboardCheck,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import VenusLogo from '@/components/brand/VenusLogo';
@@ -108,7 +108,6 @@ const NAV = [
       { to: '/regulatory-compliance', label: 'Regulatory compliance', icon: ClipboardCheck },
       { to: '/kpis', label: 'KPIs', icon: Gauge },
       { to: '/reports', label: 'Reports', icon: BarChart3 },
-      { to: '/announcements', label: 'Announcements', icon: Megaphone },
       { to: '/partners', label: 'Partner console', icon: Users },
       { to: '/team', label: 'Team & access', icon: UserCog },
       { to: '/sheets-sync', label: 'Sheets tracker', icon: Sheet },
@@ -142,7 +141,6 @@ const TITLES = {
   '/regulatory-compliance': 'Regulatory compliance',
   '/kpis': 'KPIs',
   '/reports': 'Reports',
-  '/announcements': 'Announcements',
   '/partners': 'Partner console',
   '/team': 'Team & access',
   '/help': 'Help',
@@ -300,7 +298,7 @@ export default function Layout() {
               <span className="text-[12px] text-muted-foreground">Meridian Health AI</span>
             </div>
             <div className="flex items-center gap-3">
-              <span className="rounded-[3px] bg-[hsl(var(--theme-background-background-1))] px-2 py-1 text-[11px] font-medium text-[hsl(var(--theme-foreground-text-1))] ring-1 ring-[hsl(var(--theme-ring-ring-1))]">
+              <span className="rounded-[3px] bg-[#FDF3E7] px-2 py-1 text-[11px] font-medium text-[#8A4B12] ring-1 ring-[#F2D9BE]">
                 Bayview Health review · open
               </span>
               <span className="rounded-[3px] px-2 py-1 text-[11px] font-medium text-muted-foreground ring-1 ring-border">

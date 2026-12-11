@@ -39,12 +39,12 @@ export default function PolicyImportPreview({ rows, included, onToggle }) {
                   <td className="px-3 py-2"><StatusPill tone={TONE[row.status] || 'neutral'}>{row.status.replace('_', ' ')}</StatusPill></td>
                   <td className="px-3 py-2">
                     {row.issues.map((issue) => (
-                      <p key={issue} className="flex items-center gap-1 text-[11px] text-[hsl(var(--theme-destructive-text-1))]">
+                      <p key={issue} className="flex items-center gap-1 text-[11px] text-[#B42318]">
                         <AlertTriangle className="h-3 w-3 shrink-0" /> {issue}
                       </p>
                     ))}
                     {!blocked && row.duplicateOf && (
-                      <p className="flex items-center gap-1 text-[11px] text-[hsl(var(--theme-foreground-text-1))]">
+                      <p className="flex items-center gap-1 text-[11px] text-[#8A4B12]">
                         <Copy className="h-3 w-3 shrink-0" /> Already in the library
                       </p>
                     )}
@@ -52,7 +52,7 @@ export default function PolicyImportPreview({ rows, included, onToggle }) {
                       <p key={warning} className="text-[11px] text-muted-foreground">{warning}</p>
                     ))}
                     {!blocked && !row.duplicateOf && !row.warnings.length && (
-                      <p className="flex items-center gap-1 text-[11px] text-[hsl(var(--theme-primary-foreground-text-1))]">
+                      <p className="flex items-center gap-1 text-[11px] text-[#05603A]">
                         <CheckCircle2 className="h-3 w-3 shrink-0" /> Ready
                       </p>
                     )}

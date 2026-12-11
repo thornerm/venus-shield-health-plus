@@ -86,7 +86,7 @@ export default function TrustShareDialog({ open, onOpenChange, onCreate, busy })
           </div>
         </div>
         <div className="flex items-center justify-end gap-2 border-t border-border px-5 py-3">
-          {error && <p className="mr-auto text-[11px] leading-snug text-[hsl(var(--theme-destructive-text-1))]">{error}</p>}
+          {error && <p className="mr-auto text-[11px] leading-snug text-[#B42318]">{error}</p>}
           <button onClick={() => onOpenChange(false)} className="rounded-[3px] px-3 py-1.5 text-[12px] text-muted-foreground">Cancel</button>
           <button
             disabled={busy || submitting || !labelValue.trim() || tokenInvalid || expiresInvalid}

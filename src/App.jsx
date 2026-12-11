@@ -43,7 +43,6 @@ import SheetsSync from '@/pages/SheetsSync';
 import Reports from '@/pages/Reports';
 import CalendarSync from '@/pages/CalendarSync';
 import Unsubscribe from '@/pages/Unsubscribe';
-import Announcements from '@/pages/Announcements';
 import About from '@/pages/About';
 import Contact from '@/pages/Contact';
 import Login from '@/pages/Login';
@@ -101,7 +100,6 @@ const AuthenticatedApp = () => {
         <Route path="/risk-scorecard" element={<RiskScorecard />} />
         <Route path="/sheets-sync" element={<SheetsSync />} />
         <Route path="/reports" element={<Reports />} />
-        <Route path="/announcements" element={<Announcements />} />
         <Route path="/calendar-sync" element={<CalendarSync />} />
         <Route path="/evidence-guide" element={<EvidenceGuide />} />
         <Route path="/policy-guide" element={<PolicyGuide />} />

@@ -158,7 +158,7 @@ export default function TrustPages() {
                       </>
                     )}
                     {s.status === 'active' && (
-                      <button onClick={() => revoke(s)} disabled={busy} className="inline-flex items-center gap-1 rounded-[3px] border border-border px-2 py-1 text-[10.5px] text-[hsl(var(--theme-destructive-text-1))] hover:bg-[hsl(var(--theme-accent-background-1))]">
+                      <button onClick={() => revoke(s)} disabled={busy} className="inline-flex items-center gap-1 rounded-[3px] border border-border px-2 py-1 text-[10.5px] text-[#B42318] hover:bg-[#FDF3F2]">
                         <Ban className="h-2.5 w-2.5" /> Revoke
                       </button>
                     )}

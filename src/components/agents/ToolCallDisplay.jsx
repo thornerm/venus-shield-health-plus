@@ -45,7 +45,7 @@ export default function ToolCallDisplay({ toolCall }) {
         {running ? (
           <Loader2 className="h-3 w-3 animate-spin text-primary" />
         ) : failed ? (
-          <XCircle className="h-3 w-3 text-[hsl(var(--theme-destructive-text-1))]" />
+          <XCircle className="h-3 w-3 text-[#B42318]" />
         ) : (
           <CheckCircle2 className="h-3 w-3 text-primary" />
         )}

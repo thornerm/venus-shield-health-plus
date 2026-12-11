@@ -87,7 +87,7 @@ export default function TaskCalendarSyncCard({ tasks = [] }) {
           {result.failed ? `, ${result.failed} refused` : ''}.
         </p>
       )}
-      {error && <p className="mt-2 text-[10.5px] leading-snug text-[hsl(var(--theme-destructive-text-1))]">{error}</p>}
+      {error && <p className="mt-2 text-[10.5px] leading-snug text-[#B42318]">{error}</p>}
     </section>
   );
 }

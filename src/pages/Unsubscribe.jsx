@@ -48,7 +48,7 @@ export default function Unsubscribe() {
         {state === 'done' && (
           <>
             {preview && <span className="mb-3 inline-block rounded bg-muted px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider text-muted-foreground">Preview</span>}
-            <CheckCircle2 className="mx-auto h-9 w-9 text-[hsl(var(--theme-primary-text-1))]" />
+            <CheckCircle2 className="mx-auto h-9 w-9 text-[#067647]" />
             <h1 className="mt-4 text-xl font-semibold text-foreground">You're unsubscribed</h1>
             <p className="mt-2 text-[13px] leading-relaxed text-muted-foreground">
               You won't receive any more marketing emails from us. Transactional emails, such as receipts and password resets, will still arrive.
@@ -58,7 +58,7 @@ export default function Unsubscribe() {
 
         {state === 'invalid' && (
           <>
-            <AlertTriangle className="mx-auto h-9 w-9 text-[hsl(var(--theme-accent-text-1))]" />
+            <AlertTriangle className="mx-auto h-9 w-9 text-[#B54708]" />
             <h1 className="mt-4 text-xl font-semibold text-foreground">This link isn't valid</h1>
             <p className="mt-2 text-[13px] leading-relaxed text-muted-foreground">
               The unsubscribe link is invalid or incomplete. Please use the link from the most recent email we sent you.
@@ -68,7 +68,7 @@ export default function Unsubscribe() {
 
         {state === 'error' && (
           <>
-            <AlertTriangle className="mx-auto h-9 w-9 text-[hsl(var(--theme-destructive-text-1))]" />
+            <AlertTriangle className="mx-auto h-9 w-9 text-[#B42318]" />
             <h1 className="mt-4 text-xl font-semibold text-foreground">Something went wrong</h1>
             <p className="mt-2 text-[13px] text-muted-foreground">We couldn't process your request. Please try again.</p>
             <button onClick={() => setAttempt((n) => n + 1)} className="mt-4 rounded-lg bg-primary px-4 py-2 text-[12.5px] font-medium text-primary-foreground">

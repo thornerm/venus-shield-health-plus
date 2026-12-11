@@ -118,11 +118,11 @@ export default function Dashboard() {
       <GovernanceOverview />
 
       {oversightGaps.length > 0 ? (
-        <div className="mb-6 flex flex-col gap-3 rounded-lg border border-[hsl(var(--theme-border-border-1))] bg-[hsl(var(--theme-accent-background-1))] px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mb-6 flex flex-col gap-3 rounded-lg border border-[#F2C7C2] bg-[#FDF3F2] px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-start gap-3">
-            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[hsl(var(--theme-destructive-text-1))]" strokeWidth={1.9} />
+            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#B42318]" strokeWidth={1.9} />
             <div>
-              <p className="text-[13px] font-medium text-[hsl(var(--theme-destructive-foreground-text-1))]">
+              <p className="text-[13px] font-medium text-[#912018]">
                 {oversightGaps.length} PHI-capable agent{oversightGaps.length === 1 ? '' : 's'} have no human-oversight policy bound
               </p>
               <p className="mt-0.5 text-[12px] leading-relaxed text-[#B42318]/85">
@@ -132,7 +132,7 @@ export default function Dashboard() {
           </div>
           <Link
             to="/register"
-            className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-[3px] bg-[hsl(var(--theme-destructive-background-1))] px-3 py-1.5 text-[12px] font-medium text-white transition-opacity hover:opacity-90 sm:self-auto"
+            className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-[3px] bg-[#B42318] px-3 py-1.5 text-[12px] font-medium text-white transition-opacity hover:opacity-90 sm:self-auto"
           >
             Resolve flags <ArrowRight className="h-3 w-3" />
           </Link>
@@ -151,9 +151,9 @@ export default function Dashboard() {
           </div>
         </div>
       ) : (
-        <div className="mb-6 flex items-center gap-3 rounded-lg border border-[hsl(var(--theme-border-border-3))] bg-[hsl(var(--theme-accent-background-2))] px-4 py-3">
-          <ShieldAlert className="h-4 w-4 text-[hsl(var(--theme-primary-text-1))]" />
-          <p className="text-[12.5px] text-[hsl(var(--theme-primary-foreground-text-1))]">
+        <div className="mb-6 flex items-center gap-3 rounded-lg border border-[#ABEFC6] bg-[#F3FCF7] px-4 py-3">
+          <ShieldAlert className="h-4 w-4 text-[#067647]" />
+          <p className="text-[12.5px] text-[#05603A]">
             {phiAgents} PHI-capable agent{phiAgents === 1 ? '' : 's'} registered, each with a bound human-oversight policy.
           </p>
         </div>
