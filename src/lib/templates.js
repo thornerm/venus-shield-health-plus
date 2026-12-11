@@ -14,6 +14,25 @@ export const ASSESSMENT_LABEL = Object.fromEntries(ASSESSMENT_TYPES.map((t) => [
 
 export const emptyTemplateItem = () => ({ title: '', type: 'report', requirement_key: '', source_system: '' });
 
+// The evidence requests a template produces for one vendor assessment.
+export function templateToEvidenceItems({ template, vendor, agent }) {
+  return (template?.items || []).map((item) => ({
+    title: item.title,
+    type: item.type || 'report',
+    requirement_refs: item.requirement_refs || [],
+    source_system: item.source_system || '',
+    agent_id: agent?.id || '',
+    agent_name: agent?.name || '',
+    vendor_id: vendor.id,
+    vendor_name: vendor.name,
+    submitter_type: 'vendor',
+    status: 'missing',
+    review_status: 'pending_check',
+    missing_requirements: item.requirement_refs || [],
+    notes: `Requested with the ${template.name} template`,
+  }));
+}
+
 // Frameworks a template touches, derived from the requirements its items cover.
 export function templateFrameworks(template) {
   const keys = new Set((template?.items || []).flatMap((item) => item.requirement_refs || []));

@@ -1,11 +1,13 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Plus, Download, Building2, AlertTriangle } from 'lucide-react';
+import { Plus, Download, Building2, AlertTriangle, FileStack } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import { useToast } from '@/components/ui/use-toast';
 import PageHeader from '@/components/PageHeader';
 import StatCard from '@/components/StatCard';
 import StatusPill from '@/components/StatusPill';
 import AddVendorDialog from '@/components/vendors/AddVendorDialog';
+import StartAssessmentDialog from '@/components/vendors/StartAssessmentDialog';
+import { templateToEvidenceItems } from '@/lib/templates';
 import { downloadCsv, fmtDate, isoDate } from '@/lib/format';
 import { listAll } from '@/lib/listAll';
 
@@ -27,13 +29,20 @@ export default function Vendors() {
   const [agents, setAgents] = useState([]);
   const [selected, setSelected] = useState(null);
   const [addOpen, setAddOpen] = useState(false);
+  const [assessing, setAssessing] = useState(null);
+  const [templates, setTemplates] = useState([]);
   const [busy, setBusy] = useState(false);
   const [loading, setLoading] = useState(true);
 
   const load = useCallback(async () => {
-    const [v, a] = await Promise.all([listAll(base44.entities.Vendor), listAll(base44.entities.Agent)]);
+    const [v, a, tpl] = await Promise.all([
+      listAll(base44.entities.Vendor),
+      listAll(base44.entities.Agent),
+      listAll(base44.entities.EvidenceTemplate),
+    ]);
     setVendors(v);
     setAgents(a);
+    setTemplates(tpl);
     setLoading(false);
   }, []);
 
@@ -70,6 +79,16 @@ export default function Vendors() {
     setBusy(false);
     setAddOpen(false);
     toast({ title: 'Vendor added', description: `${form.name} entered the subprocessor inventory.` });
+  };
+
+  const startAssessment = async ({ template, vendor, agent }) => {
+    const items = templateToEvidenceItems({ template, vendor, agent });
+    await base44.entities.EvidenceItem.bulkCreate(items);
+    base44.analytics.track({ eventName: 'evidence_package_generated' });
+    toast({
+      title: `${template.name} started`,
+      description: `${items.length} documentation item(s) requested from ${vendor.name}. Track them on Evidence packs.`,
+    });
   };
 
   const exportRegister = () => {
@@ -184,10 +203,18 @@ export default function Vendors() {
                       {(v.linked_agent_names || []).length > 2 && <span className="text-muted-foreground/70"> +{v.linked_agent_names.length - 2}</span>}
                     </td>
                     <td className="px-4 py-3 text-[11.5px] text-muted-foreground">{v.owner_name || <span className="text-[#B42318]">unowned</span>}</td>
-                    <td className="px-4 py-3 text-right">
-                      <button onClick={() => setSelected(selected?.id === v.id ? null : v)} className="text-[11px] text-muted-foreground hover:text-foreground">
-                        {selected?.id === v.id ? 'Hide' : 'Notes'}
-                      </button>
+                    <td className="px-4 py-3">
+                      <div className="flex items-center justify-end gap-3">
+                        <button
+                          onClick={() => setAssessing(v)}
+                          className="inline-flex items-center gap-1 whitespace-nowrap text-[11px] font-medium text-primary hover:underline"
+                        >
+                          <FileStack className="h-3 w-3" /> Start assessment
+                        </button>
+                        <button onClick={() => setSelected(selected?.id === v.id ? null : v)} className="whitespace-nowrap text-[11px] text-muted-foreground hover:text-foreground">
+                          {selected?.id === v.id ? 'Hide' : 'Notes'}
+                        </button>
+                      </div>
                     </td>
                   </tr>
                 );
@@ -207,6 +234,17 @@ export default function Vendors() {
       </div>
 
       <AddVendorDialog open={addOpen} onOpenChange={setAddOpen} onCreate={addVendor} busy={busy} />
+
+      <StartAssessmentDialog
+        open={Boolean(assessing)}
+        onOpenChange={(next) => {
+          if (!next) setAssessing(null);
+        }}
+        vendor={assessing}
+        templates={templates}
+        agents={agents}
+        onSubmit={startAssessment}
+      />
     </div>
   );
 }

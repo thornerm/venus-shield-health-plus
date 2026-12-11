@@ -14,6 +14,7 @@ import { buildPackRows, summarizePack, REQUIREMENTS } from '@/lib/packs';
 import { fmtDate, daysSince, downloadFile } from '@/lib/format';
 import { exportPackPdf } from '@/lib/pdf';
 import { scoreEvidenceItems } from '@/lib/evidenceScore';
+import { templateToEvidenceItems } from '@/lib/templates';
 import { listAll } from '@/lib/listAll';
 
 const bump = (version) => `v${Number((version || 'v4').replace('v', '')) + 1}`;
@@ -128,21 +129,7 @@ export default function EvidencePacks() {
   };
 
   const generateFromTemplate = async ({ template, vendor, agent }) => {
-    const items = (template.items || []).map((item) => ({
-      title: item.title,
-      type: item.type || 'report',
-      requirement_refs: item.requirement_refs || [],
-      source_system: item.source_system || '',
-      agent_id: agent?.id || '',
-      agent_name: agent?.name || '',
-      vendor_id: vendor.id,
-      vendor_name: vendor.name,
-      submitter_type: 'vendor',
-      status: 'missing',
-      review_status: 'pending_check',
-      missing_requirements: item.requirement_refs || [],
-      notes: `Requested with the ${template.name} template`,
-    }));
+    const items = templateToEvidenceItems({ template, vendor, agent });
     await base44.entities.EvidenceItem.bulkCreate(items);
     base44.analytics.track({ eventName: 'evidence_package_generated' });
     await load();
