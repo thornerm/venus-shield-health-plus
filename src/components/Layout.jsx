@@ -60,7 +60,7 @@ if (typeof document !== 'undefined' && !window.__gads_loaded) {
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import {
   LayoutDashboard, Bot, FileText, FileCheck2, ShieldCheck, ClipboardList,
-  UserCog, Library, Building2, RefreshCw, Scale, Gauge, Users, Menu, X, ShieldAlert, FileSignature, BellRing, MessageSquareText, History, Sheet, BarChart3, Link2, Radar, CalendarClock, ClipboardCheck,
+  UserCog, Library, Building2, RefreshCw, Scale, Gauge, Users, Menu, X, ShieldAlert, FileSignature, BellRing, MessageSquareText, History, Sheet, BarChart3, Link2, Radar, CalendarClock, ClipboardCheck, Megaphone,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import VenusLogo from '@/components/brand/VenusLogo';
@@ -108,6 +108,7 @@ const NAV = [
       { to: '/regulatory-compliance', label: 'Regulatory compliance', icon: ClipboardCheck },
       { to: '/kpis', label: 'KPIs', icon: Gauge },
       { to: '/reports', label: 'Reports', icon: BarChart3 },
+      { to: '/announcements', label: 'Announcements', icon: Megaphone },
       { to: '/partners', label: 'Partner console', icon: Users },
       { to: '/team', label: 'Team & access', icon: UserCog },
       { to: '/sheets-sync', label: 'Sheets tracker', icon: Sheet },
@@ -141,6 +142,7 @@ const TITLES = {
   '/regulatory-compliance': 'Regulatory compliance',
   '/kpis': 'KPIs',
   '/reports': 'Reports',
+  '/announcements': 'Announcements',
   '/partners': 'Partner console',
   '/team': 'Team & access',
   '/help': 'Help',
