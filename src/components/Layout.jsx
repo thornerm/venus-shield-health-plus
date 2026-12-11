@@ -197,7 +197,7 @@ function SidebarFooter() {
           DW
         </div>
         <div className="min-w-0 leading-tight">
-          <p className="truncate text-[12px] text-white/85">User</p>
+          <p className="truncate text-[12px] text-white/85 hidden">User</p>
           <p className="text-[10px] text-white/40">Meridian Health AI · Owner</p>
         </div>
       </div>
@@ -298,7 +298,7 @@ export default function Layout() {
               <span className="text-[12px] text-muted-foreground">Meridian Health AI</span>
             </div>
             <div className="flex items-center gap-3">
-              <span className="rounded-[3px] bg-[#FDF3E7] px-2 py-1 text-[11px] font-medium text-[#8A4B12] ring-1 ring-[#F2D9BE]">
+              <span className="rounded-[3px] bg-[#FDF3E7] px-2 py-1 text-[11px] font-medium text-[#8A4B12] ring-1 ring-[#F2D9BE] hidden">
                 Bayview Health review · open
               </span>
               <span className="rounded-[3px] px-2 py-1 text-[11px] font-medium text-muted-foreground ring-1 ring-border">
