@@ -48,7 +48,7 @@ export default function LandingHero() {
             </Link>
             <Link
               to="/signup"
-              className="inline-flex items-center rounded-[3px] border border-white/25 px-4 py-2.5 text-[13px] font-medium text-white transition-colors hover:bg-white/10"
+              className="inline-flex items-center rounded-[3px] border border-white/40 bg-white/10 px-4 py-2.5 text-[13px] font-semibold text-white transition-colors hover:bg-white/20"
             >
               Create account
             </Link>
