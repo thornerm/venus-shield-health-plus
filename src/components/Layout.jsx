@@ -86,7 +86,7 @@ const NAV = [
   { to: '/threat-map', label: 'Threat map', icon: Radar },
   { to: '/evidence-guide', label: 'Evidence guide', icon: MessageSquareText },
   { to: '/readiness-advisor', label: 'Readiness advisor', icon: MessageSquareText },
-  { to: '/trust-pages', label: 'Trust pages', icon: ShieldCheck }]
+  { to: '/trust-pages', label: 'Trust pages', icon: ShieldCheck, adminOnly: true }]
 
 },
 {
