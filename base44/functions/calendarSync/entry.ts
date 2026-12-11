@@ -31,7 +31,7 @@ export default async function (req) {
     if (!CONNECTOR_ID) return Response.json({ connected: false, setup_pending: true });
 
     const body = await req.json().catch(() => ({}));
-    const action = ['sync', 'push_task'].includes(body.action) ? body.action : 'status';
+    const action = ['sync', 'push_task', 'sync_tasks'].includes(body.action) ? body.action : 'status';
 
     let accessToken;
     try {
@@ -85,6 +85,34 @@ export default async function (req) {
           detail: detail.slice(0, 900),
         },
       ];
+    } else if (action === 'sync_tasks') {
+      // Every open remediation task that belongs to the caller: assigned to them, raised by
+      // them, or, for an admin, the whole queue. Records are read here, never taken from the
+      // caller, and the task-<id> key means a repeat sync updates rather than duplicates.
+      const found = await base44.asServiceRole.entities.RenewalTask.filter(
+        { status: { $in: ['open', 'in_progress'] } },
+        { sort: 'due_date', limit: 500 }
+      );
+      const email = String(user.email || '').toLowerCase();
+      const mine = (Array.isArray(found) ? found : found.items || []).filter(
+        (task) =>
+          user.role === 'admin' ||
+          task.created_by_id === user.id ||
+          (task.assignee_email && String(task.assignee_email).toLowerCase() === email)
+      );
+
+      deadlines = mine
+        .filter((task) => task.due_date && DAY.test(task.due_date))
+        .slice(0, MAX_DEADLINES)
+        .map((task) => ({
+          key: `task-${task.id}`.slice(0, 200),
+          title: String(task.title || 'Threat remediation task').slice(0, 240),
+          date: task.due_date,
+          detail: (task.agent_name
+            ? `Threat remediation for ${task.agent_name}${task.policy_code ? ` · ${task.policy_code}` : ''}.`
+            : String(task.description || 'Threat remediation task.')
+          ).slice(0, 900),
+        }));
     } else {
       const incoming = Array.isArray(body.deadlines) ? body.deadlines : [];
       deadlines = incoming
@@ -106,6 +134,9 @@ export default async function (req) {
     }
 
     if (!deadlines.length) {
+      if (action === 'sync_tasks') {
+        return Response.json({ connected: true, created: 0, updated: 0, unchanged: 0, failed: 0, total: 0 });
+      }
       return Response.json({ connected: true, error: 'There are no dated deadlines to sync.' }, { status: 400 });
     }
 

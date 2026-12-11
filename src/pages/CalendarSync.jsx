@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CalendarClock, ArrowUpRight } from 'lucide-react';
 import CalendarConnectionCard from '@/components/calendar/CalendarConnectionCard';
+import TaskCalendarSyncCard from '@/components/calendar/TaskCalendarSyncCard';
 import { base44 } from '@/api/base44Client';
 import PageHeader from '@/components/PageHeader';
 import StatCard from '@/components/StatCard';
@@ -138,6 +139,8 @@ export default function CalendarSync() {
 
         <div className="space-y-4">
           <CalendarConnectionCard deadlines={deadlines} />
+
+          <TaskCalendarSyncCard tasks={tasks} />
 
           <section className="rounded-lg border border-border bg-card p-4">
             <h2 className="flex items-center gap-2 text-[13px] font-medium text-foreground">
