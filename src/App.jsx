@@ -1,13 +1,15 @@
 import { Toaster } from "@/components/ui/toaster"
 import { QueryClientProvider } from '@tanstack/react-query'
 import { queryClientInstance } from '@/lib/query-client'
-import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
+import { BrowserRouter as Router, Navigate, Route, Routes } from 'react-router-dom';
 import PageNotFound from './lib/PageNotFound';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 import ScrollToTop from './components/ScrollToTop';
 import NativeRuntime from '@/components/native/NativeRuntime';
 import Layout from '@/components/Layout';
+import ProtectedRoute from '@/components/ProtectedRoute';
+import Landing from '@/pages/Landing';
 import Dashboard from '@/pages/Dashboard';
 import DealIntake from '@/pages/DealIntake';
 import AgentRegister from '@/pages/AgentRegister';
@@ -72,6 +74,7 @@ const AuthenticatedApp = () => {
 
   return (
     <Routes>
+      <Route path="/" element={<Landing />} />
       <Route path="/trust/:token" element={<TrustView />} />
       <Route path="/vendor-portal" element={<VendorPortal />} />
       <Route path="/unsubscribe" element={<Unsubscribe />} />
@@ -83,8 +86,9 @@ const AuthenticatedApp = () => {
       <Route path="/reset-password" element={<ResetPassword />} />
       <Route path="/mfa" element={<Mfa />} />
       <Route path="/oauth/consent" element={<OAuthConsent />} />
-      <Route element={<Layout />}>
-        <Route path="/" element={<Dashboard />} />
+      <Route element={<ProtectedRoute unauthenticatedElement={<Navigate to="/login" replace />} />}>
+        <Route element={<Layout />}>
+        <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/intake" element={<DealIntake />} />
         <Route path="/register" element={<AgentRegister />} />
         <Route path="/policies" element={<PolicyLibrary />} />
@@ -114,6 +118,7 @@ const AuthenticatedApp = () => {
         <Route path="/partners" element={<Partners />} />
         <Route path="/team" element={<Team />} />
         <Route path="/help" element={<Help />} />
+        </Route>
       </Route>
       <Route path="*" element={<PageNotFound />} />
     </Routes>
