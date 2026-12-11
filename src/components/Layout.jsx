@@ -192,15 +192,15 @@ function NavBody({ onNavigate }) {
 function SidebarFooter() {
   return (
     <div className="native-safe-bottom border-t border-white/[0.08] px-4 py-4">
-      <div className="flex items-center gap-2.5 rounded-[3px] bg-white/[0.04] px-2.5 py-2 hidden">
-        <div className="flex h-7 w-7 items-center justify-center rounded-full bg-sidebar-primary/15 text-[11px] font-semibold text-sidebar-primary hidden">
-          DW
-        </div>
-        <div className="min-w-0 leading-tight">
-          <p className="truncate text-[12px] text-white/85 hidden">User</p>
-          <p className="text-[10px] text-white/40">Meridian Health AI · Owner</p>
-        </div>
-      </div>
+      
+
+
+
+
+
+
+
+      
       <div className="mt-3 flex gap-4 px-1 text-[11px] text-white/50">
         <NavLink to="/about" className="hover:text-white">About</NavLink>
         <NavLink to="/contact" className="hover:text-white">Contact</NavLink>
@@ -298,9 +298,9 @@ export default function Layout() {
               <span className="text-[12px] text-muted-foreground">Meridian Health AI</span>
             </div>
             <div className="flex items-center gap-3">
-              <span className="rounded-[3px] bg-[#FDF3E7] px-2 py-1 text-[11px] font-medium text-[#8A4B12] ring-1 ring-[#F2D9BE] hidden">
-                Bayview Health review · open
-              </span>
+              
+
+              
               <span className="rounded-[3px] px-2 py-1 text-[11px] font-medium text-muted-foreground ring-1 ring-border">
                 Deal-Readiness Sprint
               </span>
