@@ -33,8 +33,9 @@ async function takeBudget(base44, window, userKey) {
 // gate lives in the Module (a suggestion is never written to a QuestionItem).
 export default async function (req) {
   try {
+    // Signed-in callers only, checked before any database read or paid AI call.
     const base44 = createClientFromRequest(req);
-    const user = await base44.auth.me().catch(() => null);
+    const user = await base44.auth.me();
     if (!user) return Response.json({ error: 'Unauthorized' }, { status: 401 });
 
     const body = await req.json().catch(() => ({}));
