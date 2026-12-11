@@ -117,7 +117,7 @@ export default function TemplateDialog({ open, onOpenChange, template, onSubmit 
                       type="button"
                       onClick={() => removeItem(index)}
                       aria-label="Remove item"
-                      className="rounded-[3px] border border-border bg-card px-2 py-1.5 text-muted-foreground hover:text-[#B42318]"
+                      className="rounded-[3px] border border-border bg-card px-2 py-1.5 text-muted-foreground hover:text-[hsl(var(--theme-destructive-text-1))]"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                     </button>
