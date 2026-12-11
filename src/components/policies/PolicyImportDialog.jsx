@@ -124,15 +124,15 @@ export default function PolicyImportDialog({ open, onOpenChange, existingPolicie
             />
           </div>
 
-          {parsed.error && <p className="rounded-[3px] bg-[#FEF3F2] px-3 py-2 text-[12px] text-[#B42318]">{parsed.error}</p>}
+          {parsed.error && <p className="rounded-[3px] bg-[hsl(var(--theme-muted-background-1))] px-3 py-2 text-[12px] text-[hsl(var(--theme-destructive-text-1))]">{parsed.error}</p>}
 
           {parsed.rows.length > 0 && (
             <>
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11.5px] text-muted-foreground">
                 <span className="text-foreground">{parsed.rows.length} rows read</span>
                 <span>{includedRows.length} selected</span>
-                {parsed.rows.length - validRows.length > 0 && <span className="text-[#B42318]">{parsed.rows.length - validRows.length} need fixing</span>}
-                {duplicateCount > 0 && <span className="text-[#8A4B12]">{duplicateCount} already in the library</span>}
+                {parsed.rows.length - validRows.length > 0 && <span className="text-[hsl(var(--theme-destructive-text-1))]">{parsed.rows.length - validRows.length} need fixing</span>}
+                {duplicateCount > 0 && <span className="text-[hsl(var(--theme-foreground-text-1))]">{duplicateCount} already in the library</span>}
               </div>
 
               <PolicyImportPreview
