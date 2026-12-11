@@ -127,7 +127,7 @@ export default function CalendarConnectionCard({ deadlines = [] }) {
 
       {!state.loading && state.connected && (
         <>
-          <p className="mt-1 flex items-center gap-1.5 text-[11.5px] text-[#067647]">
+          <p className="mt-1 flex items-center gap-1.5 text-[11.5px] text-[hsl(var(--theme-primary-text-1))]">
             <CalendarCheck className="h-3.5 w-3.5" /> Connected to {state.calendar?.summary || 'your primary calendar'}
           </p>
           <Button
@@ -155,7 +155,7 @@ export default function CalendarConnectionCard({ deadlines = [] }) {
           {result.failed ? `, ${result.failed} refused` : ''}.
         </p>
       )}
-      {error && <p className="mt-2 text-[10.5px] leading-snug text-[#B42318]">{error}</p>}
+      {error && <p className="mt-2 text-[10.5px] leading-snug text-[hsl(var(--theme-destructive-text-1))]">{error}</p>}
 
       <ul className="mt-3 space-y-1.5 border-t border-border pt-3">
         {[
