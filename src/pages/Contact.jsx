@@ -109,7 +109,7 @@ export default function Contact() {
             />
           </div>
 
-          {error && <p className="text-[11.5px] text-[hsl(var(--theme-destructive-text-1))]">{error}</p>}
+          {error && <p className="text-[11.5px] text-[#B42318]">{error}</p>}
 
           <button
             type="submit"

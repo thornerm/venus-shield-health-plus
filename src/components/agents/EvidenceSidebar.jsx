@@ -47,7 +47,7 @@ export default function EvidenceSidebar({ items, total, loading, hasMore, loadin
                   {missing.length > 0 && (
                     <ul className="mt-1.5 space-y-0.5">
                       {missing.map((m) => (
-                        <li key={m} className="flex items-start gap-1.5 text-[10.5px] text-[hsl(var(--theme-destructive-text-1))]">
+                        <li key={m} className="flex items-start gap-1.5 text-[10.5px] text-[#B42318]">
                           <AlertTriangle className="mt-[2px] h-3 w-3 shrink-0" />
                           <span className="leading-snug">{m}</span>
                         </li>

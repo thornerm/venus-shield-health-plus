@@ -11,7 +11,7 @@ export default function ThreatLegend() {
         </span>
       ))}
       <span className="inline-flex items-center gap-1 text-[10.5px] text-muted-foreground">
-        <span className="h-2 w-2 rounded-full border border-[hsl(var(--theme-border-border-2))] bg-[hsl(var(--theme-muted-background-3))]" /> No governed agent
+        <span className="h-2 w-2 rounded-full border border-[#94A3B8] bg-[#F1F5F9]" /> No governed agent
       </span>
       <span className="text-[10px] text-muted-foreground/70">Node size grows with score</span>
     </div>

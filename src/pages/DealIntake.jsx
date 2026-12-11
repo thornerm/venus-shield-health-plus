@@ -289,9 +289,9 @@ export default function DealIntake() {
         ))}
       </div>
 
-      <div className="mt-5 flex items-start gap-2.5 rounded-lg border border-[hsl(var(--theme-ring-border-1))] bg-[hsl(var(--theme-muted-background-2))] px-4 py-3">
-        <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[hsl(var(--theme-foreground-text-1))]" />
-        <p className="text-[11.5px] leading-relaxed text-[hsl(var(--theme-foreground-text-1))]">
+      <div className="mt-5 flex items-start gap-2.5 rounded-lg border border-[#F2D9BE] bg-[#FDF8F1] px-4 py-3">
+        <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#8A4B12]" />
+        <p className="text-[11.5px] leading-relaxed text-[#8A4B12]">
           Signature capture here records intent inside the workspace. Counter-signed legal instruments remain in the contract file;
           the Module references them and never substitutes for them.
         </p>

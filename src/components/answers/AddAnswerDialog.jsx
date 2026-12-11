@@ -61,7 +61,7 @@ export default function AddAnswerDialog({ open, onOpenChange, onCreate, busy }) 
               <input value={form.evidence_refs} onChange={(e) => setForm({ ...form, evidence_refs: e.target.value })} placeholder="E-14, E-20" className={input} />
             </div>
           </div>
-          {error && <p className="text-[11.5px] text-[hsl(var(--theme-destructive-text-1))]">{error}</p>}
+          {error && <p className="text-[11.5px] text-[#B42318]">{error}</p>}
         </div>
         <div className="flex justify-between gap-2 border-t border-border px-5 py-3">
           <p className="self-center text-[10.5px] text-muted-foreground">Stored as manual · reviewed today</p>

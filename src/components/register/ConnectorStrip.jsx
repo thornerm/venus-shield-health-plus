@@ -36,7 +36,7 @@ export default function ConnectorStrip({ connectors, onSync, syncing }) {
               <p className="mt-1.5 text-[11px] leading-snug text-muted-foreground">{c.capability_note}</p>
               <p className="mt-1.5 text-[10.5px] text-muted-foreground">
                 {c.status === 'stale' ? (
-                  <span className="inline-flex items-center gap-1 text-[hsl(var(--theme-foreground-text-1))]">
+                  <span className="inline-flex items-center gap-1 text-[#8A4B12]">
                     <AlertTriangle className="h-3 w-3" /> stale since {fmtDateTime(c.stale_since)}
                   </span>
                 ) : (

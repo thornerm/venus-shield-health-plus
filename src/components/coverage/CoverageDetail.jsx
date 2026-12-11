@@ -11,7 +11,7 @@ function Column({ icon: Icon, title, count, empty, children }) {
         <Icon className="h-3 w-3" /> {title} · {count}
       </p>
       {count === 0 ? (
-        <p className="mt-1.5 text-[11px] text-[hsl(var(--theme-destructive-text-1))]">{empty}</p>
+        <p className="mt-1.5 text-[11px] text-[#B42318]">{empty}</p>
       ) : (
         <ul className="mt-1.5 space-y-1.5">{children}</ul>
       )}

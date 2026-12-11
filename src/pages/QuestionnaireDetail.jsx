@@ -186,11 +186,11 @@ export default function QuestionnaireDetail() {
           <h2 className="text-[12.5px] font-medium text-foreground">Review gate</h2>
           <ul className="mt-2 space-y-2 text-[11.5px] leading-relaxed text-muted-foreground">
             <li className="flex gap-2">
-              <span className="mt-1 h-1 w-1 shrink-0 rounded-full bg-[hsl(var(--theme-primary-background-1))]" />
+              <span className="mt-1 h-1 w-1 shrink-0 rounded-full bg-[#067647]" />
               Library matches are pre-written and reusable; they still require a named reviewer.
             </li>
             <li className="flex gap-2">
-              <span className="mt-1 h-1 w-1 shrink-0 rounded-full bg-[hsl(var(--theme-accent-background-3))]" />
+              <span className="mt-1 h-1 w-1 shrink-0 rounded-full bg-[#B54708]" />
               Bedrock drafts are suggestions. Approving one is a separate, logged action.
             </li>
             <li className="flex gap-2">
