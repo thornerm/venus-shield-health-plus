@@ -41,7 +41,7 @@ export default function TrustView() {
   if (!share) {
     return (
       <div className="flex min-h-screen flex-col items-center justify-center gap-3 px-6 text-center">
-        <ShieldAlert className="h-5 w-5 text-[#B42318]" />
+        <ShieldAlert className="h-5 w-5 text-[hsl(var(--theme-destructive-text-1))]" />
         <p className="text-[14px] text-foreground">This link does not exist.</p>
         <p className="max-w-sm text-[12px] text-muted-foreground">Ask the vendor for a current Trust Page link. Links are time-limited and can be revoked.</p>
       </div>
@@ -53,7 +53,7 @@ export default function TrustView() {
   if (expired) {
     return (
       <div className="flex min-h-screen flex-col items-center justify-center gap-3 px-6 text-center">
-        <CalendarClock className="h-5 w-5 text-[#8A4B12]" />
+        <CalendarClock className="h-5 w-5 text-[hsl(var(--theme-foreground-text-1))]" />
         <p className="text-[14px] text-foreground">{revoked ? 'This Trust Page link has been revoked.' : 'This Trust Page link has expired.'}</p>
         <p className="max-w-sm text-[12px] text-muted-foreground">
           {revoked
