@@ -7,7 +7,7 @@ export default function LandingHeader() {
     <header className="border-b border-white/10">
       <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-5">
         <Link to="/" aria-label="Venus Shield + Health home">
-          <VenusLogo onDark />
+          <VenusLogo onDark size="sm" />
         </Link>
         <Link
           to="/contact"

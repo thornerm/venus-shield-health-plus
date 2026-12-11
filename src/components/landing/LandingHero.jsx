@@ -25,7 +25,7 @@ const FRAMEWORKS = [
 
 export default function LandingHero() {
   return (
-    <section className="mx-auto max-w-6xl px-5 pb-14 pt-12 sm:pb-20 sm:pt-16">
+    <section className="mx-auto max-w-6xl px-5 pb-12 pt-9 sm:pb-16 sm:pt-12">
       <div className="grid items-start gap-10 lg:grid-cols-[1.1fr_0.9fr]">
         <div>
           <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-gold">
