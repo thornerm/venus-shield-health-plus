@@ -9,6 +9,7 @@ import RedFlagQueue from '@/components/dashboard/RedFlagQueue';
 import DealDeadlines from '@/components/dashboard/DealDeadlines';
 import ReviewWindowCard from '@/components/dashboard/ReviewWindowCard';
 import PolicyCoverageCard from '@/components/dashboard/PolicyCoverageCard';
+import RegulatoryHeatmap from '@/components/dashboard/RegulatoryHeatmap';
 import GovernanceOverview from '@/components/dashboard/GovernanceOverview';
 import { computeFlags } from '@/lib/rules';
 import { buildPackRows, summarizePack } from '@/lib/packs';
@@ -162,6 +163,8 @@ export default function Dashboard() {
         <StatCard label="Pack readiness" value={packSummary.coverage} suffix="%" tone={packSummary.coverage >= 85 ? 'ok' : 'warn'} hint={`${packSummary.gaps} requirement row(s) missing evidence`} />
         <StatCard label="Sprints unblocked" value={unblockedPct} suffix="%" tone={unblockedPct >= 60 ? 'ok' : 'warn'} hint={`${approved.length} of ${decided.length} decided · 60% target`} />
       </div>
+
+      <RegulatoryHeatmap />
 
       <div className="mb-6 grid grid-cols-1 gap-4 lg:grid-cols-3">
         <div className="lg:col-span-2">
