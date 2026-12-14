@@ -35,6 +35,7 @@ import Help from '@/pages/Help';
 import VendorPortal from '@/pages/VendorPortal';
 import AuditTrail from '@/pages/AuditTrail';
 import RuntimeGovernance from '@/pages/RuntimeGovernance';
+import AgentActivity from '@/pages/AgentActivity';
 import ThreatMap from '@/pages/ThreatMap';
 import RiskScorecard from '@/pages/RiskScorecard';
 import SheetsSync from '@/pages/SheetsSync';
@@ -92,6 +93,7 @@ const AuthenticatedApp = () => {
         <Route path="/evidence-coverage" element={<EvidenceCoverage />} />
         <Route path="/audit-trail" element={<AuditTrail />} />
         <Route path="/runtime-governance" element={<RuntimeGovernance />} />
+        <Route path="/agent-activity" element={<AgentActivity />} />
         <Route path="/threat-map" element={<ThreatMap />} />
         <Route path="/risk-scorecard" element={<RiskScorecard />} />
         <Route path="/sheets-sync" element={<SheetsSync />} />

@@ -60,7 +60,7 @@ if (typeof document !== 'undefined' && !window.__gads_loaded) {
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import {
   LayoutDashboard, Bot, FileText, FileCheck2, ShieldCheck, ClipboardList,
-  UserCog, Library, Building2, RefreshCw, Scale, Gauge, Users, Menu, X, ShieldAlert, FileSignature, BellRing, MessageSquareText, History, Sheet, BarChart3, Link2, Radar, CalendarClock, ClipboardCheck } from
+  UserCog, Library, Building2, RefreshCw, Scale, Gauge, Users, Menu, X, ShieldAlert, FileSignature, BellRing, MessageSquareText, History, Sheet, BarChart3, Link2, Radar, CalendarClock, ClipboardCheck, Activity } from
 'lucide-react';
 import { cn } from '@/lib/utils';
 import VenusLogo from '@/components/brand/VenusLogo';
@@ -82,6 +82,7 @@ const NAV = [
   { to: '/evidence-coverage', label: 'Evidence coverage', icon: Link2 },
   { to: '/audit-trail', label: 'Audit trail', icon: History },
   { to: '/runtime-governance', label: 'Runtime governance', icon: ShieldAlert },
+  { to: '/agent-activity', label: 'Agent activity', icon: Activity },
   { to: '/risk-scorecard', label: 'Risk scorecard', icon: Gauge },
   { to: '/threat-map', label: 'Threat map', icon: Radar },
   { to: '/evidence-guide', label: 'Evidence guide', icon: MessageSquareText },
@@ -125,6 +126,7 @@ const TITLES = {
   '/evidence-coverage': 'Evidence coverage',
   '/audit-trail': 'Audit trail',
   '/runtime-governance': 'Runtime governance',
+  '/agent-activity': 'Agent activity',
   '/risk-scorecard': 'Risk scorecard',
   '/threat-map': 'Threat map',
   '/evidence-guide': 'Evidence guide',
